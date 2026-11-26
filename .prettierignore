@@ -1,0 +1,10 @@
+bun.lock
+.next
+out
+build
+coverage
+playwright-report
+test-results
+public
+next-env.d.ts
+.lighthouseci

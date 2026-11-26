@@ -1,0 +1,206 @@
+/*
+ * Design tokens — the single source of truth for colour, type, radii, shadows and motion.
+ *
+ * Tailwind v4 generates utilities from these (bg-brand, text-display-lg, rounded-xl, shadow-lg…).
+ * Tailwind's default palette, type sizes, radii and shadows are cleared first, so only the
+ * tokens below exist. Values come from the approved "Kente Modern" design.
+ *
+ * Motion values used from JavaScript (Motion) are mirrored in src/config/motion.ts.
+ */
+
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  /* Font families are overridden below rather than cleared, so --font-weight-* stays intact. */
+
+  /* ── Colour ─────────────────────────────────────────────────────────── */
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Surfaces */
+  --color-surface: #fbf6ea; /* page background (cream) */
+  --color-surface-muted: #f3ecda; /* alternate section background, progress tracks */
+  --color-surface-raised: #ffffff; /* cards, inputs */
+  --color-surface-subtle: #fffcf5; /* soft panels inside cards */
+  --color-surface-sunken: #f6f0e0; /* info boxes, disabled fields */
+
+  /* Brand */
+  --color-brand: #123b2a; /* deep Kente green — hero, sidebar, dark sections */
+  --color-brand-foreground: #ffffff;
+  --color-accent: #e3a72f; /* Kente gold — primary actions. Never use as text on light surfaces. */
+  --color-accent-foreground: #1e1d19;
+  --color-accent-soft: #fbefd3;
+  --color-accent-line: #f0d9a3;
+  --color-accent-ink: #5a3d05;
+
+  /* Text and lines */
+  --color-ink: #1e1d19; /* body text */
+  --color-ink-deep: #16150f; /* footer, device frames */
+  --color-ink-soft: #3a382f; /* form labels */
+  --color-muted: #5c5747; /* secondary text — 6.7:1 on surface */
+  --color-line: #ece2c8; /* card borders, dividers */
+  --color-field: #d6caab; /* input borders */
+  --color-on-dark: #e3dac2; /* body text on brand/ink */
+  --color-on-dark-muted: #cfc4a6; /* secondary text on brand/ink */
+
+  /* Status (soft background + readable ink) */
+  --color-success: #1e6b43;
+  --color-success-soft: #e2f0e6;
+  --color-success-ink: #1a5233;
+  --color-warning-soft: #fbefd3;
+  --color-warning-ink: #6e4a06;
+  --color-danger: #b23a2e;
+  --color-danger-soft: #f8e1de;
+  --color-danger-ink: #8e2a21;
+  --color-info-soft: #e1eaf6;
+  --color-info-ink: #24456e;
+  --color-neutral-soft: #f1ecdd;
+  --color-neutral-ink: #4a4638;
+
+  /* Kente weave */
+  --color-kente-gold: #e3a72f;
+  --color-kente-green: #1e6b43;
+  --color-kente-red: #b23a2e;
+  --color-kente-black: #111111;
+
+  /* ── Typography ─────────────────────────────────────────────────────── */
+
+  /* Roles are explained in src/app/fonts.ts. Noto Sans fills in characters a font lacks. */
+  --font-sans:
+    var(--font-inter), var(--font-noto-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif; /* interface */
+  --font-body:
+    var(--font-lato), var(--font-noto-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif; /* reading */
+  --font-display:
+    var(--font-raleway), var(--font-noto-sans), ui-sans-serif, system-ui, sans-serif; /* headings */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Fluid sizes scale linearly from a 320px to a 1280px viewport. */
+  --text-display-2xl: clamp(2.5rem, 1.9167rem + 2.9167vw, 4.25rem); /* 40 → 68px */
+  --text-display-2xl--line-height: 1.08;
+  --text-display-2xl--letter-spacing: -0.02em;
+  --text-display-2xl--font-weight: 700;
+
+  --text-display-xl: clamp(2.125rem, 1.6667rem + 2.2917vw, 3.5rem); /* 34 → 56px */
+  --text-display-xl--line-height: 1.1;
+  --text-display-xl--letter-spacing: -0.015em;
+  --text-display-xl--font-weight: 700;
+
+  --text-display-lg: clamp(1.875rem, 1.5417rem + 1.6667vw, 2.875rem); /* 30 → 46px */
+  --text-display-lg--line-height: 1.12;
+  --text-display-lg--letter-spacing: -0.01em;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-md: clamp(1.375rem, 1.2917rem + 0.4167vw, 1.625rem); /* 22 → 26px */
+  --text-display-md--line-height: 1.25;
+  --text-display-md--letter-spacing: -0.005em;
+  --text-display-md--font-weight: 700;
+
+  --text-title: clamp(1.125rem, 1.0833rem + 0.2083vw, 1.25rem); /* 18 → 20px */
+  --text-title--line-height: 1.35;
+  --text-title--font-weight: 700;
+
+  --text-lead: clamp(1.0625rem, 1.0417rem + 0.1042vw, 1.125rem); /* 17 → 18px */
+  --text-lead--line-height: 1.6;
+
+  --text-body: 1rem; /* 16px — also the minimum for inputs (prevents iOS zoom) */
+  --text-body--line-height: 1.6;
+
+  --text-body-sm: 0.9375rem; /* 15px */
+  --text-body-sm--line-height: 1.55;
+
+  --text-label: 0.875rem; /* 14px — form labels, buttons (sm) */
+  --text-label--line-height: 1.4;
+  --text-label--font-weight: 600;
+
+  --text-caption: 0.8125rem; /* 13px — hints, errors, footer */
+  --text-caption--line-height: 1.45;
+
+  --text-eyebrow: 0.8125rem; /* 13px uppercase */
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.14em;
+  --text-eyebrow--font-weight: 700;
+
+  --text-micro: 0.75rem; /* 12px — badges */
+  --text-micro--line-height: 1.3;
+
+  /* ── Layout ─────────────────────────────────────────────────────────── */
+
+  --breakpoint-xs: 30rem; /* 480px — between small phones and sm (640px) */
+
+  --radius-sm: 0.5rem; /* 8px */
+  --radius-md: 0.625rem; /* 10px — inputs */
+  --radius-lg: 0.75rem; /* 12px — buttons */
+  --radius-xl: 1rem; /* 16px — small cards */
+  --radius-2xl: 1.25rem; /* 20px — cards */
+  --radius-3xl: 1.5rem; /* 24px — feature cards */
+  --radius-4xl: 1.75rem; /* 28px — CTA band, device frames */
+
+  --shadow-sm: 0 1px 2px rgb(30 29 25 / 0.05);
+  --shadow-md: 0 8px 24px rgb(30 29 25 / 0.08);
+  --shadow-lg: 0 20px 50px rgb(30 29 25 / 0.08);
+  --shadow-xl: 0 40px 80px rgb(0 0 0 / 0.35);
+
+  /* ── Motion ─────────────────────────────────────────────────────────── */
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-fade-in: fade-in 200ms var(--ease-out) both;
+  --animate-fade-out: fade-out 150ms ease-in both;
+  --animate-sheet-in-right: sheet-in-right 280ms var(--ease-out) both;
+  --animate-sheet-out-right: sheet-out-right 200ms ease-in both;
+  --animate-disclose: disclose 240ms var(--ease-out) both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes sheet-in-right {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes sheet-out-right {
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes disclose {
+    from {
+      opacity: 0;
+      transform: translateY(-0.25rem);
+    }
+  }
+}
+
+:root {
+  /* Kente weave patterns (from the design). Periods: 56px and 92px. */
+  --kente-pattern: repeating-linear-gradient(
+    90deg,
+    var(--color-kente-gold) 0 22px,
+    var(--color-kente-green) 22px 30px,
+    var(--color-kente-gold) 30px 46px,
+    var(--color-kente-red) 46px 52px,
+    var(--color-kente-black) 52px 56px
+  );
+  --kente-pattern-alt: repeating-linear-gradient(
+    90deg,
+    var(--color-kente-gold) 0 34px,
+    var(--color-kente-green) 34px 44px,
+    var(--color-kente-gold) 44px 70px,
+    var(--color-kente-red) 70px 78px,
+    var(--color-kente-black) 78px 84px,
+    var(--color-kente-green) 84px 92px
+  );
+}

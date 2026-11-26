@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, types, unit tests, build, e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+      NEXT_PUBLIC_TENANT_ROOT_DOMAIN: localhost:3000
+      # A "test" build keeps the ?mock= switches and noindex that the e2e tests rely on.
+      NEXT_PUBLIC_APP_ENV: test
+    steps:
+      - uses: actions/checkout@v5
+
+      # Bun installs packages and runs scripts; Next.js, Vitest and Playwright run on Node.
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun run lint
+      - run: bun run typecheck
+      - run: bun run format:check
+      - run: bun run test
+
+      - run: bun run build
+
+      - run: bunx playwright install --with-deps chromium
+      - run: bun run test:e2e
+
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
+
+  lighthouse:
+    name: Lighthouse (production build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Scores a real production build: indexable, no test switches, minified.
+    env:
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+      NEXT_PUBLIC_TENANT_ROOT_DOMAIN: localhost:3000
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+
+      # Fails the job if any page scores below 90 (95 for accessibility). Uses the runner's Chrome.
+      - run: bun run lighthouse
+
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci
+          retention-days: 14
