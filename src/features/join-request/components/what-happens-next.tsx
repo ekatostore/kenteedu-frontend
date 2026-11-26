@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 const steps = [
   { title: "We review your request", body: "Our team is notified straight away." },
   { title: "We call you", body: "Within one working day, at the time you chose." },
-  { title: "We create your school", body: "Your own account and secure database." },
+  { title: "We set up your school", body: "Your own account and secure database." },
   { title: "Your admin is invited", body: "They finish setup in about 10 minutes." },
 ];
 

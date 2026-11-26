@@ -14,7 +14,7 @@ const toneStyles: Record<RoleTone, { card: string; icon: string; dark: boolean }
 
 export function Roles() {
   return (
-    <section aria-labelledby="roles-title" className="pb-16 md:pb-24">
+    <section aria-labelledby="roles-title" className="py-section">
       <div className="container-page flex flex-col gap-9">
         <SectionHeading
           id="roles-title"

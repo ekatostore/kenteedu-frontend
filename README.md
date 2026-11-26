@@ -101,7 +101,8 @@ A pre-commit hook (Husky + lint-staged) lints and formats staged files and type-
   - `components/motion/reveal.tsx` — fade-up on scroll. Content is never hidden in the server
     HTML; only sections still below the fold are hidden after load, so no-JS visitors,
     printing and find-in-page all see everything.
-  - `parallax.tsx` (hero preview), `scroll-progress-line.tsx` (onboarding track) and
+  - `parallax.tsx` (hero preview), `scroll-progress-line.tsx` (a scroll-filled line, not used
+    at the moment) and
     `page-transition.tsx` (via `app/(marketing)/template.tsx`; the first load never animates)
     use Motion, loaded once through `motion-provider.tsx`.
   - The Kente weave is pure CSS on a scroll timeline (`globals.css`); browsers without
@@ -184,6 +185,23 @@ To run Lighthouse locally, build as production first (real values in `.env.local
 ```bash
 bun run build && bun run lighthouse   # reports in .lighthouseci/
 ```
+
+## Downloads (sample report card and import template)
+
+The home page offers two files from `public/downloads/`, built by a Python script:
+
+```bash
+python3 -m pip install reportlab openpyxl
+python3 scripts/downloads/generate_downloads.py --brand "KenteEdu" --fonts path/to/inter-ttf
+```
+
+- `sample-report-card.pdf` — a GES-style terminal report for a made-up pupil, plus a preview
+  image (needs `pdftoppm` from Poppler). The grading scale is in the script: `TODO(confirm)`.
+- `student-import-template.xlsx` — Read me, Students (with drop-down lists) and Example sheets.
+
+`--fonts` points to a folder of Inter TrueType files (`Inter-Regular.ttf`, `-SemiBold`, `-Bold`,
+`-ExtraBold`); without it the PDF uses Helvetica. Rerun when the product name changes, then
+copy the byte sizes the script prints into `src/config/downloads.ts` — a unit test checks them.
 
 ## SEO and sharing
 

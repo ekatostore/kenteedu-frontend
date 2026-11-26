@@ -1,5 +1,9 @@
 import {
   Blocks,
+  ClipboardPen,
+  DatabaseZap,
+  PhoneCall,
+  Rocket,
   FileText,
   History,
   LockKeyhole,
@@ -109,26 +113,51 @@ export const roles: readonly Role[] = [
 export interface OnboardingStep {
   title: string;
   body: string;
+  /** Who does this step. */
+  who: "You" | "Our team";
+  /** Roughly how long it takes. TODO(confirm): timings with the onboarding team. */
+  duration: string;
+  icon: LucideIcon;
 }
 
 export const onboardingSteps: readonly OnboardingStep[] = [
   {
     title: "Request to join",
-    body: "Fill in a short form about your school. It takes about three minutes.",
+    body: "Fill in a short form about your school: its size, classes and the modules you need.",
+    who: "You",
+    duration: "About 3 minutes",
+    icon: ClipboardPen,
   },
   {
     title: "We call you",
-    body: "Our onboarding team contacts you within one working day and shows you a demo.",
+    body: "Our onboarding team calls within one working day, shows you a demo and answers questions.",
+    who: "Our team",
+    duration: "Within 1 working day",
+    icon: PhoneCall,
   },
   {
-    title: "We create your school",
-    body: "We set up your school account and its own secure database, then invite your admin.",
+    title: "We set up your school",
+    body: "We create your school’s own secure database, import your records and invite your admin.",
+    who: "Our team",
+    duration: "Usually within a week",
+    icon: DatabaseZap,
   },
   {
     title: "You go live",
-    body: "Your admin finishes a 10-minute setup: classes, modules and staff. Then you’re ready.",
+    body: "Your admin checks classes, modules and staff in a short setup — then teachers can start.",
+    who: "You",
+    duration: "About 10 minutes",
+    icon: Rocket,
   },
 ];
+
+/** "Have these ready" list under the steps. */
+export const onboardingChecklist = [
+  "Class lists — Excel, a typed list or our template",
+  "Your fee structure for the term",
+  "Staff names and phone numbers",
+  "Parents’ phone numbers for SMS",
+] as const;
 
 export interface SecurityPoint {
   icon: LucideIcon;
