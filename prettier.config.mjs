@@ -5,8 +5,10 @@ const config = {
   singleQuote: false,
   trailingComma: "all",
   plugins: ["prettier-plugin-tailwindcss"],
-  // Tailwind v4: the plugin reads tokens and custom utilities from the CSS entry point.
-  tailwindStylesheet: "./src/styles/globals.css",
+  // Tailwind v4: the plugin reads tokens and custom utilities from a CSS entry point. Both apps
+  // share them from packages/ui, whose prettier.css imports them by relative path (an app's
+  // globals.css imports "@repo/ui/…", which the plugin can't always resolve).
+  tailwindStylesheet: "./packages/ui/src/styles/prettier.css",
   tailwindFunctions: ["cn", "cva"],
 };
 

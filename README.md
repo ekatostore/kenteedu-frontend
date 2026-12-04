@@ -1,225 +1,148 @@
-# School platform — web frontend
+# School platform — frontends
 
-Marketing site (now) and school app (later) for a multi-tenant school management
-platform for Ghanaian schools. Built with Next.js (App Router), TypeScript and Tailwind CSS.
-Deployed on Vercel. The Django API is built separately.
+One repository, two Next.js apps and the packages they share. The Django API is in its own
+repository (`school-platform-api`).
 
-> The product name and domain are **not final**. The working name lives in one place —
-> `src/config/site.ts` — and school addresses use `NEXT_PUBLIC_TENANT_ROOT_DOMAIN`.
+```
+apps/
+  web/        Marketing site (now) and the school app (next). Port 3000.
+  console/    Platform console for the team, at console.<domain>. Port 3001.
+packages/
+  ui/         Design kit: tokens, base styles and components (@repo/ui/<name>)
+  api/        API client, errors, list envelope and the TanStack Query client (@repo/api)
+```
+
+The apps never import each other. Anything both need goes in a package, and the lint rules
+stop a package from importing app code.
 
 ## Requirements
 
-- [Bun](https://bun.com) 1.2 or later — package manager and script runner (writes `bun.lock`)
-- Node.js 24 LTS — Next.js, Vitest and Playwright run on Node (`nvm use` reads `.nvmrc`)
+- [Bun](https://bun.com) 1.2 or later: installs packages for every workspace and runs scripts
+- Node.js 24 LTS: Next.js, Vitest and Playwright run on Node (`nvm use` reads `.nvmrc`)
+
+Everything works the same on Windows, macOS and Linux.
 
 ## Getting started
 
-```bash
-# 1. Install dependencies (creates bun.lock — commit it; CI installs with --frozen-lockfile)
-bun install
-
-# 2. Environment: the defaults work for local development
-cp .env.example .env.local
-
-# 3. Start the dev server
-bun run dev          # http://localhost:3000
-```
-
-Pages to try: `/`, `/pricing`, `/request-to-join`, `/sign-in` (demo schools below),
-`/contact`, `/about`, the legal pages, and `/specimen` (design system, development only).
-
-To run the tests:
+Run these from the repository root.
 
 ```bash
-bun run check                          # lint, types, formatting, unit tests
-bunx playwright install chromium       # once: the browser for end-to-end tests
-bun run test:e2e                       # starts the dev server itself
+bun install                  # every workspace at once; writes bun.lock (commit it)
+
+bun run dev                  # the web app       → http://localhost:3000
+bun run dev:console          # the console       → http://localhost:3001
 ```
 
-To try a production build locally:
+Environment files are per app and optional locally (the defaults work):
+`apps/web/.env.example` and `apps/console/.env.example` → copy to `.env.local` next to them.
 
-```bash
-bun run build && bun run start         # http://localhost:3000
-```
+The console needs the Django API running (`python manage.py runserver` → port 8000). It
+forwards `/api/*` there, so sign in with a console account you created with the API's
+`create_platform_admin` command (see the API's README).
 
-Dependency versions are pinned by major version in `package.json`. Two are held back on
-purpose: **TypeScript 6** (TypeScript 7 has no JavaScript API yet, which `next build` and
-typescript-eslint use) and **ESLint 9** (some React lint plugins don't support ESLint 10 yet).
+## Scripts (from the root)
 
-> **Use `bun run test`, not `bun test`.** `bun test` starts Bun's own test runner, which
-> doesn't read `vitest.config.mts`. All test scripts must go through `bun run`.
+| Script                | What it does                                                 |
+| --------------------- | ------------------------------------------------------------ |
+| `bun run dev`         | Web app dev server (same as `dev:web`)                       |
+| `bun run dev:console` | Console dev server                                           |
+| `bun run build`       | Production build of both apps (`build:web`, `build:console`) |
+| `bun run lint`        | ESLint over the whole repository (one config, at the root)   |
+| `bun run typecheck`   | TypeScript in every workspace                                |
+| `bun run format`      | Prettier with Tailwind class sorting, everywhere             |
+| `bun run test`        | Vitest in every workspace                                    |
+| `bun run test:e2e`    | Playwright end-to-end tests for the web app                  |
+| `bun run check`       | Lint, types, formatting and unit tests in one go             |
 
-Bun only runs install scripts for packages on its built-in trusted list (which includes
-`esbuild` and `sharp`). If `bun install` reports blocked scripts, check them with
-`bun pm untrusted` and allow one with `bun pm trust <package>`.
+To run one workspace's script: `bun run --filter @repo/console test`.
 
-## Environment variables
+> Use `bun run test`, not `bun test`: `bun test` is Bun's own test runner and doesn't read the
+> Vitest configs.
 
-All variables are validated in `src/config/env.ts`; a missing or malformed value fails the build.
+## Shared packages
 
-| Variable                         | Purpose                                            | Local default               |
-| -------------------------------- | -------------------------------------------------- | --------------------------- |
-| `NEXT_PUBLIC_SITE_URL`           | Canonical URL for metadata, sitemap and OG images  | `http://localhost:3000`     |
-| `NEXT_PUBLIC_API_URL`            | Base URL of the Django API                         | `http://localhost:8000/api` |
-| `NEXT_PUBLIC_TENANT_ROOT_DOMAIN` | Root domain for school addresses `{school}.{root}` | `localhost:3000`            |
-| `NEXT_PUBLIC_APP_ENV` (optional) | Force the environment (`test` in CI e2e runs)      | from Vercel / `NODE_ENV`    |
+- **`@repo/ui`** — import each component by name: `import { Button } from "@repo/ui/button"`.
+  Also `@repo/ui/cn` (class names), `@repo/ui/brand` (the product name, not final yet) and the
+  styles. Each app's `globals.css` starts with:
 
-Local defaults only apply to `bun run dev` and tests. Production builds (including
-`bun run build` on your machine) need real values — copy `.env.example` to `.env.local`.
-On Vercel, `NEXT_PUBLIC_SITE_URL` falls back to the deployment URL when unset, so preview
-deployments get correct canonical and Open Graph URLs.
+  ```css
+  @import "tailwindcss";
+  @import "@repo/ui/styles/tokens.css";
+  @import "@repo/ui/styles/base.css";
+  @source "../../../../packages/ui/src"; /* so Tailwind makes the classes the kit uses */
+  ```
 
-## Scripts
+  New primitives go in `packages/ui/src/components/` (one file each, with a test where there's
+  behaviour). They must work in both apps.
 
-| Script                | What it does                                     |
-| --------------------- | ------------------------------------------------ |
-| `bun run dev`         | Start the dev server (Turbopack)                 |
-| `bun run build`       | Production build                                 |
-| `bun run start`       | Serve the production build                       |
-| `bun run lint`        | ESLint (Next.js, TypeScript, strict jsx-a11y)    |
-| `bun run typecheck`   | TypeScript, no emit                              |
-| `bun run format`      | Prettier with Tailwind class sorting             |
-| `bun run test`        | Vitest unit and component tests                  |
-| `bun run test:e2e`    | Playwright end-to-end tests (see Testing)        |
-| `bun run test:e2e:ui` | Playwright's UI mode, for debugging a test       |
-| `bun run lighthouse`  | Lighthouse CI against a production build         |
-| `bun run check`       | Lint, types, formatting and unit tests in one go |
+- **`@repo/api`** — `createApiClient({ baseUrl })` gives an app its `api.get/post/…`, with
+  timeouts, the CSRF header, typed `ApiError`s and optional zod checks of every response.
+  `paginated(schema)` reads the API's `{count, page, page_size, total_pages, results}`.
+  `@repo/api/query` makes the TanStack Query client (and tells an app when a session ends).
 
-A pre-commit hook (Husky + lint-staged) lints and formats staged files and type-checks the project.
+The packages ship TypeScript source; each app lists them in `transpilePackages`.
 
-## Design system
+## Deploying (Vercel)
 
-- **Tokens** — `src/styles/tokens.css` (`@theme`): colour, type scale, radii, shadows, motion.
-  Tailwind's default palette and type sizes are cleared, so only these tokens exist.
-- **Fonts** — `src/app/fonts.ts`: **Raleway** for headings and display figures, **Lato** for
-  reading text, **Inter** for the interface (navigation, buttons, forms, labels, numbers).
-  Noto Sans is a character fallback only, for Ghanaian-language letters (ɛ ɔ ŋ ɖ ƒ ʋ ɣ) or
-  the cedi sign if a font lacks them; it downloads only when such a character appears.
-- **Primitives** — `src/components/ui`; brand pieces in `src/components/brand`.
-- **Motion** — rules in `src/config/motion.ts`: transform and opacity only, nothing over 0.5s,
-  and the user's reduced-motion setting always wins.
-  - `components/motion/reveal.tsx` — fade-up on scroll. Content is never hidden in the server
-    HTML; only sections still below the fold are hidden after load, so no-JS visitors,
-    printing and find-in-page all see everything.
-  - `parallax.tsx` (hero preview), `scroll-progress-line.tsx` (a scroll-filled line, not used
-    at the moment) and
-    `page-transition.tsx` (via `app/(marketing)/template.tsx`; the first load never animates)
-    use Motion, loaded once through `motion-provider.tsx`.
-  - The Kente weave is pure CSS on a scroll timeline (`globals.css`); browsers without
-    scroll timelines show a still stripe.
-- **Specimen** — run `bun run dev` and open `/specimen` to see every token and component.
-  The page returns 404 in production and is never indexed.
+Three Vercel projects from this one repository (the full go-live order, with DNS and the
+API, is in the API's `docs/deploy-checklist.md`):
 
-## Project structure
+| Project | Root Directory | Domain                             | Environment variables                                                  |
+| ------- | -------------- | ---------------------------------- | ---------------------------------------------------------------------- |
+| Web     | `apps/web`     | `kenteedu.com`, `www.kenteedu.com` | see `apps/web/README.md`                                               |
+| Console | `apps/console` | `console.kenteedu.com`             | `API_ORIGIN`, `NEXT_PUBLIC_TENANT_ROOT_DOMAIN`                         |
+| School  | `apps/school`  | `*.kenteedu.com`                   | `API_ORIGIN`, `NEXT_PUBLIC_TENANT_ROOT_DOMAIN`, `NEXT_PUBLIC_SITE_URL` |
 
-Folders fill in over the build stages; this is the target layout.
+Vercel finds the workspace root, installs with Bun from `bun.lock`, and builds the app in the
+Root Directory. Set Node.js to 24.x in each project.
 
-```
-src/
-  app/
-    (marketing)/   Public marketing pages — header + footer layout
-    (auth)/        School sign-in — minimal split-screen layout
-    (app)/         Reserved for the school app (see its README)
-    (dev)/         Development-only pages (design-system specimen)
-  components/
-    ui/            Accessible primitives
-    layout/        Header, mobile nav, footer, skip link
-    brand/         Logo, Kente stripe, product preview
-    motion/        Motion provider, reveal, stagger, parallax
-  features/        Feature modules: marketing sections, join-request, auth
-  lib/             API client, query client, SEO helpers, formatting, utilities
-  hooks/           Shared React hooks
-  config/          env, site and motion configuration
-  styles/          Tailwind entry point and design tokens
-e2e/               Playwright tests
-```
+On the API (Render), when traffic arrives through Vercel's `/api` forwarding there are two
+proxies in front of Django (Vercel, then Render): set `TRUSTED_PROXY_COUNT=2` so rate limits
+and the audit log see the visitor's real IP address. Add the console's address to the API's
+`CONSOLE_URL`.
 
-## Conventions
+### Error monitoring (Sentry)
 
-- **Server Components by default.** Add `"use client"` only for interactivity, and keep client
-  components small (islands).
-- **Use tokens, never raw values.** No hex colours or ad-hoc font sizes in components.
-- **Imports** use the `@/` alias for `src/`.
-- **Marked placeholders** — search for these before launch:
-  - `TODO(backend)` — waiting on the Django API
-  - `TODO(brand)` — product name and domain not final
-  - `TODO(copy)` — copy or numbers to confirm
-  - `TODO(legal)` — text to be supplied by a lawyer
+Each app loads Sentry in `src/instrumentation.ts` (server and edge) and
+`src/instrumentation-client.ts` (browser), with the shared settings from
+`@repo/api/monitoring`. It stays off until `NEXT_PUBLIC_SENTRY_DSN` is set. Errors are tagged
+with the app (`web`, `console`, `school`); no IP addresses, cookies or request bodies are
+sent, and tokens are cut out of addresses. The Sentry ingest address is added to each app's
+Content Security Policy automatically.
 
-## Stubbed API (until Django is ready)
+Set `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` on Vercel to upload source maps at
+build time; without them the build still works.
 
-Forms call stub functions marked `// TODO(backend): connect to Django endpoint`
-(`src/features/join-request/submit.ts`, `src/features/auth/api.ts`,
-`src/features/contact/submit.ts`). Outside production you can
-force the failure paths by adding `?mock=` to the page URL:
+### The installable school app (P1)
 
-| Page               | `?mock=`                                                          |
-| ------------------ | ----------------------------------------------------------------- |
-| `/request-to-join` | `error` (service down), `field-error` (server rejects a field)    |
-| `/sign-in`         | `error` (service down), `invalid` (wrong details), `locked` (429) |
-| `/contact`         | `error` (service down), `field-error` (server rejects a field)    |
+`apps/school` is a PWA: `src/app/manifest.ts` (named after the school, from the API),
+`src/app/pwa-icon/[size]` (the school's letter on its colour) and `public/sw.js`, registered
+by `features/pwa/service-worker.tsx` as `/sw.js?v=<commit>`.
 
-Demo schools for sign-in: `northbridge`, `accragrace`, `temahills`, `kumasiroyal`
-(e.g. `/sign-in?school=northbridge`). Any password works; the demo SMS code is `123456`.
+- The service worker keeps the built code and the pages that open offline (registers,
+  gradebook, `/changes`, dashboard); any other page offline shows `/offline`. It never caches
+  `/api`. It also shows phone notifications (Web Push) and opens their page when tapped.
+- `features/offline`: what the API sent is kept per person in IndexedDB
+  (`offlineFirst`), saves made offline wait in an outbox and are sent by `useSync()` in the
+  shell; conflicts are chosen on `/changes`. Sign-out (and 7 days unused) deletes it all.
+- It runs in production builds. To try it with `bun run dev`, set `NEXT_PUBLIC_ENABLE_SW=true`
+  in `apps/school/.env.local` (then reload twice after code changes, or untick it in the
+  browser's Application tab). Chrome DevTools → Application → Service workers → Offline
+  lets you test without unplugging.
 
-## Testing
+### Security notes (review of 3 Dec 2026)
 
-| Layer              | Where                                           | What it covers                                                               |
-| ------------------ | ----------------------------------------------- | ---------------------------------------------------------------------------- |
-| Unit and component | `src/**/*.test.ts(x)` (Vitest, Testing Library) | Validation, helpers, forms, sign-in flow, structured data                    |
-| End to end         | `e2e/*.spec.ts` (Playwright)                    | Pages, forms, sign-in, SEO files, motion                                     |
-| Accessibility      | `e2e/a11y.spec.ts` (axe)                        | WCAG 2.2 AA on every page and on error, menu and sign-in states              |
-| Keyboard           | `e2e/keyboard.spec.ts`                          | Focus rings, menu focus trap, FAQ, slider, sign-in and forms without a mouse |
-| Layout             | `e2e/responsive.spec.ts`                        | 320px reflow on every page, 200% text, 44px touch targets                    |
-| Performance        | `lighthouserc.json` (CI only)                   | Lighthouse 90+ (accessibility 95+) on the main pages                         |
+- The API client (`@repo/api`) sends cookies to this site's own origin only
+  (`credentials: "same-origin"`). The console and school apps call `/api` on their own
+  address; the website's cross-origin forms carry no cookies.
+- Addresses that arrive in data are followed only when expected: checkout redirects go to
+  Paystack over https or stay in the app (`apps/school/src/lib/safe-url.ts`); a file is opened
+  in a tab only when it's a PDF; newsletter report links are links only when they're http(s);
+  the service worker opens in-app paths only.
+- Still to do before launch: `script-src` allows inline scripts in all three apps. Tightening it
+  needs a per-request nonce (which makes every page dynamic) and a real build to test.
 
-Playwright runs three projects: **desktop**, **mobile** (Pixel 7) and **reduced-motion**
-(the suite again with "reduce motion" on). Run one with `bun run test:e2e --project=mobile`.
-The page list for these specs is `e2e/support/routes.ts` — add new pages there.
+## Continuous integration
 
-Tests that type or click use `gotoReady()` (`e2e/support/navigation.ts`), which waits for
-React to hydrate; outside production the app marks this with `<html data-hydrated>`.
-
-To run Lighthouse locally, build as production first (real values in `.env.local`):
-
-```bash
-bun run build && bun run lighthouse   # reports in .lighthouseci/
-```
-
-## Downloads (sample report card and import template)
-
-The home page offers two files from `public/downloads/`, built by a Python script:
-
-```bash
-python3 -m pip install reportlab openpyxl
-python3 scripts/downloads/generate_downloads.py --brand "KenteEdu" --fonts path/to/inter-ttf
-```
-
-- `sample-report-card.pdf` — a GES-style terminal report for a made-up pupil, plus a preview
-  image (needs `pdftoppm` from Poppler). The grading scale is in the script: `TODO(confirm)`.
-- `student-import-template.xlsx` — Read me, Students (with drop-down lists) and Example sheets.
-
-`--fonts` points to a folder of Inter TrueType files (`Inter-Regular.ttf`, `-SemiBold`, `-Bold`,
-`-ExtraBold`); without it the PDF uses Helvetica. Rerun when the product name changes, then
-copy the byte sizes the script prints into `src/config/downloads.ts` — a unit test checks them.
-
-## SEO and sharing
-
-- **Metadata** — every page uses `buildMetadata()` (`src/lib/seo.ts`): title, description,
-  canonical URL and Open Graph tags. Preview and local builds are always `noindex`.
-- **Sitemap and robots** — `src/app/sitemap.ts` lists the pages in `src/lib/sitemap.ts`;
-  add new public pages there. `robots.txt` blocks everything outside production.
-- **Share images and icons** — generated at build time from `src/lib/og/` (brand colours,
-  Kente stripe, placeholder logo). Pages with their own card have an `opengraph-image.tsx`
-  next to `page.tsx`. To use the brand fonts in them, see `src/assets/fonts/README.md`.
-- **Structured data** — schema.org JSON-LD from `src/lib/structured-data/` on the home,
-  pricing, about and contact pages. Placeholder contact details are left out automatically.
-- **Legal pages** — content lives in `src/features/legal/content/`. While a document's
-  `status` is `"draft"` it shows a banner, is `noindex` and stays out of the sitemap.
-
-## Deployment (Vercel)
-
-1. Import the repository in Vercel. It detects `bun.lock` and installs with Bun; keep the
-   framework preset (Next.js) and the build command `bun run build`.
-2. Set the environment variables above for **Production** and **Preview**.
-3. Node.js version: 24.x (Project Settings → Build and Deployment).
+`.github/workflows/ci.yml` runs lint, types, formatting and unit tests for every workspace,
+builds both apps, runs the web app's end-to-end tests, and scores the web app with Lighthouse.

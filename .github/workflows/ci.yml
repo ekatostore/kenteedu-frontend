@@ -9,9 +9,13 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Least privilege: the workflow only reads the code.
+permissions:
+  contents: read
+
 jobs:
   quality:
-    name: Lint, types, unit tests, build, e2e
+    name: Lint, types, unit tests, build (web, console, school), e2e
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -39,16 +43,19 @@ jobs:
       - run: bun run format:check
       - run: bun run test
 
+      # Every app. The console and the school app forward /api to API_ORIGIN (localhost by
+      # default off Vercel).
       - run: bun run build
 
       - run: bunx playwright install --with-deps chromium
+        working-directory: apps/web
       - run: bun run test:e2e
 
       - if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
-          path: playwright-report
+          path: apps/web/playwright-report
           retention-days: 7
 
   lighthouse:
@@ -72,14 +79,14 @@ jobs:
           node-version-file: .nvmrc
 
       - run: bun install --frozen-lockfile
-      - run: bun run build
+      - run: bun run build:web
 
       # Fails the job if any page scores below 90 (95 for accessibility). Uses the runner's Chrome.
-      - run: bun run lighthouse
+      - run: bun run --filter @repo/web lighthouse
 
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: lighthouse-reports
-          path: .lighthouseci
+          path: apps/web/.lighthouseci
           retention-days: 14

@@ -1,20 +1,22 @@
+# Patterns match in every workspace (apps/*, packages/*), not just the root.
+
 # dependencies
-/node_modules
-/.pnp
+node_modules/
+.pnp
 .pnp.*
 
 # next.js
-/.next/
-/out/
-/build/
+.next/
+out/
+build/
 next-env.d.ts
 
 # testing
-/coverage/
-/playwright-report/
-/test-results/
-/blob-report/
-/playwright/.cache/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
 
 # env files (keep .env.example)
 .env
