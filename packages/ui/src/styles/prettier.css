@@ -1,0 +1,8 @@
+/*
+ * Only for prettier-plugin-tailwindcss, which sorts class names (prettier.config.mjs). It reads
+ * the theme and custom utilities from here. Relative imports, so it doesn't depend on how the
+ * package manager links @repo/ui. The apps' real entry points are their globals.css files.
+ */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css";
