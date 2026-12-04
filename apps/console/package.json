@@ -1,0 +1,44 @@
+{
+  "name": "@repo/console",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Platform console for the KenteEdu team (console.<domain>). Staff only.",
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build": "next build",
+    "start": "next start --port 3001",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5",
+    "@repo/api": "workspace:*",
+    "@repo/ui": "workspace:*",
+    "@sentry/nextjs": "^11",
+    "@tanstack/react-query": "^5",
+    "clsx": "^2",
+    "lucide-react": "latest",
+    "next": "^16",
+    "qrcode": "^1.5",
+    "radix-ui": "^1",
+    "react": "^19.2",
+    "react-dom": "^19.2",
+    "react-hook-form": "^7",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@testing-library/dom": "^10",
+    "@testing-library/jest-dom": "^6",
+    "@testing-library/react": "^16",
+    "@testing-library/user-event": "^14",
+    "@types/qrcode": "^1.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "jsdom": "^27",
+    "tailwindcss": "^4",
+    "vitest": "^4"
+  }
+}

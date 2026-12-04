@@ -1,0 +1,2 @@
+# Type-check every workspace once before pushing (CI checks again).
+bun run typecheck

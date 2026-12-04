@@ -1,1 +1,2 @@
-bunx lint-staged
+# One chunk of files at a time: a big commit no longer starts several ESLint runs at once.
+bunx lint-staged --concurrent false

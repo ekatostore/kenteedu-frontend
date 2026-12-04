@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "@repo/ui/styles/tokens.css";
+@import "@repo/ui/styles/base.css";
+
+/* Tailwind only scans this app by default: also generate the classes the shared components use. */
+@source "../../../../packages/ui/src";
+
+/* ── Motion ────────────────────────────────────────────────────────────── */
+
+/*
+ * Reveal (components/motion/reveal.tsx). JavaScript sets data-reveal="hidden" only on
+ * elements still below the fold after load, then "shown" when they scroll into view.
+ * Transform and opacity only. The reduced-motion rule in packages/ui base.css makes it instant.
+ */
+@layer components {
+  [data-reveal-root],
+  [data-reveal-stagger] > * {
+    transition:
+      opacity 450ms var(--ease-out),
+      transform 450ms var(--ease-out);
+  }
+
+  [data-reveal-root]:not([data-reveal-stagger])[data-reveal="hidden"],
+  [data-reveal-stagger][data-reveal="hidden"] > * {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition: none;
+  }
+
+  /* Stagger: 60ms between items, capped so long lists don't keep people waiting. */
+  [data-reveal-stagger][data-reveal="shown"] > :nth-child(2) {
+    transition-delay: 60ms;
+  }
+  [data-reveal-stagger][data-reveal="shown"] > :nth-child(3) {
+    transition-delay: 120ms;
+  }
+  [data-reveal-stagger][data-reveal="shown"] > :nth-child(4) {
+    transition-delay: 180ms;
+  }
+  [data-reveal-stagger][data-reveal="shown"] > :nth-child(5) {
+    transition-delay: 240ms;
+  }
+  [data-reveal-stagger][data-reveal="shown"] > :nth-child(n + 6) {
+    transition-delay: 300ms;
+  }
+
+  @media print {
+    [data-reveal="hidden"],
+    [data-reveal="hidden"] > * {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
