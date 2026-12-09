@@ -9,9 +9,9 @@ follow each person's role and the modules their school has on.
 
 1. Start the API (`school-platform-api`) on port 8000 with `python manage.py runserver`.
 2. From the frontend root: `bun install` once, then `bun run dev:school`.
-3. Open a school at **http://northbridge.localhost:3002** (use a school that exists in your
-   API, e.g. one made with `seed_schools`). Chrome, Edge and Firefox send `*.localhost` to
-   your own computer without any setup.
+3. Open a school at **http://akwaaba-demo.localhost:3002** (the demo school made by the
+   API's `python manage.py seed_demo`, or any school that exists in your API). Chrome, Edge
+   and Firefox send `*.localhost` to your own computer without any setup.
 
 The defaults work locally; `.env.example` lists what can be set.
 

@@ -1,148 +1,131 @@
-# School platform — frontends
+# KenteEdu frontend
 
-One repository, two Next.js apps and the packages they share. The Django API is in its own
-repository (`school-platform-api`).
+KenteEdu is a school management platform built for schools in Ghana. A school signs up and gets its own address (`yourschool.kenteedu.com`). Everyone there signs in at that address: the head teacher, teachers, the bursar, parents and students. Each of them sees what their role allows: registers and gradebooks for teachers, fees and report cards for parents, the whole school for the head.
 
-```
-apps/
-  web/        Marketing site (now) and the school app (next). Port 3000.
-  console/    Platform console for the team, at console.<domain>. Port 3001.
-packages/
-  ui/         Design kit: tokens, base styles and components (@repo/ui/<name>)
-  api/        API client, errors, list envelope and the TanStack Query client (@repo/api)
-```
+This repository holds the three web apps people actually use, plus the code they share. The backend (a Django API) is in the [backend repository](https://github.com/ekatostore/kenteedu-backend), and you'll need it running for the school app and the console to work.
 
-The apps never import each other. Anything both need goes in a package, and the lint rules
-stop a package from importing app code.
+## The three apps
 
-## Requirements
+| App                | What it is                                                                                                                                                                                                                                                                                             | Local address                      |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
+| **`apps/web`**     | The public website: features, pricing, the "Request to join" form, and a sign-in page that finds your school and sends you there.                                                                                                                                                                      | http://localhost:3000              |
+| **`apps/console`** | The platform console, for the KenteEdu team: join requests and demos, setting up new schools, billing, backups, support sign-in and SMS sender IDs.                                                                                                                                                    | http://localhost:3001              |
+| **`apps/school`**  | The app each school runs on its own address: dashboards, students and staff, timetable, attendance, exams and report cards, fees, announcements, chat, settings and the optional modules (library, transport, hostel and more). It installs on a phone and keeps registers and scores working offline. | http://akwaaba-demo.localhost:3002 |
 
-- [Bun](https://bun.com) 1.2 or later: installs packages for every workspace and runs scripts
-- Node.js 24 LTS: Next.js, Vitest and Playwright run on Node (`nvm use` reads `.nvmrc`)
+Two shared packages sit underneath:
+
+- **`packages/ui`**: the design kit (colours, type, Kente details, buttons, dialogs, forms) and the self-hosted fonts.
+- **`packages/api`**: the API client, error handling and data-fetching setup.
+
+The apps never import from each other. Anything shared lives in a package.
+
+**Stack:** Next.js 16 (App Router, Turbopack), React, TypeScript, Tailwind CSS 4, TanStack Query, zod, Vitest and Playwright. The monorepo is managed with Bun workspaces.
+
+## Running it on your computer
+
+You'll need:
+
+- **[Bun](https://bun.com)** 1.2 or newer, to install packages and run scripts.
+- **Node.js 24** (the version in `.nvmrc`). Next.js and the tests run on it.
+- **The backend running** on port 8000 for the console and the school app. Its README walks you through it, including a demo school to play with. The public website works without it.
 
 Everything works the same on Windows, macOS and Linux.
 
-## Getting started
+### 1. Get the code and install
+
+```bash
+git clone https://github.com/ekatostore/kenteedu-frontend.git frontend
+cd frontend
+bun install
+```
+
+One `bun install` at the root installs every app and package.
+
+### 2. Settings (optional)
+
+Each app has a `.env.example`. The defaults already work on your own computer, so you only need a `.env.local` if you want to change something. To make one, copy it next to the example:
+
+```powershell
+copy apps\school\.env.example apps\school\.env.local
+```
+
+(`cp apps/school/.env.example apps/school/.env.local` on macOS or Linux.)
+
+One setting you may want: the public website sends its forms to built-in stand-ins by default, so it works without the backend. To send them to your local API instead, set `NEXT_PUBLIC_API_MOCKS=false` in `apps/web/.env.local`.
+
+### 3. Start an app
+
+Start each app in its own terminal:
+
+```bash
+bun run dev:web        # public website  → http://localhost:3000
+bun run dev:console    # console         → http://localhost:3001
+bun run dev:school     # school app      → http://<school>.localhost:3002
+```
+
+Then:
+
+- **The console**: open http://localhost:3001 and sign in with the account you made with `create_platform_admin` in the backend, plus the 6-digit code from your authenticator app.
+- **A school**: with the backend's demo school in place (`python manage.py seed_demo`), open **http://akwaaba-demo.localhost:3002**. Sign in as the head teacher, `akua.quaye@example.com`, or as a parent, `aba.amoah@example.com`. The password for both is `Akwaaba#Demo2026`. Try signing in as both, in two browser windows, to see the chat and notifications working live.
+
+Each school runs at its own `<school>.localhost` address, just as it will at `<school>.kenteedu.com`. Chrome, Edge and Firefox send any `*.localhost` address to your own computer, so there's nothing to set up.
+
+## Scripts
 
 Run these from the repository root.
 
-```bash
-bun install                  # every workspace at once; writes bun.lock (commit it)
+| Command                                          | What it does                                                              |
+| ------------------------------------------------ | ------------------------------------------------------------------------- |
+| `bun run dev:web` / `dev:console` / `dev:school` | Start one app in development mode                                         |
+| `bun run build`                                  | Production build of all three apps                                        |
+| `bun run lint`                                   | ESLint over the whole repository                                          |
+| `bun run typecheck`                              | TypeScript in every app and package                                       |
+| `bun run format`                                 | Prettier, including Tailwind class ordering                               |
+| `bun run test`                                   | Unit tests (Vitest) everywhere                                            |
+| `bun run test:e2e`                               | Browser tests (Playwright) for the public website                         |
+| `bun run check`                                  | Lint, types, formatting and unit tests in one go. Run it before you push. |
 
-bun run dev                  # the web app       → http://localhost:3000
-bun run dev:console          # the console       → http://localhost:3001
+Use `bun run test`, not `bun test`: `bun test` is Bun's own test runner, which doesn't read the Vitest setup.
+
+To run one app's tests on their own: `bun run --filter @repo/school test`.
+
+**Git hooks:** committing runs ESLint and Prettier on the files you've staged, and pushing runs the type checker. They're installed by `bun install`.
+
+**Code style:** the code carries no comments, by choice. Explanations live in the docs (below), so keep new code that way too.
+
+## Where things are
+
+```
+apps/
+  web/        public website
+  console/    platform console
+  school/     the school app
+    src/app/          routes (pages and layouts)
+    src/features/     one folder per area: attendance, fees, messages, settings…
+    src/lib/          small helpers shared by the app
+    public/sw.js      the service worker (installable app, offline, phone notifications)
+packages/
+  ui/         design kit, styles and fonts (@repo/ui/<component>)
+  api/        API client and data fetching (@repo/api)
+docs/         reference notes
 ```
 
-Environment files are per app and optional locally (the defaults work):
-`apps/web/.env.example` and `apps/console/.env.example` → copy to `.env.local` next to them.
+The console and the school app never call the API directly from the browser. They call `/api/…` on their own address, and Next.js forwards it to the backend. That keeps sign-in cookies tied to the app (and to each school) and avoids cross-site requests.
 
-The console needs the Django API running (`python manage.py runserver` → port 8000). It
-forwards `/api/*` there, so sign in with a console account you created with the API's
-`create_platform_admin` command (see the API's README).
+## Troubleshooting
 
-## Scripts (from the root)
+- **The page shows a school error, or sign-in fails straight away**: check that the backend is running on port 8000, and that the school exists (`python manage.py seed_demo` for the demo).
+- **"Port 3002 is already in use"**: a previous dev server is still running. On Windows, Ctrl+C doesn't always stop it when it was started with `bun run dev:school`. Close that terminal, or free the port:
 
-| Script                | What it does                                                 |
-| --------------------- | ------------------------------------------------------------ |
-| `bun run dev`         | Web app dev server (same as `dev:web`)                       |
-| `bun run dev:console` | Console dev server                                           |
-| `bun run build`       | Production build of both apps (`build:web`, `build:console`) |
-| `bun run lint`        | ESLint over the whole repository (one config, at the root)   |
-| `bun run typecheck`   | TypeScript in every workspace                                |
-| `bun run format`      | Prettier with Tailwind class sorting, everywhere             |
-| `bun run test`        | Vitest in every workspace                                    |
-| `bun run test:e2e`    | Playwright end-to-end tests for the web app                  |
-| `bun run check`       | Lint, types, formatting and unit tests in one go             |
-
-To run one workspace's script: `bun run --filter @repo/console test`.
-
-> Use `bun run test`, not `bun test`: `bun test` is Bun's own test runner and doesn't read the
-> Vitest configs.
-
-## Shared packages
-
-- **`@repo/ui`** — import each component by name: `import { Button } from "@repo/ui/button"`.
-  Also `@repo/ui/cn` (class names), `@repo/ui/brand` (the product name, not final yet) and the
-  styles. Each app's `globals.css` starts with:
-
-  ```css
-  @import "tailwindcss";
-  @import "@repo/ui/styles/tokens.css";
-  @import "@repo/ui/styles/base.css";
-  @source "../../../../packages/ui/src"; /* so Tailwind makes the classes the kit uses */
+  ```powershell
+  Get-NetTCPConnection -LocalPort 3002 -State Listen | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
   ```
 
-  New primitives go in `packages/ui/src/components/` (one file each, with a test where there's
-  behaviour). They must work in both apps.
+  Running the app from its own folder (`cd apps/school`, then `bun run dev`) lets Ctrl+C stop it normally.
 
-- **`@repo/api`** — `createApiClient({ baseUrl })` gives an app its `api.get/post/…`, with
-  timeouts, the CSRF header, typed `ApiError`s and optional zod checks of every response.
-  `paginated(schema)` reads the API's `{count, page, page_size, total_pages, results}`.
-  `@repo/api/query` makes the TanStack Query client (and tells an app when a session ends).
+- **The app runs old code after an update** (errors like "… is not a function"): stop the dev server, delete the app's `.next` folder and start again. If you've turned on the service worker in development (`NEXT_PUBLIC_ENABLE_SW=true`), also clear the site's data in the browser (DevTools → Application → Storage → Clear site data).
+- **Something odd after pulling changes**: run `bun install` again. Someone may have added a package.
 
-The packages ship TypeScript source; each app lists them in `transpilePackages`.
+## Going live
 
-## Deploying (Vercel)
-
-Three Vercel projects from this one repository (the full go-live order, with DNS and the
-API, is in the API's `docs/deploy-checklist.md`):
-
-| Project | Root Directory | Domain                             | Environment variables                                                  |
-| ------- | -------------- | ---------------------------------- | ---------------------------------------------------------------------- |
-| Web     | `apps/web`     | `kenteedu.com`, `www.kenteedu.com` | see `apps/web/README.md`                                               |
-| Console | `apps/console` | `console.kenteedu.com`             | `API_ORIGIN`, `NEXT_PUBLIC_TENANT_ROOT_DOMAIN`                         |
-| School  | `apps/school`  | `*.kenteedu.com`                   | `API_ORIGIN`, `NEXT_PUBLIC_TENANT_ROOT_DOMAIN`, `NEXT_PUBLIC_SITE_URL` |
-
-Vercel finds the workspace root, installs with Bun from `bun.lock`, and builds the app in the
-Root Directory. Set Node.js to 24.x in each project.
-
-On the API (Render), when traffic arrives through Vercel's `/api` forwarding there are two
-proxies in front of Django (Vercel, then Render): set `TRUSTED_PROXY_COUNT=2` so rate limits
-and the audit log see the visitor's real IP address. Add the console's address to the API's
-`CONSOLE_URL`.
-
-### Error monitoring (Sentry)
-
-Each app loads Sentry in `src/instrumentation.ts` (server and edge) and
-`src/instrumentation-client.ts` (browser), with the shared settings from
-`@repo/api/monitoring`. It stays off until `NEXT_PUBLIC_SENTRY_DSN` is set. Errors are tagged
-with the app (`web`, `console`, `school`); no IP addresses, cookies or request bodies are
-sent, and tokens are cut out of addresses. The Sentry ingest address is added to each app's
-Content Security Policy automatically.
-
-Set `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` on Vercel to upload source maps at
-build time; without them the build still works.
-
-### The installable school app (P1)
-
-`apps/school` is a PWA: `src/app/manifest.ts` (named after the school, from the API),
-`src/app/pwa-icon/[size]` (the school's letter on its colour) and `public/sw.js`, registered
-by `features/pwa/service-worker.tsx` as `/sw.js?v=<commit>`.
-
-- The service worker keeps the built code and the pages that open offline (registers,
-  gradebook, `/changes`, dashboard); any other page offline shows `/offline`. It never caches
-  `/api`. It also shows phone notifications (Web Push) and opens their page when tapped.
-- `features/offline`: what the API sent is kept per person in IndexedDB
-  (`offlineFirst`), saves made offline wait in an outbox and are sent by `useSync()` in the
-  shell; conflicts are chosen on `/changes`. Sign-out (and 7 days unused) deletes it all.
-- It runs in production builds. To try it with `bun run dev`, set `NEXT_PUBLIC_ENABLE_SW=true`
-  in `apps/school/.env.local` (then reload twice after code changes, or untick it in the
-  browser's Application tab). Chrome DevTools → Application → Service workers → Offline
-  lets you test without unplugging.
-
-### Security notes (review of 3 Dec 2026)
-
-- The API client (`@repo/api`) sends cookies to this site's own origin only
-  (`credentials: "same-origin"`). The console and school apps call `/api` on their own
-  address; the website's cross-origin forms carry no cookies.
-- Addresses that arrive in data are followed only when expected: checkout redirects go to
-  Paystack over https or stay in the app (`apps/school/src/lib/safe-url.ts`); a file is opened
-  in a tab only when it's a PDF; newsletter report links are links only when they're http(s);
-  the service worker opens in-app paths only.
-- Still to do before launch: `script-src` allows inline scripts in all three apps. Tightening it
-  needs a per-request nonce (which makes every page dynamic) and a real build to test.
-
-## Continuous integration
-
-`.github/workflows/ci.yml` runs lint, types, formatting and unit tests for every workspace,
-builds both apps, runs the web app's end-to-end tests, and scores the web app with Lighthouse.
+Each app is its own Vercel project from this one repository (Root Directory `apps/web`, `apps/console` or `apps/school`). The school app takes the wildcard domain (`*.kenteedu.com`). [docs/details.md](docs/details.md) covers the environment variables, error monitoring, the installable school app and the security notes. The full go-live order, including the backend and DNS, is in the backend's `docs/deploy-checklist.md`.
