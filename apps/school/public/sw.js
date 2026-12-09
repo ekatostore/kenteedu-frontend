@@ -1,17 +1,6 @@
-/* KenteEdu school app: service worker (P1).
- *
- * - Keeps the app's code (Next.js /_next/static files, which never change once built) and the
- *   pages that must open offline: registers, the gradebook, "Changes on this phone" and the
- *   dashboard. Pages carry no personal data (the app fills them from the API), and the API
- *   (/api/...) is never cached here: what's kept for offline is in IndexedDB, per person,
- *   and goes at sign-out.
- * - Any other page opened offline shows /offline.
- * - Phone notifications (Web Push): shows them, and opens the right page when tapped.
- *
- * Registered as /sw.js?v=<build>, so each deployment gets a fresh cache.
- */
 
 const VERSION = new URL(self.location.href).searchParams.get("v") || "dev";
+const DEVELOPMENT = VERSION === "dev";
 const CODE = `kenteedu-code-${VERSION}`;
 const PAGES = `kenteedu-pages-${VERSION}`;
 const KEEP_PAGES = ["/attendance", "/exams/gradebook", "/changes", "/dashboard", "/offline"];
@@ -21,7 +10,6 @@ function isPage(url) {
   return KEEP_PAGES.includes(url.pathname);
 }
 
-/** A page and the code files its HTML names. */
 async function keepPage(path) {
   const response = await fetch(path, { credentials: "same-origin", cache: "no-store" });
   if (!response.ok || response.redirected) return;
@@ -81,13 +69,21 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/")) return; // never: personal data
+  if (url.pathname.startsWith("/api/")) return;
 
-  // Built code and fonts: they never change, so the kept copy is the answer.
   if (url.pathname.startsWith("/_next/static/")) {
     event.respondWith(
       (async () => {
         const code = await caches.open(CODE);
+        if (DEVELOPMENT) {
+          try {
+            const response = await fetch(request);
+            if (response.ok) event.waitUntil(code.put(request, response.clone()));
+            return response;
+          } catch {
+            return (await code.match(request, { ignoreVary: true })) || Response.error();
+          }
+        }
         const kept = await code.match(request, { ignoreVary: true });
         if (kept) return kept;
         const response = await fetch(request);
@@ -98,7 +94,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Opening a page: the network first; offline, the kept page, or /offline.
   if (request.mode === "navigate") {
     event.respondWith(
       (async () => {
@@ -119,9 +114,7 @@ self.addEventListener("fetch", (event) => {
   }
 });
 
-// --- phone notifications --------------------------------------------------------------------
 
-/** A path inside this app ("/fees"), never another address ("//evil.example", "https://…"). */
 function inAppLink(link) {
   return (
     typeof link === "string" &&
@@ -158,7 +151,7 @@ self.addEventListener("notificationclick", (event) => {
   event.waitUntil(
     (async () => {
       const target = new URL(link, self.location.origin);
-      if (target.origin !== self.location.origin) return; // never leaves this school's app
+      if (target.origin !== self.location.origin) return;
       const open = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
       for (const client of open) {
         if (new URL(client.url).origin !== target.origin) continue;
