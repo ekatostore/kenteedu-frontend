@@ -44,8 +44,6 @@ function identifierProblem(value: string): string | null {
   return null;
 }
 
-// --- password (03/02) ----------------------------------------------------------------------------
-
 function PasswordStep({
   onResult,
   onUseCode,
@@ -148,8 +146,6 @@ function PasswordStep({
     </>
   );
 }
-
-// --- one-time code by SMS (03/02) ----------------------------------------------------------------
 
 function CodeRequestStep({
   onSent,
@@ -308,8 +304,6 @@ function ResendButton({ left, onResend }: { left: number; onResend: () => void }
   );
 }
 
-// --- two-step verification (03/12) ----------------------------------------------------------------
-
 function TwoStepStep({
   challenge,
   onResult,
@@ -424,8 +418,6 @@ function TwoStepStep({
   );
 }
 
-// --- the page ------------------------------------------------------------------------------------
-
 function SignInFlow() {
   const router = useRouter();
   const params = useSearchParams();
@@ -476,7 +468,6 @@ function SignInFlow() {
   }
 }
 
-/** Screens 03/02 and 03/12: password or SMS code, then two-step when the account has it. */
 export function SignInPage() {
   return (
     <AuthShell panel={() => <SignInPanel />}>
@@ -486,7 +477,6 @@ export function SignInPage() {
   );
 }
 
-/** "School accounts are created by the KenteEdu team", under every step as on 03/02. */
 function SchoolNote() {
   const school = useSchoolBrand();
   return school.data ? <AccountsNote address={school.data.address} /> : null;

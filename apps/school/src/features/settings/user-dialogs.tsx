@@ -21,8 +21,6 @@ import {
   type UserAction,
 } from "./api";
 
-// --- change role ------------------------------------------------------------------------------
-
 function ChangeRoleForm({
   user,
   roles,
@@ -111,8 +109,6 @@ export function ChangeRoleDialog({
     </Dialog>
   );
 }
-
-// --- one person: suspend, reactivate, reset password or two-step, resend invitation -------------
 
 const COPY: Record<
   UserAction,
@@ -267,8 +263,6 @@ export function UserActionDialog({
   );
 }
 
-// --- several people ---------------------------------------------------------------------------
-
 export const BULK_COPY: Record<
   BulkAction,
   { label: string; title: string; body: string; busy: string; danger?: boolean }
@@ -360,7 +354,6 @@ function BulkForm({
     <form
       onSubmit={(event) => {
         event.preventDefault();
-        // The selection is cleared once it's done; the results stay here to read.
         run.mutate({ action, ids: users.map((user) => user.id) }, { onSuccess: onFinished });
       }}
       noValidate

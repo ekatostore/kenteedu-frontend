@@ -15,7 +15,6 @@ const PREP_KEY = "kenteedu.offline.prepared";
 const MAX_REGISTERS = 6;
 const MAX_GRADEBOOKS = 8;
 
-/** The pages that must open with no connection (the service worker keeps them). */
 export const OFFLINE_PAGES = ["/attendance", "/exams/gradebook", "/changes", "/dashboard"];
 
 function preparedToday(owner: string, day: string): boolean {
@@ -29,16 +28,9 @@ function preparedToday(owner: string, day: string): boolean {
 function markPrepared(owner: string, day: string) {
   try {
     localStorage.setItem(PREP_KEY, `${owner}:${day}`);
-  } catch {
-    // private mode
-  }
+  } catch {}
 }
 
-/**
- * Once a day, while online, keep on the phone what a teacher needs offline: today's register
- * for each class they take (which also keeps the class list for other days) and their own
- * gradebooks. Everything goes through the normal requests, so the API's rules still apply.
- */
 async function prepare(canRegister: boolean, canScore: boolean) {
   if (canRegister) {
     const classes = await fetchAttendanceClasses();
@@ -56,7 +48,6 @@ async function prepare(canRegister: boolean, canScore: boolean) {
   }
 }
 
-/** In the app shell: sends what's waiting, tidies the device, keeps today's work for offline. */
 export function OfflineEngine() {
   const { account, can } = useSession();
   useSync();
@@ -75,9 +66,8 @@ export function OfflineEngine() {
       void prepare(canRegister, canScore)
         .then(() => markPrepared(account.id, day))
         .catch(() => undefined);
-      // The service worker keeps these pages' code for offline.
       navigator.serviceWorker?.controller?.postMessage({ type: "keep", pages: OFFLINE_PAGES });
-    }, 3_000); // after the page the person opened has loaded
+    }, 3_000);
     return () => window.clearTimeout(timer);
   }, [account.id, canRegister, canScore]);
 

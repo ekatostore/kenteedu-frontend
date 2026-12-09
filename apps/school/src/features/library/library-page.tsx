@@ -529,7 +529,6 @@ function Library() {
   );
 }
 
-/** Library (/library): the desk, catalogue, loans and settings; others see their loans. */
 export function LibraryPage() {
   return (
     <RequiresAccess module="library">

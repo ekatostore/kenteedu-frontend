@@ -4,10 +4,6 @@ import { isGhanaPhone } from "@/lib/phone";
 
 import type { PlatformSettings, SettingsChanges } from "./api";
 
-/**
- * Who may use "Sign in as support", as one choice on 02/18. The API keeps it as two
- * switches: does the school admin have to allow it, and is it for the Super Admin only.
- */
 export const SUPPORT_SIGN_IN = [
   {
     value: "approval",
@@ -45,7 +41,6 @@ export function supportSignIn(approval: boolean, superAdminOnly: boolean): Suppo
   );
 }
 
-/** The API's range for "Lock accounts after N failed sign-ins". */
 export const LOCKOUT_CHOICES = [3, 4, 5, 6, 7, 8, 9, 10] as const;
 export const MAX_ALERT_EMAILS = 20;
 
@@ -54,7 +49,6 @@ export interface SettingsForm {
   company_tin: string;
   support_phone: string;
   support_email: string;
-  /** Typed as text: one address per line, or separated by commas. */
   onboarding_alert_emails: string;
   custom_domains_enabled: boolean;
   support_sign_in: SupportSignIn;
@@ -81,7 +75,6 @@ export function settingsForm(settings: PlatformSettings): SettingsForm {
   };
 }
 
-/** Addresses from the text box: split on commas, semicolons and spaces, lower-cased, no repeats. */
 export function parseEmails(value: string): string[] {
   const found: string[] = [];
   for (const part of value.split(/[\s,;]+/)) {
@@ -115,7 +108,6 @@ export function validateSettings(form: SettingsForm): SettingsErrors {
   return errors;
 }
 
-/** Only what changed, so the audit log says exactly what was changed. */
 export function settingsChanges(form: SettingsForm, base: PlatformSettings): SettingsChanges {
   const changes: SettingsChanges = {};
   const trimmed = {
@@ -150,7 +142,6 @@ export function settingsChanges(form: SettingsForm, base: PlatformSettings): Set
   return changes;
 }
 
-/** The API's field errors keyed to this form (the two support switches share one control). */
 export function settingsErrorsFromApi(fieldErrors: FieldErrors): SettingsErrors {
   const errors: SettingsErrors = {};
   for (const field of [
@@ -165,7 +156,6 @@ export function settingsErrorsFromApi(fieldErrors: FieldErrors): SettingsErrors 
     const message = fieldErrors[field]?.[0];
     if (message) errors[field] = message;
   }
-  // A list's errors may come keyed by position ("onboarding_alert_emails.2").
   const alert = Object.entries(fieldErrors).find(([key]) =>
     key.startsWith("onboarding_alert_emails"),
   )?.[1]?.[0];

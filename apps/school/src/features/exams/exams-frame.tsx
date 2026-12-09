@@ -10,7 +10,6 @@ import { RequiresAccess } from "@/features/shell/status-pages";
 
 export type ExamTab = "assessments" | "gradebook" | "timetable" | "approval" | "report-cards";
 
-/** Exams & results header and tabs (06/06). Approval shows to whole-school staff only. */
 export function ExamsFrame({
   tab,
   title,
@@ -21,7 +20,6 @@ export function ExamsFrame({
   children,
 }: {
   tab: ExamTab;
-  /** The module the page needs (report cards are their own module). */
   module?: string;
   title: string;
   eyebrow: string;

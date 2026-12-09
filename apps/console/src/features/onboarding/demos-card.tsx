@@ -83,7 +83,6 @@ function DemoRow({ demo, requestId }: { demo: Demo; requestId: string }) {
   );
 }
 
-/** Demos booked for this request (02/16 creates them). Upcoming ones first. */
 export function DemosCard({ demos, requestId }: { demos: Demo[]; requestId: string }) {
   if (demos.length === 0) return null;
   const sorted = [...demos].sort((a, b) => Date.parse(b.starts_at) - Date.parse(a.starts_at));

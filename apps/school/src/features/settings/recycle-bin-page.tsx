@@ -420,7 +420,6 @@ function Bin() {
   );
 }
 
-/** Settings → Recycle bin (09/06): restore what was deleted, or delete it for good. */
 export function RecycleBinPage() {
   const { can } = useSession();
   if (!can("settings")) {

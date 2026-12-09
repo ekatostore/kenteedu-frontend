@@ -51,7 +51,6 @@ function LinkForm({
       onSuccess: (created) => onDone(`${created.guardian.full_name} is linked.`),
       onError: (failure) => {
         if (!(failure instanceof ApiError)) return;
-        // The API names this form's fields without the "guardians.0." prefix.
         const fields = errorsFromApi(
           Object.fromEntries(
             Object.entries(failure.fieldErrors).map(([key, value]) => [

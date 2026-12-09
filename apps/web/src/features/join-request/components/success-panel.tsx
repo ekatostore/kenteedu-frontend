@@ -35,7 +35,6 @@ export interface SuccessPanelProps {
   headingRef?: Ref<HTMLHeadingElement>;
 }
 
-/** Replaces the form after a successful request ("Request received" design). */
 export function SuccessPanel({ data, receipt, headingRef }: SuccessPanelProps) {
   const confirmation = confirmationLabel(receipt.confirmationChannels);
   const timeline = [

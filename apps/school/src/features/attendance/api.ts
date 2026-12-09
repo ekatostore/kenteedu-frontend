@@ -18,8 +18,6 @@ import {
 import { drop, itemFor, put, recall, remember } from "@/features/offline/store";
 import { api } from "@/lib/api";
 
-/** Attendance (06/05, 06/13): backend apps/attendance/views.py. */
-
 const text = z
   .string()
   .nullish()
@@ -29,8 +27,6 @@ const ref = z.object({ id: z.string(), name: z.string() });
 const classesSchema = z.object({
   sessions: z.array(z.object({ key: z.string(), label: z.string() })),
   sms_absent_default: z.boolean(),
-  // Teachers: the classes they're class teacher of. Whole-school staff: every class, with
-  // its class teacher's name (they stand in when the class teacher is away).
   results: z.array(
     ref.extend({ is_class_teacher: z.boolean(), class_teacher: z.string().nullish() }),
   ),
@@ -79,9 +75,7 @@ export const sheetSchema = z.object({
   send_sms_default: z.boolean().optional(),
   problem: z.string().nullish(),
   sms_queued: z.number().optional(),
-  /** The API already had exactly this (a resend from a phone that lost the answer). */
   unchanged: z.boolean().optional(),
-  /** Saved on this phone only, waiting to be sent (never from the API). */
   queued: z.boolean().optional(),
 });
 
@@ -183,8 +177,6 @@ export function useAttendanceClasses(enabled = true) {
   });
 }
 
-/** The register as the phone has it: the API's copy (or a blank one from the class list for a
- * day never opened online), with anything waiting to be sent on top. */
 async function keptSheet(classId: string, date: string, session: string) {
   const key = registerKey(classId, date, session);
   const saved = await recall<Sheet>(key);
@@ -237,18 +229,17 @@ export interface RegisterBody {
   send_sms: boolean;
 }
 
-/** Without a connection the register is kept on this phone and sent later (P1). */
 async function saveOrQueue({ label, ...body }: RegisterBody & { label?: string }): Promise<Sheet> {
   const key = registerKey(body.school_class, body.date, body.session);
   try {
     const sheet = await api.put("v1/attendance/register/", body, { schema: sheetSchema });
     void remember(key, sheet);
-    await drop(key); // anything older waiting for this register is replaced by what just went
+    await drop(key);
     return sheet;
   } catch (error) {
     if (!isOfflineError(error)) throw error;
     const kept = await keptSheet(body.school_class, body.date, body.session);
-    if (!kept) throw error; // this browser couldn't keep anything (storage blocked)
+    if (!kept) throw error;
     const item = queueRegister(
       await itemFor<RegisterItem>(key),
       body,
@@ -316,7 +307,6 @@ export function useSaveAttendanceSettings() {
   });
 }
 
-/** A class's attendance this term (class detail). */
 export function useClassFigures(classId: string, enabled = true) {
   return useQuery({
     queryKey: attendanceKeys.classFigures(classId),

@@ -6,11 +6,6 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn";
 
-/**
- * Side panel built on Radix Dialog: focus is trapped inside, Escape closes it, focus returns
- * to the trigger, and the page behind is hidden from screen readers and can't scroll.
- * Slides with transform; the overlay fades with opacity.
- */
 export const Sheet = DialogPrimitive.Root;
 export const SheetTrigger = DialogPrimitive.Trigger;
 export const SheetClose = DialogPrimitive.Close;
@@ -18,7 +13,6 @@ export const SheetTitle = DialogPrimitive.Title;
 export const SheetDescription = DialogPrimitive.Description;
 
 export interface SheetContentProps extends ComponentProps<typeof DialogPrimitive.Content> {
-  /** Dark uses the brand surface (mobile navigation); light uses the cream surface. */
   tone?: "dark" | "light";
   closeLabel?: string;
 }

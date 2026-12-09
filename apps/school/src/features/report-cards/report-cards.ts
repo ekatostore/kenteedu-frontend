@@ -1,7 +1,5 @@
 import type { Card, ClassCards, Remarks } from "./api";
 
-/** Report cards (06/08). */
-
 export const REMARK_FIELDS = [
   "conduct",
   "interests",
@@ -26,7 +24,6 @@ export const REMARK_LABELS: Record<keyof Remarks, string> = {
   promoted_to: "Promoted to",
 };
 
-/** The typed remarks that differ from the card's, trimmed, as the API takes them. */
 export function remarkChanges(
   saved: Remarks,
   typed: Partial<Remarks>,
@@ -41,7 +38,6 @@ export function remarkChanges(
   return changes;
 }
 
-/** "1 (80–100) Highest · 2 (70–79) Higher …". */
 export function gradingLine(key: Card["grading_key"]): string {
   return key
     .map(
@@ -53,7 +49,6 @@ export function gradingLine(key: Card["grading_key"]): string {
 
 export const score = (value: number | null) => (value === null ? "—" : String(value));
 
-/** Where a student sits in the class list, and who comes before and after. */
 export function neighbours(rows: ClassCards["results"], studentId: string) {
   const index = rows.findIndex((row) => row.student.id === studentId);
   return {
@@ -63,11 +58,9 @@ export function neighbours(rows: ClassCards["results"], studentId: string) {
   };
 }
 
-/** "34 of 38 remarks complete". */
 export const remarksLine = (list: Pick<ClassCards, "remarks_done" | "students">) =>
   `${list.remarks_done} of ${list.students} remarks complete`;
 
-/** The first subjects not yet approved, for the publish note. */
 export function notApprovedLine(subjects: string[]): string {
   if (subjects.length === 0) return "";
   const shown = subjects.slice(0, 4).join(", ");

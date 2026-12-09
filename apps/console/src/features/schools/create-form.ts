@@ -1,8 +1,3 @@
-/**
- * The create-school form (02/04) as plain data: starting values, checks, the first-invoice
- * estimate and what's sent to the API. No React here, so it's easy to test.
- */
-
 import { cedis, longDate, parseDay } from "@/lib/format";
 import { isGhanaPhone } from "@/lib/phone";
 
@@ -33,7 +28,6 @@ export interface CreateValues {
 export type CreateField = keyof CreateValues;
 export type CreateErrors = Partial<Record<CreateField, string>>;
 
-/** Fields in the order they appear, for the error summary. */
 export const FIELD_ORDER: CreateField[] = [
   "name",
   "school_type",
@@ -65,10 +59,6 @@ const FILLER = new Set([
   "of",
 ]);
 
-/**
- * A subdomain from the school's name, as the API suggests it: "St. Monica’s Prep School" →
- * "stmonicasprep". The API still checks it's free.
- */
 export function slugFrom(name: string): string {
   const words = name
     .toLowerCase()
@@ -82,14 +72,12 @@ export function slugFrom(name: string): string {
   return (core.length > 0 ? core : words).join("").slice(0, 30);
 }
 
-/** "tema-hills" → "tenant_tema_hills" (02/04 shows it; the API makes the real one). */
 export function databaseNameFor(slug: string): string {
   return slug ? `tenant_${slug.replace(/-/g, "_")}` : "";
 }
 
 export const SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/;
 
-/** Ghana's date today ("2026-11-29"): Ghana keeps GMT all year. */
 export function today(now: Date = new Date()): string {
   return now.toISOString().slice(0, 10);
 }
@@ -128,7 +116,6 @@ export function initialValues(
     discount: draft?.subscription.discount ?? "none",
     database_server: options.servers[0]?.name ?? "",
     seed_defaults: draft?.seed_defaults ?? true,
-    // A request lists what the school asked for; otherwise everything but multi-campus.
     allowed_modules:
       draft && draft.allowed_modules.length > 0
         ? draft.allowed_modules
@@ -138,7 +125,6 @@ export function initialValues(
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** What's wrong before anything is sent. The API checks again (and checks the subdomain). */
 export function validate(values: CreateValues): CreateErrors {
   const errors: CreateErrors = {};
   if (values.name.trim().length < 2) errors.name = "Enter the school’s name.";
@@ -202,7 +188,6 @@ export function toInput(
   };
 }
 
-/** The API's field paths ("admin.email") on the form's fields ("admin_email"). */
 const API_FIELDS: Record<string, CreateField> = {
   "admin.full_name": "admin_name",
   "admin.email": "admin_email",
@@ -232,10 +217,6 @@ function amount(value: number): string {
   return cedis(value).replace(/^GH₵ /, "");
 }
 
-/**
- * "650 students × GH₵ 25 = GH₵ 16,250 for Term 1, issued when the trial ends on 14 Dec 2026."
- * Null until the plan and student count make sense.
- */
 export function firstInvoiceText(values: CreateValues, options: SchoolOptions): string | null {
   const plan = options.plans.find((option) => option.code === values.plan);
   const students = Number(values.estimated_students.replace(/,/g, ""));
@@ -254,7 +235,6 @@ export function firstInvoiceText(values: CreateValues, options: SchoolOptions): 
   return text;
 }
 
-/** "Save 13%": how much cheaper a year on the yearly plan is than three terms. */
 export function yearlySaving(options: SchoolOptions): number | null {
   const term = options.plans.find((plan) => plan.per === "term");
   const year = options.plans.find((plan) => plan.per === "year");

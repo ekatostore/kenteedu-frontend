@@ -20,7 +20,6 @@ interface ContactMethod {
   icon: LucideIcon;
   label: string;
   value: string;
-  /** null while the detail is a placeholder — shown as text, not a link. */
   href: string | null;
   note: string;
   external?: boolean;
@@ -49,7 +48,6 @@ function ContactMethodItem({ icon: Icon, label, value, href, note, external }: C
             )}
           </a>
         ) : (
-          // TODO(copy): becomes a link automatically once the real detail is in siteConfig.
           <p className="text-title font-bold break-words text-ink">{value}</p>
         )}
         <p className="text-body-sm text-muted">{note}</p>

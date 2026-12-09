@@ -21,10 +21,6 @@ const TABS: { key: FeesTab; label: string; href: string }[] = [
   { key: "defaulters", label: "Defaulters", href: "/fees/defaulters" },
 ];
 
-/**
- * Fees & payments' header and tabs (08/01). The school-wide pages are for staff who see the
- * whole school (the API's rule); parents get their own fees page.
- */
 export function FeesFrame({
   tab,
   title = "Fees & payments",

@@ -1,6 +1,5 @@
 import { dayHeading } from "@/lib/format";
 
-/** Items (newest first) in runs by day: [{heading: "Today", items}, {heading: "Yesterday", …}]. */
 export function groupByDay<T extends { created_at: string }>(
   items: readonly T[],
   now: Date = new Date(),
@@ -15,7 +14,6 @@ export function groupByDay<T extends { created_at: string }>(
   return groups;
 }
 
-/** "a@x.com, b@y.com\nc@z.com" → ["a@x.com", "b@y.com", "c@z.com"] (blank parts dropped). */
 export function emailList(value: string): string[] {
   return value
     .split(/[\s,;]+/)
@@ -25,7 +23,6 @@ export function emailList(value: string): string[] {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** The first address that doesn't look like one, or null. The API checks properly. */
 export function badEmail(emails: readonly string[]): string | null {
   return emails.find((email) => !EMAIL.test(email)) ?? null;
 }

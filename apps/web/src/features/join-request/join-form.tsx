@@ -72,7 +72,6 @@ type FocusRequest =
   | { target: "step"; step: number }
   | { target: "field"; id: string };
 
-// "Today" only exists in the browser; the server renders no min/max and the client fills them in.
 const noSubscription = () => () => {};
 function useTodayInGhana(): string | undefined {
   return useSyncExternalStore(noSubscription, todayInGhana, () => undefined);
@@ -87,17 +86,9 @@ function Placeholder({ children }: { children: ReactNode }) {
 }
 
 export interface JoinFormProps {
-  /** Sidebar content ("What happens next"); hidden once the request is sent. */
   aside: ReactNode;
 }
 
-/**
- * "Request to join" form.
- * - Desktop: four numbered sections on one page. Phones: one step at a time (Back / Next).
- * - Validates a field when you leave it, then as you type. A failed submit shows a linked
- *   error summary and moves focus to it; on phones it jumps to the step with the problem.
- * - Answers are kept as a draft in this tab; ?plan= and ?students= links pre-fill the form.
- */
 export function JoinForm({ aside }: JoinFormProps) {
   const {
     register,
@@ -124,7 +115,6 @@ export function JoinForm({ aside }: JoinFormProps) {
   const startedAtRef = useRef(0);
   const today = useTodayInGhana();
 
-  // Restore this tab's draft, then apply ?plan= / ?students= from pricing links.
   useEffect(() => {
     startedAtRef.current = Date.now();
     const draft = loadDraft();
@@ -134,7 +124,6 @@ export function JoinForm({ aside }: JoinFormProps) {
     }
   }, [reset]);
 
-  // Save a draft shortly after the person stops typing.
   useEffect(() => {
     let timer: number | undefined;
     const unsubscribe = subscribe({
@@ -150,7 +139,6 @@ export function JoinForm({ aside }: JoinFormProps) {
     };
   }, [subscribe]);
 
-  // Move focus once the DOM shows the new step, error summary or confirmation.
   useEffect(() => {
     if (!focusRequest) return;
     let element: HTMLElement | null = null;
@@ -162,7 +150,6 @@ export function JoinForm({ aside }: JoinFormProps) {
 
     if (!element) return;
     element.focus({ preventScroll: true });
-    // Honours `scroll-behavior` (smooth, or instant with reduced motion) and scroll-padding.
     element.scrollIntoView?.({ block: focusRequest.target === "field" ? "center" : "start" });
   }, [focusRequest]);
 
@@ -261,7 +248,6 @@ export function JoinForm({ aside }: JoinFormProps) {
         onSubmit={(event) => void handleSubmit(onValid, onInvalid)(event)}
         className="flex min-w-0 flex-col gap-5"
       >
-        {/* Phone progress bar (the step number is in each section's heading). */}
         <div
           aria-hidden="true"
           className="h-1.5 overflow-hidden rounded-full bg-surface-muted md:hidden"
@@ -276,7 +262,6 @@ export function JoinForm({ aside }: JoinFormProps) {
           <ErrorSummary ref={summaryRef} errors={summaryItems} onSelect={revealField} />
         )}
 
-        {/* Honeypot: invisible to people and assistive tech; bots tend to fill it in. */}
         <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
           <label htmlFor="join-hp">Leave this field empty</label>
           <input
@@ -656,7 +641,6 @@ export function JoinForm({ aside }: JoinFormProps) {
           </div>
         </section>
 
-        {/* Phone step navigation. */}
         <div className="sticky bottom-0 z-10 -mx-5 flex gap-3 border-t border-line bg-surface-raised px-5 py-4 md:hidden">
           {step > 0 && (
             <Button

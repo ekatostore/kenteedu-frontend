@@ -501,7 +501,6 @@ function Subjects() {
   );
 }
 
-/** Subjects & teacher assignment (06/03). */
 export function SubjectsPage() {
   return (
     <RequiresAccess module="subjects">

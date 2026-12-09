@@ -24,13 +24,11 @@ const PAGES: Record<StepKey, ComponentType> = {
   review: ReviewStep,
 };
 
-/** /setup/<step>: one step of the wizard. */
 export function SetupStep({ step }: { step: StepKey }) {
   const Page = PAGES[step];
   return <Page />;
 }
 
-/** /setup: picks up where the school left off. */
 export function SetupStart() {
   const router = useRouter();
   const state = useSetupState();

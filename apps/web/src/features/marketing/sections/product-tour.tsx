@@ -20,7 +20,6 @@ const screens: Record<TourId, (props: { description: string }) => ReactNode> = {
   parent: ParentScreen,
 };
 
-/** One moment from the role's day, floating over the stage. Decorative: the copy says it. */
 function HighlightCard({ stop }: { stop: TourStop }) {
   const Icon = stop.highlight.icon;
   return (
@@ -62,7 +61,6 @@ function TourPanel({ stop, index }: { stop: TourStop; index: number }) {
         </ul>
       </div>
 
-      {/* Stage: brand panel with soft light, a Kente edge and a dotted grid. */}
       <div
         data-surface="dark"
         className={cn(
@@ -85,7 +83,6 @@ function TourPanel({ stop, index }: { stop: TourStop; index: number }) {
   );
 }
 
-/** "See it in action": one tab per role, each with a mock-up of that role's screen. */
 export function ProductTour() {
   return (
     <section id="tour" aria-labelledby="tour-title" className="bg-surface-muted py-section">

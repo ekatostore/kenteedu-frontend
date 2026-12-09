@@ -20,10 +20,6 @@ import { ReportCardSheet } from "./report-card-sheet";
 
 const PDF = "application/pdf, application/json";
 
-/**
- * One report card (06/08) on its own address: where the "Report card ready" message links
- * (`/report-cards/<student>?term=<term>`), and what parents and students open.
- */
 export function CardPage({ id }: { id: string }) {
   const { account } = useSession();
   const params = useSearchParams();

@@ -10,7 +10,6 @@ import { RequiresAccess } from "@/features/shell/status-pages";
 
 import { ACADEMIC_TABS, type AcademicTab } from "./academic";
 
-/** Academic setup's header and tabs (06/01): each tab is its own address. */
 export function AcademicFrame({
   tab,
   title = "Academic setup",

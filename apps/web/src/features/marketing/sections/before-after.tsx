@@ -9,7 +9,6 @@ import { beforeAfterRows } from "../content/before-after";
 
 const afterLabel = `With ${siteConfig.name}`;
 
-/** "Before and after": how everyday school jobs change. */
 export function BeforeAfter() {
   return (
     <section
@@ -27,7 +26,6 @@ export function BeforeAfter() {
         />
 
         <div className="flex flex-col gap-4">
-          {/* Column headings (wide screens; on phones each card labels itself) */}
           <div
             aria-hidden="true"
             className="hidden grid-cols-[13rem_minmax(0,1fr)_minmax(0,1fr)] gap-5 px-1 lg:grid"
@@ -77,7 +75,6 @@ export function BeforeAfter() {
                   </div>
 
                   <div className="relative flex gap-3 rounded-2xl bg-surface-raised p-4 text-body-sm text-ink shadow-[0_14px_30px_-20px_rgb(30_29_25/0.45)] ring-1 ring-line sm:p-5">
-                    {/* Arrow between the two cards (wide screens) */}
                     <span
                       aria-hidden="true"
                       className="absolute top-1/2 -left-[1.4rem] hidden size-8 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-md ring-4 ring-surface-muted lg:inline-flex"

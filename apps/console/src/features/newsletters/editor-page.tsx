@@ -63,7 +63,6 @@ interface Errors {
   blocks?: string;
 }
 
-/** The value a moment after it stops changing, so the API isn't asked on every keystroke. */
 function useSettled<T>(value: T, delay = 600): T {
   const [settled, setSettled] = useState(value);
   useEffect(() => {
@@ -239,7 +238,6 @@ function Editor({ item, options }: { item: Newsletter | null; options: Newslette
 
   const set = (patch: Partial<Values>) => setValues((current) => ({ ...current, ...patch }));
   const images = { ...item?.images, ...uploaded };
-  // Settled as text: a new object each render would never settle.
   const previewText = useSettled(
     JSON.stringify({ subject: values.subject, preheader: values.preheader, blocks: values.blocks }),
   );
@@ -264,7 +262,6 @@ function Editor({ item, options }: { item: Newsletter | null; options: Newslette
     return Object.keys(found).length === 0 && Object.keys(blocks).length === 0;
   }
 
-  /** Saves what's on screen; a new newsletter gets its address without leaving the page. */
   async function persist(): Promise<Newsletter> {
     setFailure(null);
     try {
@@ -296,9 +293,7 @@ function Editor({ item, options }: { item: Newsletter | null; options: Newslette
     try {
       await persist();
       setNotice(status === "scheduled" ? "Saved. It’s still scheduled." : "Saved.");
-    } catch {
-      // shown by persist
-    }
+    } catch {}
   }
 
   async function sendTest() {

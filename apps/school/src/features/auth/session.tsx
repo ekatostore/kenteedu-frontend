@@ -12,10 +12,6 @@ import type { Account } from "./schemas";
 
 export const meQueryKey = ["school", "me"] as const;
 
-/**
- * Who's signed in on this device. Offline (P1) the last answer kept on this phone is used,
- * so a teacher can still take a register; the API checks the session when it's sent.
- */
 async function meOrKept(signal?: AbortSignal): Promise<Account> {
   try {
     const account = await fetchMe(signal);
@@ -26,12 +22,11 @@ async function meOrKept(signal?: AbortSignal): Promise<Account> {
     if (!isOfflineError(error)) throw error;
     const kept = await recall<Account>("me");
     if (!kept) throw error;
-    setOwner(kept.value.id); // opening the app offline counts as using it (the 7 days)
+    setOwner(kept.value.id);
     return kept.value;
   }
 }
 
-/** The signed-in person (one request, shared by every component). */
 export function useMe() {
   return useQuery({
     queryKey: meQueryKey,
@@ -68,7 +63,6 @@ export function SessionProvider({ account, children }: { account: Account; child
   );
 }
 
-/** Only inside the signed-in part of the app. */
 export function useSession(): Session {
   const session = use(SessionContext);
   if (!session) throw new Error("useSession() must be used inside <SessionProvider>.");

@@ -705,7 +705,6 @@ function InvoiceView({ number }: { number: string }) {
   );
 }
 
-/** Screen 02/14: one invoice, its history and payments, and Record a payment. */
 export function InvoicePage({ number }: { number: string }) {
   return (
     <RequiresPermission permission="billing.view" title="Invoice">

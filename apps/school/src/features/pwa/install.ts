@@ -2,12 +2,6 @@
 
 import { useState, useSyncExternalStore } from "react";
 
-/**
- * "Install the app" (P1). Chrome, Edge and Samsung Internet offer their own install prompt,
- * which the page has to catch and show from a click. Safari on iPhone and iPad has none: it's
- * Share → Add to Home Screen, so we show how instead.
- */
-
 interface InstallPrompt extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
@@ -19,7 +13,7 @@ const tell = () => listeners.forEach((listener) => listener());
 
 if (typeof window !== "undefined") {
   window.addEventListener("beforeinstallprompt", (event) => {
-    event.preventDefault(); // keep it for our own button
+    event.preventDefault();
     deferred = event as InstallPrompt;
     tell();
   });
@@ -34,7 +28,6 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
-/** Running as the installed app (from the home screen), not in a browser tab. */
 export function isStandalone(): boolean {
   if (typeof window === "undefined") return false;
   const nav = navigator as Navigator & { standalone?: boolean };
@@ -42,14 +35,12 @@ export function isStandalone(): boolean {
 }
 
 export function isIos(userAgent: string, touchPoints = 0): boolean {
-  // iPadOS 13+ says it's a Mac; it's the only "Mac" with a touch screen.
   return /iphone|ipad|ipod/i.test(userAgent) || (/macintosh/i.test(userAgent) && touchPoints > 1);
 }
 
 const noSubscription = () => () => undefined;
 const onIos = () => isIos(navigator.userAgent, navigator.maxTouchPoints);
 
-/** Browser facts that don't change while the page is open (false while server rendering). */
 export function useIos(): boolean {
   return useSyncExternalStore(noSubscription, onIos, () => false);
 }

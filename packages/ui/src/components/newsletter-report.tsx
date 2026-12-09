@@ -2,13 +2,11 @@ import { deliveryLine, percent, type NewsletterStats } from "../lib/newsletter";
 
 import { StatCard } from "./stat-card";
 
-/** The four headline figures on a sent newsletter, and what happened to the rest. */
 export function NewsletterFigures({
   stats,
   tracking,
 }: {
   stats: NewsletterStats;
-  /** Off when Resend's webhook isn't set up: opens and clicks can't be known. */
   tracking: boolean;
 }) {
   const n = (value: number) => value.toLocaleString("en-GB");
@@ -57,7 +55,6 @@ export function TopLinks({ links }: { links: { url: string; clicks: number }[] }
       {links.map((link) => (
         <li key={link.url} className="flex flex-col gap-1 font-sans text-body-sm">
           <div className="flex items-baseline justify-between gap-3">
-            {/* Only web addresses become links; anything else is shown as text. */}
             {/^https?:\/\//i.test(link.url) ? (
               <a
                 href={link.url}

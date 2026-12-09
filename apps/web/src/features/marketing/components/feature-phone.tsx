@@ -20,7 +20,6 @@ const keypad = [
   ["#", "⇧"],
 ] as const;
 
-/** Raised plastic key. */
 const keyClasses =
   "bg-linear-to-b from-[#45433d] to-[#26251f] shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_2px_3px_rgb(0_0_0/0.55)]";
 
@@ -45,27 +44,20 @@ function BatteryIcon() {
   );
 }
 
-/**
- * A basic "feature phone" (candybar) showing one SMS on its screen. The message itself is real
- * text for screen readers; the body, keys and status icons are decorative.
- */
 function FeaturePhoneBody({ sender, time, text }: { sender: string; time: string; text: string }) {
   return (
     <div className="relative w-[15.5rem] shrink-0">
       <div className="relative rounded-t-[2.75rem] rounded-b-[3.5rem] bg-linear-to-b from-[#3b3a35] via-[#1f1e1a] to-[#141310] px-4 pt-5 pb-7 shadow-[0_45px_70px_-30px_rgb(0_0_0/0.85),inset_0_1px_0_rgb(255_255_255/0.16),inset_0_-3px_6px_rgb(0_0_0/0.5)] ring-1 ring-black/50">
-        {/* Glossy edge highlight */}
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-10 left-1.5 w-1 rounded-full bg-linear-to-b from-white/0 via-white/15 to-white/0"
         />
 
-        {/* Earpiece */}
         <span
           aria-hidden="true"
           className="mx-auto mb-4 block h-1.5 w-16 rounded-full bg-black/70 shadow-[inset_0_1px_2px_rgb(0_0_0/0.9),0_1px_0_rgb(255_255_255/0.08)]"
         />
 
-        {/* Screen: bezel, then a small colour display */}
         <div className="rounded-[0.9rem] bg-black p-[7px] shadow-[inset_0_2px_6px_rgb(0_0_0/0.95),0_1px_0_rgb(255_255_255/0.07)]">
           <div className="flex h-[15.75rem] flex-col overflow-hidden rounded-[0.45rem] bg-linear-to-b from-[#f4f7fa] to-[#e3eaf0] text-[#0f1b26]">
             <div
@@ -100,7 +92,6 @@ function FeaturePhoneBody({ sender, time, text }: { sender: string; time: string
           </div>
         </div>
 
-        {/* Keys (decorative) */}
         <div aria-hidden="true" className="mt-4 flex flex-col gap-2.5">
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5">
             <div className="flex flex-col gap-2">
@@ -111,7 +102,6 @@ function FeaturePhoneBody({ sender, time, text }: { sender: string; time: string
                 <Phone className="size-3.5 text-[#5fd17a]" />
               </span>
             </div>
-            {/* D-pad with OK in the middle */}
             <span
               className={cn(
                 "relative flex size-[4.25rem] items-center justify-center rounded-full",
@@ -160,7 +150,6 @@ function FeaturePhoneBody({ sender, time, text }: { sender: string; time: string
   );
 }
 
-/** The same SMS arriving on a smartphone lock screen. Decorative: the copy is identical. */
 function LockScreen({ sender, time, text }: { sender: string; time: string; text: string }) {
   return (
     <PhoneFrame
@@ -190,7 +179,6 @@ function LockScreen({ sender, time, text }: { sender: string; time: string; text
   );
 }
 
-/** A basic phone with the SMS, a smartphone showing it too, and the message length. */
 export function FeaturePhone({
   sender,
   time,
@@ -205,7 +193,6 @@ export function FeaturePhone({
   return (
     <figure className="flex flex-col items-center gap-5">
       <div className="relative flex items-end justify-center">
-        {/* Smartphone behind, on wide screens: "any phone" in one picture. */}
         <div
           aria-hidden="true"
           className="absolute top-10 left-[68%] hidden rotate-[7deg] xl:block"

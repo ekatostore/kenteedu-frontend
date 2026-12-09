@@ -1,6 +1,5 @@
 import { isGhanaPhone } from "@/lib/phone";
 
-/** Choices the API accepts (backend apps/onboarding/options.py, school.models, core/ghana.py). */
 export const SCHOOL_TYPES = [
   { value: "preschool", label: "Pre-school / Crèche (up to KG 2)" },
   { value: "basic-jhs", label: "Basic & JHS (KG – JHS 3)" },
@@ -76,10 +75,6 @@ export const PROFILE_FIELDS: (keyof ProfileValues)[] = [
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DIGITAL_ADDRESS = /^[A-Z]{2}-\d{3,4}-\d{3,4}$/;
 
-/**
- * The checks the API makes on step 1. Continue needs the name, email and phone; Save as draft
- * only checks what's been filled in.
- */
 export function validateProfile(
   values: ProfileValues,
   { draft, thisYear }: { draft: boolean; thisYear: number },
@@ -113,10 +108,6 @@ export function validateProfile(
   return errors;
 }
 
-/**
- * The body for PUT setup/profile/ (or PATCH settings/general/). An empty phone is left out:
- * the API only accepts a real number there, and a draft may not have one yet.
- */
 export function profileInput(values: ProfileValues): Record<string, string | number | null> {
   const founded = values.year_founded.trim();
   const phone = values.phone.trim();
@@ -137,7 +128,6 @@ export function profileInput(values: ProfileValues): Record<string, string | num
   };
 }
 
-/** Logos the API accepts: a PNG or SVG up to 1 MB (it checks the PNG is square and ≥ 512 px). */
 export function logoProblem(file: { name: string; type: string; size: number }): string | null {
   const svg = file.type === "image/svg+xml" || file.name.toLowerCase().endsWith(".svg");
   const png = file.type === "image/png" || file.name.toLowerCase().endsWith(".png");

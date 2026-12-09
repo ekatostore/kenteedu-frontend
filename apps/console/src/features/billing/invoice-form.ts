@@ -15,15 +15,10 @@ function amount(value: string): number {
   return cleaned === "" ? Number.NaN : Number(cleaned);
 }
 
-/** The custom lines that have something typed in them (an empty last row is ignored). */
 function filledLines(draft: InvoiceDraft) {
   return draft.lines.filter((line) => line.description.trim() || line.unit_price.trim());
 }
 
-/**
- * Checks "Create invoice" (02/08) before sending. Returns the errors, keyed like the form
- * ("lines.1.unit_price"), and the body to send when there are none.
- */
 export function validateInvoice(draft: InvoiceDraft): {
   errors: Record<string, string>;
   input: CreateInvoiceInput | null;
@@ -82,7 +77,6 @@ export function validateInvoice(draft: InvoiceDraft): {
   };
 }
 
-/** The custom invoice's total before tax and credit, or null while something isn't a number. */
 export function invoiceLinesTotal(draft: InvoiceDraft, addons: readonly AddOn[]): number | null {
   if (draft.kind !== "custom") return null;
   let total = 0;

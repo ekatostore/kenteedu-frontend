@@ -161,7 +161,6 @@ function LeaveForm({
   );
 }
 
-/** Transfer or withdraw student (05/09). */
 export function LeaveDialog({
   student,
   onOpenChange,
@@ -189,7 +188,6 @@ export function LeaveDialog({
   );
 }
 
-/** Restore a student who left: active again, back in this year's class. */
 export function RestoreDialog({
   student,
   onOpenChange,

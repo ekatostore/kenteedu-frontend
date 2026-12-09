@@ -47,7 +47,6 @@ export function provisioningPath(id: string): string {
 }
 
 const SUSPENDABLE = new Set(["trial", "active", "read_only"]);
-/** Schools whose backups are worth showing: they have (or had) a database. */
 const HAS_DATABASE = new Set(["trial", "active", "read_only", "suspended", "archived"]);
 
 function ReactivateDialog({
@@ -117,7 +116,6 @@ function Header({
   onPurge: () => void;
 }) {
   const { can, staff } = useSession();
-  // Archiving, unarchiving and purging are for Platform Super Admins (Phase 11).
   const superAdmin = staff.role === "super_admin";
   const plan = planBadge(school.subscription?.plan_label ?? null);
   const manage = can("schools.manage");
@@ -455,7 +453,6 @@ function BackLink() {
   );
 }
 
-/** Screen 02/06: one school, its subscription, database, modules and invoices. */
 export function SchoolPage({ id }: { id: string }) {
   return (
     <RequiresPermission permission="schools.view" title="School">

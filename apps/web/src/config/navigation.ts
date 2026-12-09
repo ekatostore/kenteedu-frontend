@@ -10,10 +10,6 @@ export interface NavGroup {
   links: readonly NavLink[];
 }
 
-/**
- * Header navigation. Section links (/#…) jump to parts of the home page;
- * the rest are full pages.
- */
 export const mainNav: readonly NavLink[] = [
   { label: `Why ${siteConfig.name}`, href: "/#why" },
   { label: "Modules", href: "/modules" },
@@ -54,7 +50,6 @@ export const footerNav: readonly NavGroup[] = [
   },
 ];
 
-/** True when `href` is the current page (section links on the home page never are). */
 export function isCurrentPage(pathname: string, href: string): boolean {
   if (href.includes("#")) return false;
   if (href === "/") return pathname === "/";

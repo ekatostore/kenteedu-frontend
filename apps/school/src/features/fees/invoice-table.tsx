@@ -13,7 +13,6 @@ const th = "px-3 py-3 font-bold";
 const td = "px-3 py-3 align-middle text-body-sm text-ink";
 const number = new Intl.NumberFormat("en-GH", { maximumFractionDigits: 2 });
 
-/** Invoice rows (08/01): number, student and class, amounts, due date and status. */
 export function InvoiceTable({ rows, caption }: { rows: InvoiceRow[]; caption: string }) {
   return (
     <div className="relative -mx-3 overflow-x-auto">

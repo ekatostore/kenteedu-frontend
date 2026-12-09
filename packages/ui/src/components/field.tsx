@@ -3,7 +3,6 @@ import { useId, type ReactNode } from "react";
 
 import { cn } from "../lib/cn";
 
-/** Props a form control needs so its label, hint and error are announced together. */
 export interface FieldControlProps {
   id: string;
   "aria-describedby": string | undefined;
@@ -28,7 +27,6 @@ function FieldError({ id, children }: { id: string | undefined; children: ReactN
 }
 
 function RequiredMark() {
-  // Hidden from assistive tech: the control itself carries aria-required.
   return (
     <span aria-hidden="true" className="text-danger">
       {" *"}
@@ -38,21 +36,15 @@ function RequiredMark() {
 
 export interface FieldProps {
   label: ReactNode;
-  /** Render the control, spreading the props onto it: {(control) => <Input {...control} />} */
   children: (control: FieldControlProps) => ReactNode;
   hint?: ReactNode;
   error?: string | undefined;
   required?: boolean;
-  /** Show "(optional)" after the label. Use when most fields in a form are required. */
   optional?: boolean;
   id?: string;
   className?: string;
 }
 
-/**
- * Label + control + hint + error, wired for accessibility.
- * Uses React hooks, so render it inside a Client Component (all our forms are).
- */
 export function Field({
   label,
   children,
@@ -103,7 +95,6 @@ export interface FieldSetProps {
   className?: string;
 }
 
-/** Groups related controls (radio cards, checkbox lists) under one accessible name. */
 export function FieldSet({
   legend,
   children,

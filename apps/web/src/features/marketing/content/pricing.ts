@@ -1,7 +1,6 @@
 import type { Faq } from "./faqs";
 import { homeFaqs } from "./faqs";
 
-/** What every school gets on either plan. TODO(copy): confirm support hours and import scope. */
 export const includedInEveryPlan = [
   "All 12 core modules",
   "Your own private database",
@@ -13,7 +12,6 @@ export const includedInEveryPlan = [
 
 const [, , , renewal, switching] = homeFaqs;
 
-/** Billing questions. TODO(copy): every answer below needs confirming before launch. */
 export const pricingFaqs: readonly Faq[] = [
   {
     question: "How do you count students?",

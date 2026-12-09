@@ -13,10 +13,6 @@ import { FALLBACK_ERROR } from "@/lib/api";
 import { useRemoveLogo, useUploadLogo } from "./api";
 import { logoProblem } from "./profile-form";
 
-/**
- * The school's crest (03/03, 09/02): upload a square PNG or an SVG, or remove it. Saves at
- * once; the sidebar and sign-in pages follow.
- */
 export function LogoPicker({ disabled = false }: { disabled?: boolean }) {
   const school = useSchoolBrand();
   const upload = useUploadLogo();

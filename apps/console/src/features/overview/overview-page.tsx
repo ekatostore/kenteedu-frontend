@@ -86,7 +86,6 @@ function Loading() {
   );
 }
 
-/** Screen 02: the platform overview. */
 export function OverviewPage() {
   const { can } = useSession();
   const overview = useOverview();

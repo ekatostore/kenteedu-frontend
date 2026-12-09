@@ -13,16 +13,6 @@ import { cn } from "@/lib/utils";
 
 import { MobileNav } from "./mobile-nav";
 
-/**
- * Sticky header on the brand surface.
- * - Slides away while scrolling down and returns on scroll up (transform only).
- * - Never hides near the top, while the menu is open, while it holds keyboard focus,
- *   or when the user prefers reduced motion.
- * - A soft shadow appears once the page has scrolled. It is a box-shadow on the header
- *   itself, not a layer hanging below it: in Chrome, an overhanging layer on this sliding
- *   sticky header could leave a 24px strip under it unpainted after returning to the top
- *   (the page background showed through between the header and the hero).
- */
 export function SiteHeader() {
   const pathname = usePathname();
   const { direction, isAtTop } = useScrollDirection();
@@ -33,7 +23,6 @@ export function SiteHeader() {
 
   const hidden = direction === "down" && !isAtTop && !menuOpen && !hasFocus;
 
-  // Keep the header visible while keyboard focus is inside it.
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return;
@@ -58,7 +47,6 @@ export function SiteHeader() {
       className={cn(
         "sticky top-0 z-40 bg-brand text-white",
         "transition-transform duration-300 ease-out motion-safe:data-hidden:-translate-y-full",
-        // Shadow once scrolled. Switched on and off, not animated (transform/opacity only).
         "data-scrolled:shadow-[0_10px_24px_-12px_rgb(0_0_0/0.45)]",
       )}
     >

@@ -160,7 +160,6 @@ function PlanForm({ invoice, onDone }: { invoice: Invoice; onDone: (text: string
   );
 }
 
-/** "Set up payment plan" (08/14): instalments that add up to the balance. */
 export function PlanDialog({
   invoiceId,
   onOpenChange,

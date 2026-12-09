@@ -1,6 +1,3 @@
-/** Live updates: what needs no React (tested in live.test.ts). */
-
-/** Wait before reconnecting: 1 s, 2 s, 4 s … up to 30 s. */
 export function backoff(attempt: number): number {
   return Math.min(30_000, 1000 * 2 ** Math.max(0, attempt));
 }
@@ -12,7 +9,6 @@ export interface TypingPerson {
 
 export type LiveEvent =
   | { kind: "message"; conversation: string }
-  // C1: ticks changed (delivered, read), or a message was edited, deleted, reacted to, pinned
   | { kind: "receipt"; conversation: string }
   | { kind: "changed"; conversation: string }
   | { kind: "typing"; conversation: string; person: TypingPerson }
@@ -20,7 +16,6 @@ export type LiveEvent =
   | { kind: "hello" }
   | { kind: "pong" };
 
-/** The queries to refresh for a pushed event (the app refetches them through /api). */
 export function queriesFor(event: LiveEvent): (readonly string[])[] {
   if (event.kind === "message") {
     return [
@@ -49,12 +44,8 @@ export function parseEvent(text: string): LiveEvent | null {
   }
 }
 
-// --- who is typing (C1) ------------------------------------------------------------------------
-
-/** conversation → person id → { name, until (ms) } */
 export type Typing = Record<string, Record<string, { name: string; until: number }>>;
 
-/** Someone is typing: shown for a few seconds unless they keep typing. */
 export function addTyping(
   state: Typing,
   conversation: string,
@@ -71,7 +62,6 @@ export function addTyping(
   };
 }
 
-/** A message arrived: whoever was typing there has sent it. */
 export function clearTyping(state: Typing, conversation: string): Typing {
   if (!state[conversation]) return state;
   const next = { ...state };
@@ -79,7 +69,6 @@ export function clearTyping(state: Typing, conversation: string): Typing {
   return next;
 }
 
-/** Drop whoever stopped typing. */
 export function pruneTyping(state: Typing, now: number): Typing {
   const next: Typing = {};
   for (const [conversation, people] of Object.entries(state)) {
@@ -91,7 +80,6 @@ export function pruneTyping(state: Typing, now: number): Typing {
   return next;
 }
 
-/** Who is typing (only those still typing at `now`, when given). */
 export function typingNames(state: Typing, conversation: string, now?: number): string[] {
   return Object.values(state[conversation] ?? {})
     .filter((entry) => now === undefined || entry.until > now)

@@ -316,7 +316,6 @@ function Structures() {
   );
 }
 
-/** Fee structures for a term (08/11). */
 export function StructuresPage() {
   return (
     <FeesFrame

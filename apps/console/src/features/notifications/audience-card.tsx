@@ -105,7 +105,6 @@ function AlsoEmail({ audience }: { audience: Preferences["onboarding_audience"] 
   );
 }
 
-/** "Who gets onboarding requests" (02/13). */
 export function AudienceCard() {
   const preferences = usePreferences();
   const audience = preferences.data?.onboarding_audience;

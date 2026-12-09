@@ -49,8 +49,6 @@ const MODULE_BADGE: Record<string, string> = {
   messaging: "Messaging",
 };
 
-// --- new role ---------------------------------------------------------------------------------
-
 function NewRoleForm({ roles, onCreated }: { roles: Role[]; onCreated: (role: Role) => void }) {
   const create = useCreateRole();
   const [name, setName] = useState("");
@@ -128,8 +126,6 @@ function NewRoleForm({ roles, onCreated }: { roles: Role[]; onCreated: (role: Ro
   );
 }
 
-// --- the list on the left ------------------------------------------------------------------------
-
 function RoleList({
   roles,
   current,
@@ -182,8 +178,6 @@ function RoleList({
     </nav>
   );
 }
-
-// --- the editor on the right ---------------------------------------------------------------------
 
 function DeleteRole({ role, onDeleted }: { role: Role; onDeleted: () => void }) {
   const remove = useDeleteRole();
@@ -266,7 +260,6 @@ function RoleEditor({
     twoStep !== base.requires_two_step ||
     !samePermissions(permissions, base.permissions);
 
-  // Saved (here or elsewhere) while nothing is being edited: show what's saved.
   if (role !== base && !dirty) {
     setBase(role);
     setName(role.name);
@@ -575,7 +568,6 @@ function RolesBody() {
   );
 }
 
-/** Settings → Roles & permissions (09/04): the roles and their module × action matrix. */
 export function RolesPage() {
   const { can } = useSession();
   if (!can("roles")) {

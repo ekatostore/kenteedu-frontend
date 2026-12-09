@@ -15,8 +15,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-/** Home page copy, taken from the approved design. TODO(copy): final review before launch. */
-
 export const heroHighlights = [
   "GES grading built in",
   "Mobile Money payments",
@@ -46,7 +44,6 @@ export const benefits: readonly Benefit[] = [
     body: "Attendance alerts, results and announcements reach parents by app, SMS and email automatically.",
   },
   {
-    // TODO(copy): confirm supported providers (MTN MoMo, Telecel Cash, AT Money, cards).
     icon: Wallet,
     title: "Collect fees with Mobile Money",
     body: "Send invoices, accept MTN, Telecel and card payments, and issue receipts instantly — no more queues at the bursar.",
@@ -113,9 +110,7 @@ export const roles: readonly Role[] = [
 export interface OnboardingStep {
   title: string;
   body: string;
-  /** Who does this step. */
   who: "You" | "Our team";
-  /** Roughly how long it takes. TODO(confirm): timings with the onboarding team. */
   duration: string;
   icon: LucideIcon;
 }
@@ -151,7 +146,6 @@ export const onboardingSteps: readonly OnboardingStep[] = [
   },
 ];
 
-/** "Have these ready" list under the steps. */
 export const onboardingChecklist = [
   "Class lists — Excel, a typed list or our template",
   "Your fee structure for the term",

@@ -1,4 +1,3 @@
-/** The six steps of the setup wizard (03/03–08), in order, with their addresses. */
 export const STEPS = [
   { key: "profile", slug: "profile", label: "School profile", hint: "Name, contacts and logo" },
   {
@@ -28,7 +27,6 @@ export function stepPath(key: StepKey): string {
   return `/setup/${stepByKey(key)?.slug ?? "profile"}`;
 }
 
-/** "Step 2 of 6", and the steps either side (null at the ends). */
 export function around(key: StepKey) {
   const index = STEPS.findIndex((step) => step.key === key);
   return {

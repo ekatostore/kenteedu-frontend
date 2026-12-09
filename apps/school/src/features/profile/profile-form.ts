@@ -35,7 +35,6 @@ function samePhone(a: string, b: string): boolean {
   return (internationalGhana(a) ?? a.trim()) === (internationalGhana(b) ?? b.trim());
 }
 
-/** Email and phone changes need the current password (backend security.update_profile). */
 export function contactChanged(form: ProfileForm, account: ProfileFacts): boolean {
   return (
     form.email.trim().toLowerCase() !== account.email.toLowerCase() ||
@@ -59,7 +58,6 @@ export function validateProfile(form: ProfileForm, account: ProfileFacts): Profi
   return errors;
 }
 
-/** Only what changed, with the current password when the email or phone did. */
 export function profileChanges(form: ProfileForm, account: ProfileFacts): ProfileChanges {
   const changes: ProfileChanges = {};
   if (form.full_name.trim() !== account.full_name) changes.full_name = form.full_name.trim();
@@ -76,7 +74,6 @@ export function profileChanges(form: ProfileForm, account: ProfileFacts): Profil
   return changes;
 }
 
-/** "Last changed 3 months ago." */
 export function changedText(value: string | null, now: Date = new Date()): string {
   if (!value) return "You haven’t changed it since your account was made.";
   const days = Math.floor((now.getTime() - new Date(value).getTime()) / 86_400_000);

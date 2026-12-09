@@ -412,7 +412,6 @@ function Defaulters() {
   );
 }
 
-/** Fee defaulters (08/14): balances past the due date, every term unless one is chosen. */
 export function DefaultersPage() {
   return (
     <FeesFrame tab="defaulters" title="Fee defaulters" description="Balances past the due date.">

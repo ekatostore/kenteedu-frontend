@@ -205,7 +205,6 @@ function Register({ id }: { id: string }) {
   );
 }
 
-/** A route's boarding register (/transport/routes/[id]/register), for its crew and the office. */
 export function RegisterPage({ id }: { id: string }) {
   return (
     <RequiresAccess module="transport">

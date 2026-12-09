@@ -565,7 +565,6 @@ function Reports() {
   );
 }
 
-/** Attendance reports (06/13). */
 export function ReportsPage() {
   return <Reports />;
 }

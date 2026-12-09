@@ -251,7 +251,6 @@ function VisitForm({ visit, onSaved }: { visit: Visit | null; onSaved: (saved: V
   );
 }
 
-/** Record a sick-bay visit (/health/visits/new?student=<id>&name=<name>). */
 export function NewVisitPage() {
   const router = useRouter();
   return (
@@ -295,7 +294,6 @@ function VisitDetails({ visit }: { visit: Visit }) {
   );
 }
 
-/** One visit (/health/visits/<id>), where the parents' notification links. */
 export function VisitPage({ id }: { id: string }) {
   const router = useRouter();
   const params = useSearchParams();

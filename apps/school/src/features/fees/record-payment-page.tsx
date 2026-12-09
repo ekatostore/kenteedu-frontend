@@ -153,7 +153,6 @@ function Receipt({
     ["Method", [network, method].filter(Boolean).join(" ")],
     ["Reference", values.reference.trim() || "—"],
     ["Received by", payment?.received_by || account.full_name],
-    // Once saved, the invoice on screen already has the payment in it.
     ["Balance now", cedis(payment ? invoice.balance : balanceAfter(invoice.balance, amount))],
   ];
   return (
@@ -344,8 +343,6 @@ function PaymentForm({ invoice, onChange }: { invoice: Invoice; onChange: () => 
                   )}
                 </Field>
                 <FieldSet legend="Payment method" required className="md:col-span-2">
-                  {/* Pills sized to their words, wrapping to a new line when the form is
-                      narrow, instead of five equal columns that squeeze "Mobile Money". */}
                   <div className="flex flex-wrap gap-2.5">
                     {METHODS.map((method) => (
                       <label
@@ -497,7 +494,6 @@ function RecordPayment() {
   return <PaymentForm key={invoice.data.id} invoice={invoice.data} onChange={() => pick("")} />;
 }
 
-/** Record a payment (08/02). The invoice is chosen first; the receipt is the API's. */
 export function RecordPaymentPage() {
   return (
     <FeesFrame

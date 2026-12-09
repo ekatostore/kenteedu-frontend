@@ -6,8 +6,6 @@ import { z } from "zod";
 import { api } from "@/lib/api";
 import { postForm } from "@/lib/upload";
 
-/** Import students from Excel or CSV (05/07): backend apps/people/services/imports.py. */
-
 const text = z
   .string()
   .nullish()
@@ -60,7 +58,6 @@ export const importKeys = {
   job: (id: string) => ["school", "students", "import", id] as const,
 };
 
-/** The import, checked again every 2 seconds while the job runs. */
 export function useImport(id: string) {
   const client = useQueryClient();
   return useQuery({
@@ -68,7 +65,6 @@ export function useImport(id: string) {
     queryFn: async ({ signal }) => {
       const before = client.getQueryData<StudentImport>(importKeys.job(id));
       const job = await api.get(`v1/students/import/${id}/`, { schema: importSchema, signal });
-      // The job just finished: lists, counts and classes now include the new students.
       if (before?.status === "importing" && job.status !== "importing") {
         void client.invalidateQueries({
           queryKey: ["school", "students"],

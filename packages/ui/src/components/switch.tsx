@@ -5,14 +5,9 @@ import { cn } from "../lib/cn";
 export interface SwitchProps extends Omit<ComponentProps<"button">, "onChange" | "role"> {
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
-  /** Read out with the switch, e.g. "Term plan switched on". Required: a switch has no text. */
   label: string;
 }
 
-/**
- * An on/off switch (02/07's plan toggles). A button with role="switch", so Space and Enter
- * flip it and screen readers say "on" or "off".
- */
 export function Switch({
   checked,
   onCheckedChange,

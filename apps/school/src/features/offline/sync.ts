@@ -63,7 +63,6 @@ async function sendChat(client: QueryClient, item: MessageItem) {
   void client.invalidateQueries({ queryKey: ["school", "messages", "list"] });
 }
 
-/** Why the API turned it down, kept on the row for the person to read. */
 async function refuse(item: OutboxItem, error: ApiError) {
   const conflict = error.code === "register_changed";
   await put({ ...item, status: conflict ? "conflict" : "refused", problem: error.message });
@@ -77,18 +76,16 @@ async function run(client: QueryClient): Promise<void> {
       else if (item.kind === "message") await sendChat(client, item);
       else await sendScores(client, item);
     } catch (error) {
-      // Still offline, or signed out: stop and try again later (nothing is lost).
       if (isOfflineError(error) || isSessionEnded(error)) return;
       if (error instanceof ApiError && error.status >= 400 && error.status < 500) {
         await refuse(item, error);
         continue;
       }
-      return; // the API is having trouble: later
+      return;
     }
   }
 }
 
-/** Send everything waiting, one at a time and in the order it was saved. */
 export function flush(client: QueryClient): Promise<void> {
   running ??= run(client).finally(() => {
     running = null;
@@ -96,8 +93,6 @@ export function flush(client: QueryClient): Promise<void> {
   return running;
 }
 
-/** In the app shell: send what's waiting on start, when the connection comes back, when the
- * app comes to the front, and every minute while something is waiting. */
 export function useSync() {
   const client = useQueryClient();
 
@@ -116,7 +111,6 @@ export function useSync() {
         if (found.some((item) => item.status === "waiting")) go();
       });
     }, RETRY_MS);
-    // Something saved while online (a flaky connection): try straight away.
     const stop = subscribe(() => {
       window.setTimeout(go, 2_000);
     });

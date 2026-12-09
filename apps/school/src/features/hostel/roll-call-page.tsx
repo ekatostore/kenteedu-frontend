@@ -238,7 +238,6 @@ function RollCall({ id }: { id: string }) {
   );
 }
 
-/** A hostel's nightly roll call (/hostel/[id]/roll-call?date=), for its house staff. */
 export function RollCallPage({ id }: { id: string }) {
   return (
     <RequiresAccess module="hostel">

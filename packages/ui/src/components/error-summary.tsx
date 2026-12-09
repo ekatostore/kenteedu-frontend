@@ -4,24 +4,18 @@ import { useId, type Ref } from "react";
 import { cn } from "../lib/cn";
 
 export interface ErrorSummaryItem {
-  /** id of the control to move focus to. */
   id: string;
   message: string;
 }
 
 export interface ErrorSummaryProps {
   errors: readonly ErrorSummaryItem[];
-  /** Called when a link is chosen; move focus to the control (and reveal it if hidden). */
   onSelect: (id: string) => void;
   title?: string;
   className?: string;
   ref?: Ref<HTMLDivElement>;
 }
 
-/**
- * Lists every problem after a failed submit, with links to each field (GOV.UK pattern).
- * Move focus here when it appears so screen-reader users hear the problems straight away.
- */
 export function ErrorSummary({
   errors,
   onSelect,

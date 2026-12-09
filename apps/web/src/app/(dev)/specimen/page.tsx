@@ -80,8 +80,6 @@ const fontNames = {
 } as const;
 const fontClass = { display: "font-display", body: "font-body", sans: "font-sans" } as const;
 
-// Ghanaian letters and the cedi sign. Any the font lacks are drawn in Noto Sans instead —
-// check they still sit comfortably beside their neighbours.
 const glyphTest =
   "Ɛ ɛ Ɔ ɔ Ŋ ŋ Ɖ ɖ Ƒ ƒ Ʋ ʋ Ɣ ɣ Ʒ ʒ · GH₵ 1,248.50 · Ɔsɛi Mensah · Èʋegbe · Dagbanli";
 

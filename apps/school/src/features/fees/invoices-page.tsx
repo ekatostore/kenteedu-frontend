@@ -187,7 +187,6 @@ function Invoices() {
   );
 }
 
-/** Invoices (08/01, 08/12). */
 export function InvoicesPage() {
   const { can } = useSession();
   return (

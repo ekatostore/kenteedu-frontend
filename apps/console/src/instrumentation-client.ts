@@ -9,7 +9,6 @@ const settings = {
   release: process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA,
 } as const;
 
-/** Error monitoring in the browser: off until NEXT_PUBLIC_SENTRY_DSN is set. */
 Sentry.init(sentryOptions(settings));
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

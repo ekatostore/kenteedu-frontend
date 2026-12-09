@@ -2,8 +2,6 @@ import { count } from "@/lib/format";
 
 import type { PlanRow, PromotionCounts, PromotionPreview } from "./api";
 
-/** Promote students (05/08): the plan on screen and what it adds up to. */
-
 export const GRADUATE = "graduate";
 
 export interface PromotionFilters {
@@ -32,7 +30,6 @@ export function promotionSearch(filters: PromotionFilters): string {
   return query ? `?${query}` : "";
 }
 
-/** A pass mark the API takes: 0 to 100. */
 export function passMark(text: string): number | null {
   if (!text.trim()) return null;
   const value = Number(text);
@@ -50,9 +47,7 @@ export function previewQuery(filters: PromotionFilters) {
 }
 
 export interface PlanChoices {
-  /** Class id → class id or "graduate", where the person changed it. */
   targets: Record<string, string>;
-  /** Classes left out of this promotion. */
   excluded: string[];
 }
 
@@ -62,7 +57,6 @@ export const targetOf = (row: PlanRow, choices: PlanChoices): string =>
 export const isIncluded = (row: PlanRow, choices: PlanChoices): boolean =>
   !choices.excluded.includes(row.class.id);
 
-/** The summary for the plan on screen: changing a class to "graduate" moves its count. */
 export function planSummary(rows: PlanRow[], choices: PlanChoices): PromotionCounts {
   const totals = { promoted: 0, repeating: 0, graduating: 0, leaving: 0, total: 0 };
   for (const row of rows) {
@@ -94,7 +88,6 @@ export function promoteLabel(summary: PromotionCounts): string {
   return moving === 1 ? "Promote 1 student" : `Promote ${count(moving)} students`;
 }
 
-/** POST students/promotion/: every included class with its destination. */
 export function promotionInput(
   preview: PromotionPreview,
   choices: PlanChoices,

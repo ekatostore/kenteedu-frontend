@@ -13,7 +13,6 @@ const TABS = [
   { href: "/billing/renewals", label: "Renewal calendar" },
 ] as const;
 
-/** 02/08's header and its four tabs. Each tab is its own address. */
 export function BillingShell({ actions, children }: { actions?: ReactNode; children: ReactNode }) {
   const pathname = usePathname();
   return (

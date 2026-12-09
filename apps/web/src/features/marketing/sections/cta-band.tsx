@@ -11,7 +11,6 @@ export interface CtaBandProps {
   lead?: string;
 }
 
-/** Closing call to action used at the bottom of marketing pages. */
 export function CtaBand({
   title = "Ready to bring your school on board?",
   lead = "Tell us a little about your school and we’ll take it from there.",

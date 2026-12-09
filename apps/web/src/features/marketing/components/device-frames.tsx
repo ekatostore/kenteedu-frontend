@@ -3,19 +3,11 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-/*
- * Device frames for product illustrations. Unless `decorative`, each frame is one image to
- * assistive tech (role="img" + description): screen readers hear a summary rather than every
- * number in the mock-up.
- */
-
 function a11yProps(description: string | undefined) {
   return description
     ? ({ role: "img", "aria-label": description } as const)
     : ({ "aria-hidden": true } as const);
 }
-
-/* ── Browser window with a mini app sidebar ──────────────────────────── */
 
 export function BrowserFrame({
   address,
@@ -25,10 +17,8 @@ export function BrowserFrame({
   className,
 }: {
   address: string;
-  /** Omit for a purely decorative frame. */
   description?: string;
   children: ReactNode;
-  /** Which sidebar item is highlighted. */
   activeNav?: number;
   className?: string;
 }) {
@@ -40,7 +30,6 @@ export function BrowserFrame({
         className,
       )}
     >
-      {/* Window bar */}
       <div className="flex items-center gap-3 border-b border-line bg-[#f7f2e6] px-3.5 py-2.5">
         <span className="flex gap-1.5">
           <span className="size-2.5 rounded-full bg-[#ee6a5f]" />
@@ -59,7 +48,6 @@ export function BrowserFrame({
       </div>
 
       <div className="flex">
-        {/* App sidebar (wider windows only) */}
         <div className="hidden w-14 shrink-0 flex-col items-center gap-3 bg-brand py-4 @lg:flex">
           <span className="mb-2 inline-flex size-8 items-center justify-center rounded-lg bg-accent text-micro font-extrabold text-ink-deep">
             N
@@ -79,8 +67,6 @@ export function BrowserFrame({
     </div>
   );
 }
-
-/* ── Smartphone ──────────────────────────────────────────────────────── */
 
 function SignalBars({ className }: { className?: string }) {
   return (
@@ -111,14 +97,10 @@ export function PhoneFrame({
   time = "08:15",
   className,
 }: {
-  /** Omit for a purely decorative frame. */
   description?: string;
   children: ReactNode;
-  /** Colours behind the clock and icons, to match the app's header. */
   statusBarClassName?: string;
-  /** Screen background and text colour. */
   screenClassName?: string;
-  /** Clock in the status bar. */
   time?: string;
   className?: string;
 }) {
@@ -127,13 +109,11 @@ export function PhoneFrame({
       {...a11yProps(description)}
       className={cn("relative mx-auto w-[17.5rem] max-w-full shrink-0 select-none", className)}
     >
-      {/* Side buttons */}
       <span className="absolute top-[6.5rem] -left-[3px] h-7 w-[3px] rounded-l-sm bg-[#2a2924]" />
       <span className="absolute top-[9rem] -left-[3px] h-11 w-[3px] rounded-l-sm bg-[#2a2924]" />
       <span className="absolute top-[12.25rem] -left-[3px] h-11 w-[3px] rounded-l-sm bg-[#2a2924]" />
       <span className="absolute top-[9.5rem] -right-[3px] h-16 w-[3px] rounded-r-sm bg-[#2a2924]" />
 
-      {/* Body: metal rim, then black bezel */}
       <div className="rounded-[3rem] bg-linear-to-b from-[#4a4842] via-[#24231f] to-[#3a3833] p-[3px] shadow-[0_40px_70px_-28px_rgb(0_0_0/0.75)]">
         <div className="rounded-[2.85rem] bg-[#0b0b09] p-[9px]">
           <div
@@ -142,7 +122,6 @@ export function PhoneFrame({
               screenClassName,
             )}
           >
-            {/* Status bar with the camera island */}
             <div
               className={cn(
                 "relative flex h-9 shrink-0 items-center justify-between px-6 pt-1 text-[0.6875rem] font-semibold tabular-nums",
@@ -157,7 +136,6 @@ export function PhoneFrame({
               </span>
             </div>
             <div className="flex min-h-0 flex-1 flex-col">{children}</div>
-            {/* Home indicator */}
             <span className="pointer-events-none absolute bottom-1.5 left-1/2 h-[4px] w-24 -translate-x-1/2 rounded-full bg-current opacity-60" />
           </div>
         </div>
@@ -166,7 +144,6 @@ export function PhoneFrame({
   );
 }
 
-/** A thin progress bar for mock-ups. */
 export function MiniBar({ value, className }: { value: number; className?: string }) {
   return (
     <span className="block h-1.5 w-full overflow-hidden rounded-full bg-surface-muted">
@@ -178,7 +155,6 @@ export function MiniBar({ value, className }: { value: number; className?: strin
   );
 }
 
-/** Bottom tab bar of the mobile app mock-ups. */
 export function AppTabBar({ items, active }: { items: readonly string[]; active: number }) {
   return (
     <div className="mt-auto grid shrink-0 grid-cols-4 border-t border-line bg-surface-raised px-2 pt-2 pb-5">

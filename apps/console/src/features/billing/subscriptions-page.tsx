@@ -248,7 +248,6 @@ function Subscriptions() {
   );
 }
 
-/** Screen 02/08, Subscriptions tab. */
 export function SubscriptionsPage() {
   return (
     <RequiresPermission permission="billing.view" title="Subscriptions & invoices">

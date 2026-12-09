@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-/** "123 456" and "123456" are the same code. */
 const code = z
   .string()
   .transform((value) => value.replace(/\s+/g, ""))
@@ -36,7 +35,6 @@ export const inviteSchema = z
 export type InviteInput = z.input<typeof inviteSchema>;
 export type InviteValues = z.output<typeof inviteSchema>;
 
-/** A 2-step reset: confirm the password you have, then the new authenticator. */
 export const resetSchema = z.object({
   password: z.string().min(1, "Enter your password."),
   code,

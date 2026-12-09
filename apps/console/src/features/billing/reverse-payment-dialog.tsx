@@ -58,7 +58,6 @@ function ReverseForm({ payment, onDone }: { payment: Payment; onDone: () => void
   );
 }
 
-/** Payments are reversed, never deleted: the invoice's balance goes back up. */
 export function ReversePaymentDialog({
   payment,
   onOpenChange,

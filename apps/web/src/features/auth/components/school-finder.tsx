@@ -24,15 +24,12 @@ const FALLBACK_ERROR = "Something went wrong. Please try again.";
 
 export interface SchoolFinderProps {
   onSelect: (school: School) => void;
-  /** The school last used on this device, if any. */
   remembered: School | null;
   onForget: () => void;
-  /** Shown above the form, e.g. when a ?school= link points nowhere. */
   notice?: ReactNode;
   autoFocusHeading?: boolean;
 }
 
-/** Step 1: find the school by its address (northbridge.…) or its name. */
 export function SchoolFinder({
   onSelect,
   remembered,
@@ -55,13 +52,11 @@ export function SchoolFinder({
   const resultsHeadingRef = useRef<HTMLHeadingElement>(null);
   const abortRef = useRef<AbortController | null>(null);
 
-  // Cancel a search that is still running when this screen goes away.
   useEffect(() => {
     const pending = abortRef;
     return () => pending.current?.abort();
   }, []);
 
-  // New results (or "no match") → move focus to them so they are announced.
   useEffect(() => {
     if (results) resultsHeadingRef.current?.focus();
   }, [results]);
@@ -114,7 +109,6 @@ export function SchoolFinder({
               Last used on this device
             </h2>
             <SchoolCard school={remembered} />
-            {/* Straight to the school's own sign-in page: it was chosen here before. */}
             <Button asChild size="lg" className="w-full">
               <a href={schoolUrl(remembered.slug, "/sign-in")}>
                 Continue to {remembered.name}

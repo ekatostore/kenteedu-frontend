@@ -2,7 +2,6 @@ import { MutationCache, QueryCache, QueryClient, isServer } from "@tanstack/reac
 
 import { ApiError } from "./errors";
 
-/** What the API answers when nobody is signed in, or the session has ended. */
 const SESSION_ENDED_CODES: ReadonlySet<string> = new Set([
   "not_authenticated",
   "session_ended",
@@ -18,7 +17,6 @@ export function isSessionEnded(error: unknown): error is ApiError {
 }
 
 export interface QueryClientOptions {
-  /** Called when any query or mutation finds the session has ended (e.g. send to sign-in). */
   onSessionEnded?: (error: ApiError) => void;
 }
 
@@ -31,9 +29,7 @@ export function makeQueryClient({ onSessionEnded }: QueryClientOptions = {}): Qu
     mutationCache: new MutationCache({ onError: handle }),
     defaultOptions: {
       queries: {
-        // Avoid refetching immediately after hydration on the client.
         staleTime: 60_000,
-        // Retrying a 4xx never helps; retry network and server errors twice.
         retry: (failureCount, error) => {
           if (error instanceof ApiError && error.isClientError) return false;
           return failureCount < 2;
@@ -46,10 +42,6 @@ export function makeQueryClient({ onSessionEnded }: QueryClientOptions = {}): Qu
   });
 }
 
-/**
- * One client per request on the server, one shared client in the browser
- * (TanStack Query's recommended pattern for the App Router).
- */
 export function createQueryClientGetter(options: QueryClientOptions = {}): () => QueryClient {
   let browserClient: QueryClient | undefined;
   return () => {

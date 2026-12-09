@@ -43,7 +43,7 @@ test.describe("request to join — desktop", () => {
 
   test("?mock=error shows the failure state and keeps the answers", async ({ page }) => {
     await gotoReady(page, "/request-to-join?mock=error");
-    await page.waitForTimeout(3_100); // past the anti-bot minimum fill time
+    await page.waitForTimeout(3_100);
     await fillStep1(page);
     await fillStep2(page);
     await page.getByRole("radio", { name: /Not sure yet/ }).check();

@@ -1,7 +1,5 @@
 import type { Lesson, Note, NoteOptions } from "./api";
 
-/** Lesson notes: what the pages share that needs no React (tested in lesson-notes.test.ts). */
-
 export const STATUS_TONE: Record<string, "neutral" | "info" | "success" | "warning" | "danger"> = {
   draft: "neutral",
   submitted: "info",
@@ -17,7 +15,6 @@ export const OVERVIEW_LABEL: Record<string, string> = {
   missing: "Not submitted",
 };
 
-/** The NaCCA parts of a note, in the order teachers write them. */
 export const CURRICULUM_FIELDS = [
   { key: "strand", label: "Strand", rows: 0, hint: "e.g. Number" },
   { key: "sub_strand", label: "Sub-strand", rows: 0, hint: "e.g. Fractions" },
@@ -90,7 +87,6 @@ export function valuesFrom(
   };
 }
 
-/** What can be checked before saving (the API checks the rest). */
 export function validateNote(values: NoteValues): NoteErrors {
   const errors: NoteErrors = {};
   if (!values.week_starting) errors.week_starting = "Choose the week.";
@@ -106,7 +102,6 @@ export function noteBody(values: NoteValues): Record<string, unknown> {
   const { lessons, ...rest } = values;
   return {
     ...rest,
-    // Leave out lessons with nothing written in them.
     lessons: lessons.filter((lesson) => Object.values(lesson).some((value) => value.trim())),
   };
 }
@@ -118,7 +113,6 @@ function addDays(day: string, days: number): Date {
 
 const iso = (date: Date) => date.toISOString().slice(0, 10);
 
-/** Monday to Saturday of the week, for the lessons' Day picker. */
 export function weekDays(weekStarting: string): { value: string; label: string }[] {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(weekStarting)) return [];
   return [0, 1, 2, 3, 4, 5].map((offset) => {
@@ -139,7 +133,6 @@ export function shiftWeek(weekStarting: string, weeks: number): string {
   return iso(addDays(weekStarting, weeks * 7));
 }
 
-/** "Fri 27 Nov" */
 export function shortDate(day: string): string {
   return addDays(day, 0).toLocaleDateString("en-GB", {
     weekday: "short",
@@ -149,7 +142,6 @@ export function shortDate(day: string): string {
   });
 }
 
-/** The line under a note's title about its deadline. */
 export function dueLine(note: {
   status: string;
   due_on: string;
@@ -163,7 +155,6 @@ export function dueLine(note: {
   return note.submitted_late ? "Submitted late" : "Submitted on time";
 }
 
-/** The week to open first: this week if it's in the term, else the term's first. */
 export function defaultWeek(options: NoteOptions): string {
   const found = options.weeks.find((week) => week.starts_on === options.this_week);
   return found?.starts_on ?? options.weeks[0]?.starts_on ?? "";

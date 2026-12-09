@@ -273,7 +273,6 @@ function Payments() {
   );
 }
 
-/** Payments: every receipt, with reversals (08/01). */
 export function PaymentsPage() {
   const { can } = useSession();
   return (

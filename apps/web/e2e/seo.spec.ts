@@ -1,7 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-// e2e runs a non-production build, so robots and meta tags are in their "never index" state.
-
 test("robots.txt blocks crawling outside production", async ({ request }) => {
   const response = await request.get("/robots.txt");
   expect(response.ok()).toBe(true);

@@ -25,7 +25,6 @@ import { ReversePaymentDialog } from "./reverse-payment-dialog";
 import { METHODS, NETWORKS } from "./statuses";
 import { useListFilters } from "./use-list-filters";
 
-/** "MTN · 0241234567 · REF123", whichever parts there are. */
 export function paymentDetail(payment: Payment): string {
   const network =
     NETWORKS.find((option) => option.code === payment.network)?.label ?? payment.network;
@@ -275,7 +274,6 @@ function Payments() {
   );
 }
 
-/** Screen 02/08, Payments tab: recorded by staff or paid through Paystack. */
 export function PaymentsPage() {
   return (
     <RequiresPermission permission="billing.view" title="Subscriptions & invoices">

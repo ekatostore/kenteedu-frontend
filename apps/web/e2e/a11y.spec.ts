@@ -4,9 +4,6 @@ import { expectNoAxeViolations } from "./support/axe";
 import { gotoReady } from "./support/navigation";
 import { publicPages } from "./support/routes";
 
-// Scans run with reduced motion so nothing is mid-fade (axe would measure a half-transparent
-// colour). playwright.config.ts leaves this file out of the reduced-motion project, which
-// would only repeat the desktop scans.
 test.use({ reducedMotion: "reduce" });
 
 test.describe("every page meets WCAG 2.2 AA", () => {

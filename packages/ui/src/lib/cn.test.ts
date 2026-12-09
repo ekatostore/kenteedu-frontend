@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -8,7 +7,6 @@ import { cn, typeScale } from "./cn";
 
 describe("cn", () => {
   it("keeps a text colour next to a custom text size", () => {
-    // The bug: `text-body` was read as a colour and removed `text-brand-foreground`.
     expect(cn("bg-brand text-brand-foreground", "min-h-12 text-body")).toBe(
       "bg-brand text-brand-foreground min-h-12 text-body",
     );

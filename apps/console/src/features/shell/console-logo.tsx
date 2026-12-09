@@ -2,12 +2,10 @@ import { brand } from "@repo/ui/brand";
 import { cn } from "@repo/ui/cn";
 
 export interface ConsoleLogoProps {
-  /** "card": on the white sign-in card (01). "sidebar": on the dark sidebar (02). */
   placement: "card" | "sidebar";
   className?: string;
 }
 
-/** Gold tile with the initial, the product name and "Platform console". */
 export function ConsoleLogo({ placement, className }: ConsoleLogoProps) {
   const onCard = placement === "card";
   return (

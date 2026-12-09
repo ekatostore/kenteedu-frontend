@@ -9,7 +9,6 @@ import { Textarea } from "@repo/ui/textarea";
 import type { DisciplineOptions } from "./api";
 import type { IncidentErrors, IncidentValues } from "./discipline";
 
-/** The fields of a discipline record (the students are picked separately when recording). */
 export function IncidentFields({
   options,
   values,

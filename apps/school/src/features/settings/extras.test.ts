@@ -35,7 +35,6 @@ describe("settings tabs", () => {
       "integrations",
       "support-access",
     ]);
-    // Chat (C1) only while the Messaging module is on.
     expect(visibleTabs(settingsOnly, ["messaging"]).map((tab) => tab.key)).toContain("chat");
   });
 });

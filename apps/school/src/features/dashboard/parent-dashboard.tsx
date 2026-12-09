@@ -15,7 +15,6 @@ import type { ParentDashboard as Data, Results } from "./api";
 import { Bar, CalendarList, Empty, ModuleBadge, OperationTiles, Panel, PanelLink } from "./parts";
 import { ordinalPosition, percent, share } from "./widgets";
 
-/** A score out of its weight: "27/30". */
 function outOf(value: number | null, weight: number): string {
   if (value === null) return "—";
   return `${Number.isInteger(value) ? value : value.toFixed(1)}/${weight}`;
@@ -71,7 +70,6 @@ export function ResultsTable({ results, name }: { results: Results; name: string
   );
 }
 
-/** 04/04: a parent's children, one at a time. */
 export function ParentDashboard({ data, onChild }: { data: Data; onChild: (id: string) => void }) {
   const { widgets } = data;
   const [now] = useState(() => new Date());

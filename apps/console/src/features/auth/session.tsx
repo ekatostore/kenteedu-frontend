@@ -7,7 +7,6 @@ import { fetchMe, type Staff } from "./api";
 
 export const meQueryKey = ["console", "me"] as const;
 
-/** The signed-in staff member (one request, shared by every component). */
 export function useMe() {
   return useQuery({
     queryKey: meQueryKey,
@@ -24,7 +23,6 @@ export function useSetMe() {
 
 interface Session {
   staff: Staff;
-  /** Permission strings from the API, e.g. "billing.manage" (backend apps/console/roles.py). */
   can: (permission: string) => boolean;
 }
 
@@ -39,7 +37,6 @@ export function SessionProvider({ staff, children }: { staff: Staff; children: R
   );
 }
 
-/** Only inside the signed-in part of the console. */
 export function useSession(): Session {
   const session = use(SessionContext);
   if (!session) throw new Error("useSession() must be used inside <SessionProvider>.");

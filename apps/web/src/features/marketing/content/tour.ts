@@ -10,27 +10,17 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-/**
- * "See it in action" — one tab per role. The screens are illustrations built in code (sharp at
- * any size, no image downloads); pupils, schools and figures in them are made up.
- * TODO(copy): final review; swap in real screens later if preferred.
- */
-
 export type TourId = "head" | "teacher" | "accounts" | "parent";
 
 export interface TourStop {
   id: TourId;
-  /** Tab label. */
   label: string;
   icon: LucideIcon;
   title: string;
   description: string;
   points: readonly string[];
-  /** What the illustration shows, for screen readers. */
   screenDescription: string;
-  /** Floating card on the stage: one moment from this role's day. Decorative. */
   highlight: { icon: LucideIcon; title: string; detail: string };
-  /** Mock-up shape, which decides how the stage is laid out. */
   device: "browser" | "phone";
 }
 

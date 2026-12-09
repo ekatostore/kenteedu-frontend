@@ -28,7 +28,6 @@ function renderForm() {
   return render(<JoinForm aside={<p>Sidebar</p>} />);
 }
 
-/** Fill a text field in one go (typing every key made the long tests slow on some machines). */
 async function enter(user: UserEvent, name: string, value: string) {
   await user.click(screen.getByRole("textbox", { name }));
   await user.paste(value);
@@ -178,7 +177,6 @@ describe("JoinForm", () => {
     await waitFor(() =>
       expect(screen.getByRole("textbox", { name: "School name" })).toHaveValue("Tema Hills School"),
     );
-    // Consent is never restored from a draft.
     expect(
       screen.getByRole("checkbox", { name: /may contact me about onboarding/ }),
     ).not.toBeChecked();

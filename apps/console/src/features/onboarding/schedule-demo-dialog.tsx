@@ -58,7 +58,6 @@ function methodFrom(contactMethod: string): Demo["method"] {
   return "phone";
 }
 
-/** The request's owner hosts by default, then whoever is booking, then the first person. */
 function defaultHost(hosts: Host[], request: RequestDetail, myId: string): string {
   const ids = hosts.map((host) => host.id).filter((id): id is string => id !== null);
   if (request.owner?.id && ids.includes(request.owner.id)) return request.owner.id;
@@ -182,7 +181,6 @@ function DemoForm({
   const hostId = chosenHost ?? defaultHost(hostList, request, staff.id);
   const host = hostList.find((person) => person.id === hostId);
   const slots = badDate === null ? slotsFor(date, duration, host?.booked ?? [], now) : [];
-  // A time that's no longer free (another day, host or length) is quietly unchosen.
   const time = slots.some((slot) => slot.time === chosenTime && slot.state === "free")
     ? chosenTime
     : "";
@@ -417,7 +415,6 @@ export interface ScheduleDemoDialogProps {
   onBooked: (message: string) => void;
 }
 
-/** Screen 02/16. The form starts fresh each time it opens. */
 export function ScheduleDemoDialog({
   request,
   open,

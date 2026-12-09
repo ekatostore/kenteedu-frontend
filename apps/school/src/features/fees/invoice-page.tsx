@@ -360,7 +360,6 @@ function Detail({ invoice }: { invoice: Invoice }) {
   );
 }
 
-/** One invoice, with its lines and payments (08/12). Where the "Payment received" note links. */
 export function InvoicePage({ id }: { id: string }) {
   const invoice = useInvoice(id);
   const data = invoice.data;

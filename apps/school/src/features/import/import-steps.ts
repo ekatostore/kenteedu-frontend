@@ -2,8 +2,6 @@ import { count } from "@/lib/format";
 
 import type { RowToFix, StudentImport } from "./api";
 
-/** Import students (05/07): the four steps and what each row or column needs. */
-
 export const IMPORT_STEPS = [
   { key: "upload", label: "Upload file" },
   { key: "match", label: "Match columns" },
@@ -15,7 +13,6 @@ export type ImportStep = (typeof IMPORT_STEPS)[number]["key"];
 
 export const MAX_FILE_BYTES = 5 * 1024 * 1024;
 
-/** The step on screen: ?step= while the file is being prepared, Import once it has run. */
 export function stepFor(job: StudentImport | undefined, wanted: string | null): ImportStep {
   if (!job) return "upload";
   if (job.status !== "uploaded") return "import";
@@ -26,7 +23,6 @@ export function importAddress(id: string, step: "match" | "review"): string {
   return `/students/import?id=${encodeURIComponent(id)}${step === "review" ? "&step=review" : ""}`;
 }
 
-/** What the browser can say about a file before sending it. */
 export function fileProblem(file: { name: string; size: number }): string | null {
   const name = file.name.toLowerCase();
   if (name.endsWith(".xls")) {
@@ -54,12 +50,10 @@ export function columnBadge(column: StudentImport["columns"][number]): {
   return { tone: "success", label: "Matched" };
 }
 
-/** PUT …/import/<id>/ takes one field per column. */
 export function mappingWith(job: StudentImport, index: number, field: string): string[] {
   return job.columns.map((column) => (column.index === index ? field : column.field));
 }
 
-/** Which other column already imports as this field ("Only one column can be …"). */
 export function takenBy(job: StudentImport, index: number, field: string): string | null {
   if (!field) return null;
   const other = job.columns.find((column) => column.index !== index && column.field === field);
@@ -68,7 +62,6 @@ export function takenBy(job: StudentImport, index: number, field: string): strin
 
 export type FixKind = "class" | "gender" | "date" | "text" | "skip";
 
-/** How a row's first problem is fixed: a class list, M/F, a date, plain text, or skipping. */
 export function fixKind(row: RowToFix): FixKind {
   if (row.columns.length !== 1) return "skip";
   const problem = row.problem;

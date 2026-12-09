@@ -57,8 +57,6 @@ function CategoryList({ id, categories }: { id: string; categories: string[] }) 
   );
 }
 
-// --- an item ----------------------------------------------------------------------------------
-
 export function ItemDialog({
   onClose,
   overview,
@@ -236,8 +234,6 @@ export function ItemDialog({
     </Dialog>
   );
 }
-
-// --- a movement -------------------------------------------------------------------------------
 
 type Party = "student" | "staff" | "other";
 
@@ -504,8 +500,6 @@ export function MoveDialog({
   );
 }
 
-// --- asking the store -------------------------------------------------------------------------
-
 interface Line {
   key: string;
   item: string;
@@ -753,8 +747,6 @@ export function IssueRequestDialog({
     </Dialog>
   );
 }
-
-// --- an asset ---------------------------------------------------------------------------------
 
 export function AssetDialog({
   onClose,

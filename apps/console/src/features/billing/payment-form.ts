@@ -33,10 +33,6 @@ export function paymentDefaults(invoice: InvoiceDetail): PaymentValues {
   };
 }
 
-/**
- * Checks 02/14's form as the API will: staff can't record more than the balance.
- * `today` is Ghana's date ("2026-11-29").
- */
 export function validatePayment(
   values: PaymentValues,
   today: string,

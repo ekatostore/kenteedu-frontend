@@ -31,7 +31,6 @@ import { SaveProblem, StepActions, useStepSave } from "./step-actions";
 
 const TITLE = "Classes & grade levels";
 
-/** The stages a grade level can belong to (backend apps/academics/templates.py STAGE_GROUPS). */
 const GROUPS = [
   { value: "kindergarten", label: "Kindergarten" },
   { value: "primary", label: "Primary" },
@@ -44,7 +43,6 @@ function messageOf(failure: unknown): string {
   return failure instanceof ApiError ? failure.message || FALLBACK_ERROR : FALLBACK_ERROR;
 }
 
-/** Changes on this step save at once; their problems show in one place. */
 function useProblem() {
   const [problem, setProblem] = useState<string | null>(null);
   const report = (failure: unknown) => setProblem(messageOf(failure));
@@ -134,7 +132,6 @@ function LevelRow({
   const addSection = useAddSection();
   const removeSection = useDeleteSection();
 
-  // The capacity field follows the saved value until it's being edited.
   const [saved, setSaved] = useState(level.default_capacity);
   const [capacity, setCapacity] = useState(String(level.default_capacity));
   if (saved !== level.default_capacity) {
@@ -552,7 +549,6 @@ function ClassesForm({ data }: { data: ClassesStepData }) {
   );
 }
 
-/** Step 4 (03/06): grade levels, their sections (classes), and departments. */
 export function ClassesStep() {
   const classes = useClassesStep();
   if (classes.isPending) return <StepLoading step="classes" title={TITLE} />;

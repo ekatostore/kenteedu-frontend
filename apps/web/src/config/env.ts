@@ -1,15 +1,5 @@
 import { z } from "zod";
 
-/**
- * Public (browser-safe) environment variables, validated once at start-up.
- *
- * - `next.config.ts` imports this file, so a missing or malformed value fails
- *   `next build` instead of shipping a broken site.
- * - Each variable is read as a literal `process.env.NEXT_PUBLIC_*` expression so
- *   Next.js can inline it into client bundles. Do not read them dynamically.
- * - Never put secrets here. Server-only variables will live in `env.server.ts`.
- */
-
 const hostWithOptionalPort =
   /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)*[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?::\d{1,5})?$/i;
 
@@ -36,11 +26,6 @@ function withHttps(host: string | undefined): string | undefined {
   return host ? `https://${host}` : undefined;
 }
 
-/**
- * Which environment this build is for. An explicit NEXT_PUBLIC_APP_ENV wins (CI sets "test"
- * so end-to-end runs keep the ?mock= switches and noindex); then Vercel's environment name;
- * then NODE_ENV — which `next build` sets to "production".
- */
 const appEnv =
   process.env.NEXT_PUBLIC_APP_ENV ??
   process.env.NEXT_PUBLIC_VERCEL_ENV ??
@@ -58,11 +43,8 @@ const rawEnv = {
     (isLocal ? "http://localhost:3000" : undefined),
   NEXT_PUBLIC_API_URL:
     process.env.NEXT_PUBLIC_API_URL ?? (isLocal ? "http://localhost:8000/api" : undefined),
-  // Locally, schools are served by the school app (apps/school) on port 3002.
   NEXT_PUBLIC_TENANT_ROOT_DOMAIN:
     process.env.NEXT_PUBLIC_TENANT_ROOT_DOMAIN ?? (isLocal ? "localhost:3002" : undefined),
-  // Forms use built-in stand-ins instead of the API: on by default outside production so the
-  // site and its tests work without the API running. Production always uses the real API.
   NEXT_PUBLIC_API_MOCKS:
     appEnv === "production" ? "false" : (process.env.NEXT_PUBLIC_API_MOCKS ?? "true"),
 };
@@ -80,5 +62,4 @@ export const env: Readonly<PublicEnv> = Object.freeze(parsed.data);
 
 export const isProduction = env.NEXT_PUBLIC_APP_ENV === "production";
 
-/** True when forms should use their stand-ins instead of calling the API (never in production). */
 export const apiMocksEnabled = env.NEXT_PUBLIC_API_MOCKS === "true";

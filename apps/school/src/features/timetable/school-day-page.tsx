@@ -37,7 +37,6 @@ function SchoolDayForm({ data }: { data: SchoolDay }) {
     })),
   );
   const [shown, setShown] = useState(false);
-  // The API asks to confirm when lessons sit in the days or periods being removed.
   const [affected, setAffected] = useState(false);
   const problems = schoolDayProblems(days, periods);
 
@@ -277,7 +276,6 @@ function SchoolDayLoader() {
   return <SchoolDayForm data={day.data} />;
 }
 
-/** The school day: days and periods every timetable uses (backend apps/timetable). */
 export function SchoolDayPage() {
   return (
     <>

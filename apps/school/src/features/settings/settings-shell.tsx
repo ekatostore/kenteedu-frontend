@@ -41,7 +41,6 @@ function Tabs({ current }: { current: SettingsTab }) {
   );
 }
 
-/** Every Settings page: "Administration / Settings", the school, the tabs, then the tab. */
 export function SettingsFrame({
   tab,
   actions,
@@ -68,7 +67,6 @@ export function SettingsFrame({
   );
 }
 
-/** A tab while its data loads. */
 export function TabLoading() {
   return (
     <div role="status" aria-label="Loading" className="flex flex-col gap-6">
@@ -78,7 +76,6 @@ export function TabLoading() {
   );
 }
 
-/** A tab whose data couldn't be loaded. */
 export function TabError({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
     <div className="flex flex-col items-start gap-4">
@@ -92,7 +89,6 @@ export function TabError({ message, onRetry }: { message: string; onRetry: () =>
   );
 }
 
-/** /settings: the first tab this person may open. */
 export function SettingsIndex() {
   const { can } = useSession();
   const router = useRouter();

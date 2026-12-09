@@ -98,7 +98,6 @@ function RestoreView({ id }: { id: string }) {
 
   const superAdmin = staff.role === "super_admin";
   const canUndo = superAdmin && restore.data?.can_undo === true;
-  // The undo dialog asks for the school's subdomain, which only the school's page has.
   const school = useSchool(restore.data?.school?.id ?? "", canUndo);
 
   if (restore.isPending) {
@@ -223,7 +222,6 @@ function RestoreView({ id }: { id: string }) {
   );
 }
 
-/** One restore, unarchive or drill, with its log; asked for every 2 seconds while it runs. */
 export function RestorePage({ id }: { id: string }) {
   return (
     <RequiresPermission permission="databases.manage" title="Restore">

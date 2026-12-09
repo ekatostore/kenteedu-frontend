@@ -366,7 +366,6 @@ function BackupsContent() {
   );
 }
 
-/** Backups, restores and drills (Phase 11), opened from Tenant databases and a school's page. */
 export function BackupsPage() {
   return (
     <RequiresPermission permission="databases.manage" title="Backups & restores">

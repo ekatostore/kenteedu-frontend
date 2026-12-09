@@ -10,7 +10,6 @@ export interface StatusPanelProps {
   actions: ReactNode;
 }
 
-/** Centred card used by the 404 and error pages: a dark band with a white card overlapping it. */
 export function StatusPanel({ icon, eyebrow, title, children, actions }: StatusPanelProps) {
   return (
     <>

@@ -6,10 +6,6 @@ import { isSchoolSlug } from "@/lib/tenant";
 
 import type { School } from "./api";
 
-/**
- * The last school signed in to on this device, so returning users skip the search.
- * Only the school's public details are stored — never who signed in.
- */
 const STORAGE_KEY = "signin.last-school";
 const CHANGE_EVENT = "signin:last-school-change";
 
@@ -21,15 +17,14 @@ const storedSchool = z.object({
 });
 
 function subscribe(onChange: () => void) {
-  window.addEventListener("storage", onChange); // other tabs
-  window.addEventListener(CHANGE_EVENT, onChange); // this tab
+  window.addEventListener("storage", onChange);
+  window.addEventListener(CHANGE_EVENT, onChange);
   return () => {
     window.removeEventListener("storage", onChange);
     window.removeEventListener(CHANGE_EVENT, onChange);
   };
 }
 
-// Storage can throw (private mode, blocked cookies); treat that as "nothing saved".
 function readRaw(): string | null {
   try {
     return window.localStorage.getItem(STORAGE_KEY);
@@ -48,9 +43,7 @@ function parse(raw: string | null): School | null {
   }
 }
 
-/** The remembered school, or null. Always null during server rendering. */
 export function useRememberedSchool(): School | null {
-  // The snapshot is the raw string, so it stays equal between reads; parse once per change.
   const raw = useSyncExternalStore(subscribe, readRaw, () => null);
   return useMemo(() => parse(raw), [raw]);
 }
@@ -58,17 +51,13 @@ export function useRememberedSchool(): School | null {
 export function rememberSchool({ slug, name, town, region }: School): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ slug, name, town, region }));
-  } catch {
-    // Not saved — the person will search next time.
-  }
+  } catch {}
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
 export function forgetSchool(): void {
   try {
     window.localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    // Nothing to forget.
-  }
+  } catch {}
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }

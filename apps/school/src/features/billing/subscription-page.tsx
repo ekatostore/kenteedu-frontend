@@ -49,18 +49,15 @@ const SUBSCRIPTION_TONE: Record<string, "success" | "warning" | "danger" | "info
   cancelled: "neutral",
 };
 
-/** "10 Sep 2026". */
 function dayMonthYear(value: string): string {
   return `${dayMonth(value)} ${value.slice(0, 4)}`;
 }
 
-/** "8 Sep – 18 Dec 2026". */
 function range(starts: string | null, ends: string | null): string {
   if (!starts || !ends) return "";
   return `${dayMonth(starts)} – ${dayMonth(ends)} ${ends.slice(0, 4)}`;
 }
 
-/** Back from Paystack: ?checkout=<reference>. */
 function CheckoutReturn({ reference }: { reference: string }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -506,7 +503,6 @@ function SubscriptionBody() {
   );
 }
 
-/** Settings → Subscription & billing (09/07). */
 export function SubscriptionPage() {
   return (
     <SettingsFrame tab="subscription">

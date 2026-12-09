@@ -6,7 +6,6 @@ import { Skeleton } from "@repo/ui/skeleton";
 import { useMovements } from "./api";
 import { MovementTable } from "./inventory-page";
 
-/** The Items tab on a student's profile: uniforms, books and kit the store gave them. */
 export function StudentItems({ studentId, name }: { studentId: string; name: string }) {
   const movements = useMovements({ student: studentId });
   return (

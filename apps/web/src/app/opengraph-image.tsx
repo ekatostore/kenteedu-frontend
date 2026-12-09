@@ -5,7 +5,6 @@ export const alt = `${siteConfig.name} — ${siteConfig.tagline}`;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-/** Default share card for every page without its own opengraph-image. */
 export default function OpenGraphImage() {
   return renderOgImage({
     title: "Run your whole school from one place.",

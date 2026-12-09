@@ -1,22 +1,8 @@
-/**
- * The device's offline store (IndexedDB). Two tables, every row tagged with the account it
- * belongs to ("owner"), so one person's saved registers never show for the next person on a
- * shared phone:
- *
- * - "saved": the last copy the API sent of things that must open offline (the signed-in
- *   account, today's registers, class lists, gradebooks). Never changed by the person.
- * - "outbox": what the person did offline, waiting to be sent (see outbox.ts).
- *
- * Nothing here is ever sent anywhere but this school's own API. Sign-out deletes the owner's
- * rows (after a warning if some aren't sent); rows of anyone who hasn't opened the app on
- * this device for 7 days go on the next start.
- */
-
 const NAME = "kenteedu-offline";
 const VERSION = 1;
 
 export interface SavedRow<T = unknown> {
-  id: string; // `${owner}|${key}`
+  id: string;
   owner: string;
   key: string;
   value: T;
@@ -54,7 +40,6 @@ function open(): Promise<IDBDatabase> {
     };
     request.onsuccess = () => {
       const db = request.result;
-      // Another tab upgrading: let it, and open again next time.
       db.onversionchange = () => {
         db.close();
         opening = null;
@@ -98,7 +83,6 @@ export async function rowsOf<T>(table: Table, owner: string): Promise<T[]> {
   return (await done(index.getAll(owner))) as T[];
 }
 
-/** Every owner with rows on this device. */
 export async function owners(): Promise<string[]> {
   const found = new Set<string>();
   for (const table of ["saved", "outbox"] as const) {

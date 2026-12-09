@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 
 import type { School } from "../api";
 
-/** "Accra Grace Academy" → "AG". TODO(backend): show the school's crest once the API returns it. */
 function initials(name: string): string {
   const words = name.split(/\s+/).filter((word) => /^[A-Za-z]/.test(word));
   return words
@@ -16,15 +15,10 @@ function initials(name: string): string {
 
 export interface SchoolCardProps {
   school: School;
-  /** Optional button on the right, e.g. "Change". */
   action?: ReactNode;
   className?: string;
 }
 
-/**
- * Which school you are signing in to. Built from spans so it can also sit inside a
- * <button> (search results).
- */
 export function SchoolCard({ school, action, className }: SchoolCardProps) {
   return (
     <span

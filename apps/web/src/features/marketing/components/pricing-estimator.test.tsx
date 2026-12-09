@@ -16,7 +16,6 @@ describe("PricingEstimator", () => {
   it("starts with an estimate for 500 students", () => {
     render(<PricingEstimator />);
     expect(screen.getByRole("textbox", { name: "Number of students" })).toHaveValue("500");
-    // 500 × GH₵ 25 × 3 terms vs 500 × GH₵ 65
     expect(screen.getByText("GH₵ 37,500")).toBeInTheDocument();
     expect(screen.getByText("GH₵ 32,500")).toBeInTheDocument();
   });
@@ -25,16 +24,16 @@ describe("PricingEstimator", () => {
     render(<PricingEstimator />);
     await enterStudents("650");
 
-    expect(screen.getByText("GH₵ 48,750")).toBeInTheDocument(); // term plan, per year
+    expect(screen.getByText("GH₵ 48,750")).toBeInTheDocument();
     expect(screen.getByText("GH₵ 16,250 per term × 3 terms")).toBeInTheDocument();
-    expect(screen.getByText("GH₵ 42,250")).toBeInTheDocument(); // yearly plan
-    expect(screen.getByText("GH₵ 6,500")).toBeInTheDocument(); // saving
+    expect(screen.getByText("GH₵ 42,250")).toBeInTheDocument();
+    expect(screen.getByText("GH₵ 6,500")).toBeInTheDocument();
   });
 
   it("accepts numbers typed with commas", async () => {
     render(<PricingEstimator />);
     await enterStudents("1,200");
-    expect(screen.getByText("GH₵ 78,000")).toBeInTheDocument(); // 1,200 × 65
+    expect(screen.getByText("GH₵ 78,000")).toBeInTheDocument();
   });
 
   it("explains invalid input instead of showing a wrong estimate", async () => {

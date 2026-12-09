@@ -10,10 +10,6 @@ function bandFor(students: number): JoinRequestInput["studentBand"] {
   return "2000-plus";
 }
 
-/**
- * Reads ?plan= and ?students= from links on the pricing cards and the estimator,
- * e.g. /request-to-join?plan=yearly&students=650. Unknown values are ignored.
- */
 export function readPrefill(search: string): Prefill {
   const params = new URLSearchParams(search);
   const prefill: Prefill = {};

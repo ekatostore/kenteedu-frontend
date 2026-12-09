@@ -60,12 +60,10 @@ test.describe("sticky header", () => {
     await header.getByRole("link", { name: /home$/ }).click();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 
-    // The hero starts right where the header ends…
     const headerBox = await header.boundingBox();
     const heroBox = await page.locator("section[aria-labelledby='hero-title']").boundingBox();
     expect(heroBox?.y).toBeCloseTo((headerBox?.y ?? 0) + (headerBox?.height ?? 0), 0);
 
-    // …and nothing hangs below the header (an overhanging layer caused the original gap).
     const overhang = await header.evaluate((element) => {
       const after = getComputedStyle(element, "::after");
       return after.content === "none" ? 0 : parseFloat(after.height) || 0;

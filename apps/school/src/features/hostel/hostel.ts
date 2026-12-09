@@ -1,5 +1,3 @@
-/** Hostel: what the pages share that needs no React (tested in hostel.test.ts). */
-
 export const GENDERS = [
   { value: "female", label: "Girls" },
   { value: "male", label: "Boys" },
@@ -21,7 +19,6 @@ export const ROLL_STATUSES = [
   { value: "sick_bay", label: "Sick bay" },
 ] as const;
 
-/** "1200.00" → "GH₵ 1,200", null → "" */
 export function feeText(value: string | null): string {
   if (value === null || value === "") return "";
   return `GH₵ ${Number(value).toLocaleString("en-GH", { maximumFractionDigits: 2 })}`;
@@ -33,7 +30,6 @@ export interface RoomRow {
   beds: string;
 }
 
-/** Rooms for the API: names trimmed, empty rows left out, at least one bed. */
 export function roomsBody(rows: RoomRow[]) {
   return rows
     .filter((row) => row.name.trim())
@@ -44,13 +40,11 @@ export function roomsBody(rows: RoomRow[]) {
     }));
 }
 
-/** A local date and time as the value of an <input type="datetime-local">. */
 export function localInput(at: Date): string {
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}T${pad(at.getHours())}:${pad(at.getMinutes())}`;
 }
 
-/** The next Friday at 15:00 and the Sunday after at 17:00: a weekend exeat's usual times. */
 export function weekendTimes(now: Date): { leaves: string; back: string } {
   const friday = new Date(now);
   friday.setHours(15, 0, 0, 0);
@@ -63,7 +57,6 @@ export function weekendTimes(now: Date): { leaves: string; back: string } {
   return { leaves: localInput(friday), back: localInput(sunday) };
 }
 
-/** "Fri 5 Dec, 15:00" */
 export function moment(value: string): string {
   const at = new Date(value);
   const day = at.toLocaleDateString("en-GB", { weekday: "short" });
@@ -88,7 +81,6 @@ export function exeatBadge(exeat: ExeatLike): {
   return { label: "Granted", tone: "info" };
 }
 
-/** The roll call's counts and whether every boarder is marked. */
 export function rollCount(marks: (string | null | undefined)[]) {
   const marked = marks.filter(Boolean).length;
   return {

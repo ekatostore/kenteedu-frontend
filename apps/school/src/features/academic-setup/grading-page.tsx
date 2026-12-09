@@ -580,7 +580,6 @@ function Grading({
   );
 }
 
-/** Academic setup → Grading scales (06/15). */
 export function GradingPage() {
   const { can } = useSession();
   const [creating, setCreating] = useState(false);

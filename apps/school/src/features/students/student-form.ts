@@ -1,7 +1,5 @@
 import { isGhanaPhone } from "@/lib/phone";
 
-/** The enrollment form (05/03), its edit mode, and the transfer / withdraw form (05/09). */
-
 export const RELATIONSHIPS = [
   "Mother",
   "Father",
@@ -123,7 +121,6 @@ export const emptyHealth = (): HealthValues => ({
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DIGITAL_ADDRESS = /^[A-Za-z]{2}-?\d{3,4}-?\d{3,4}$/;
 
-/** Whole years on `today` (both "YYYY-MM-DD"). */
 export function ageOn(dateOfBirth: string, today: string): number | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateOfBirth) || !/^\d{4}-\d{2}-\d{2}$/.test(today)) return null;
   const [by, bm, bd] = dateOfBirth.split("-").map(Number) as [number, number, number];
@@ -133,10 +130,6 @@ export function ageOn(dateOfBirth: string, today: string): number | null {
   return years;
 }
 
-/**
- * The API's checks (backend apps/people/serializers.py). Name, date of birth, gender and
- * class are always needed; a draft doesn't need a guardian.
- */
 export function validateStudent(values: StudentValues, today: string): FormErrors {
   const errors: FormErrors = {};
   if (!values.first_name.trim()) errors.first_name = "Enter the first name.";
@@ -242,7 +235,6 @@ function healthInput(health: HealthValues) {
 
 const hasHealth = (health: HealthValues) => Object.values(health).some((value) => value.trim());
 
-/** POST students/. */
 export function enrollInput(
   values: StudentValues,
   guardians: GuardianDraft[],
@@ -261,7 +253,6 @@ export function enrollInput(
   };
 }
 
-/** PATCH students/<id>/: only what changed (health only when the form shows it). */
 export function updateInput(
   values: StudentValues,
   base: StudentValues,
@@ -296,10 +287,6 @@ export function updateInput(
   return changes;
 }
 
-/**
- * The API's field errors, as the form names them: "guardians.0.new.phone" becomes
- * "guardians.0.phone", "guardians.0.guardian" becomes "guardians.0.existing".
- */
 export function errorsFromApi(
   fieldErrors: Readonly<Record<string, readonly string[]>>,
 ): FormErrors {
@@ -315,8 +302,6 @@ export function errorsFromApi(
   }
   return errors;
 }
-
-// --- leaving -----------------------------------------------------------------------------------
 
 export interface LeaveValues {
   reason: string;

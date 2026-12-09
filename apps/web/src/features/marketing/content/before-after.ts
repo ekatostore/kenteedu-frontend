@@ -7,11 +7,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-/**
- * "Before and after": everyday jobs, how schools often do them today, and with the system.
- * Compares ways of working, not named competitors. TODO(copy): final review before launch.
- */
-
 export interface BeforeAfterRow {
   task: string;
   icon: LucideIcon;

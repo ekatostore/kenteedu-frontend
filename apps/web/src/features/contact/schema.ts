@@ -41,7 +41,6 @@ export type ContactMessageInput = z.input<typeof contactSchema>;
 export type ContactMessage = z.output<typeof contactSchema>;
 export type ContactField = keyof ContactMessageInput;
 
-/** Order of fields on the page — used for the error summary. */
 export const contactFieldOrder: readonly ContactField[] = [
   "fullName",
   "replyTo",
@@ -54,7 +53,6 @@ export const emptyContactMessage: ContactMessageInput = {
   fullName: "",
   replyTo: "",
   schoolName: "",
-  // "" shows the "Choose…" placeholder; the schema rejects it.
   topic: "" as ContactTopic,
   message: "",
 };

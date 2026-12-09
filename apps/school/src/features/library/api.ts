@@ -6,8 +6,6 @@ import { z } from "zod";
 
 import { api } from "@/lib/api";
 
-/** Library: backend apps/library/views.py. */
-
 const text = z
   .string()
   .nullish()
@@ -178,7 +176,6 @@ export function useBorrowers(q: string) {
   });
 }
 
-/** The desk's scanner: a copy by its number, with its loan if it's out. */
 export function findCopy(number: string) {
   return api.get("v1/library/copies/find/", { query: { number }, schema: foundCopySchema });
 }

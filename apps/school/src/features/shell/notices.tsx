@@ -27,12 +27,6 @@ const BILLING_ACTION: Record<string, { label: string; href: string }> = {
 
 const link = "font-bold underline underline-offset-2";
 
-/**
- * The banners above every page: the subscription (09/09: read-only, overdue, renewal coming,
- * trial ending; only School Admins get these, everyone else just "changes are paused" while
- * read-only), setup that isn't finished, and two-step that's required but can't be on yet.
- */
-/** KenteEdu support is looking (view only): who, until when, and a way out. */
 function SupportBanner({ staffName, expiresAt }: { staffName: string; expiresAt: string | null }) {
   const [leaving, setLeaving] = useState(false);
   return (

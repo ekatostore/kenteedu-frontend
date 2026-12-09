@@ -19,11 +19,6 @@ export interface SecurityItem {
   body: string;
 }
 
-/**
- * Security page copy.
- * TODO(copy): every technical claim here must be confirmed with the engineering team before
- * launch (encryption at rest, backup retention, export formats, sign-out rules).
- */
 export const isolation: readonly SecurityItem[] = [
   {
     icon: Database,

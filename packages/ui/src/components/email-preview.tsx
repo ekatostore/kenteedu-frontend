@@ -3,19 +3,15 @@
 import { cn } from "../lib/cn";
 
 export interface EmailPreviewProps {
-  /** The email as the API draws it (backend apps/newsletters/identity.py). */
   html: string | undefined;
   from: string;
   subject: string;
   preheader?: string;
   loading?: boolean;
-  /** "desktop" (600 px, scaled to fit) or "phone" (375 px). */
   width?: "desktop" | "phone";
   className?: string;
 }
 
-/** An email inbox's view of a newsletter: the envelope lines, then the email itself in a
- * sandboxed frame (no scripts, no links followed from the preview). */
 export function EmailPreview({
   html,
   from,

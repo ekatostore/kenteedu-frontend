@@ -81,7 +81,6 @@ function ClassPicker({
     );
   }
 
-  // A subject teacher: the classes they teach the chosen subject to.
   const taught = options.teaching.find((item) => item.subject.id === values.subject);
   return (
     <FieldSet

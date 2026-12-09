@@ -2,9 +2,6 @@ import { expect, test } from "@playwright/test";
 
 import { gotoReady } from "./support/navigation";
 
-// Uses the demo schools in src/features/auth/api.ts. Signing in itself happens in the school
-// app on each school's own address, so these tests stop at the link that goes there.
-
 test.describe("school sign in", () => {
   test.beforeEach(async ({ page }) => {
     await gotoReady(page, "/sign-in");
@@ -26,7 +23,6 @@ test.describe("school sign in", () => {
     const link = page.getByRole("link", { name: "Continue to Accra Grace Academy" });
     await expect(link).toHaveAttribute("href", /^https?:\/\/accragrace\.[^/]+\/sign-in$/);
 
-    // The school app isn't running in these tests: answer for it.
     const href = await link.getAttribute("href");
     await page.route(href ?? "", (route) =>
       route.fulfill({ contentType: "text/html", body: "<title>School sign in</title>" }),
@@ -34,7 +30,6 @@ test.describe("school sign in", () => {
     await link.click();
     await expect(page).toHaveURL(href ?? "");
 
-    // The school is offered next time, straight to its sign-in page.
     await gotoReady(page, "/sign-in");
     await expect(
       page.getByRole("link", { name: "Continue to Accra Grace Academy" }),

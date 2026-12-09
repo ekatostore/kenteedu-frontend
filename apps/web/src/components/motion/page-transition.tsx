@@ -5,14 +5,8 @@ import { useEffect, useState, type ReactNode } from "react";
 
 import { distance, duration, ease } from "@/config/motion";
 
-// True once the first page has hydrated. Module scope survives client-side navigation.
 let hasHydrated = false;
 
-/**
- * Quick fade-up when moving between pages. The first page load is never animated: its
- * content must paint straight away (it holds the largest contentful paint), and server HTML
- * must not be hidden waiting for JavaScript.
- */
 export function PageTransition({ children }: { children: ReactNode }) {
   const [animateIn] = useState(() => hasHydrated);
 

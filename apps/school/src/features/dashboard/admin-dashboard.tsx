@@ -256,7 +256,6 @@ function OptionalModules({
   );
 }
 
-/** 04/01 and 04/02: staff who see the whole school. */
 export function AdminDashboard({ data }: { data: Data }) {
   const { widgets } = data;
   const actions = data.actions

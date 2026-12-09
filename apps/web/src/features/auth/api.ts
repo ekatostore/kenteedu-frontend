@@ -1,12 +1,3 @@
-/**
- * Finding a school for sign-in (getSchool, searchSchools). They use the API's public lookup
- * when NEXT_PUBLIC_API_MOCKS is "false", and the demo schools below otherwise.
- *
- * Signing in itself happens in the school app, on the school's own address
- * (<school>.<root>/sign-in), so this site only finds the school and sends the person there.
- *
- * Dev and preview only: add ?mock=error to the URL to try the "service unreachable" path.
- */
 import { z } from "zod";
 
 import { apiMocksEnabled } from "@/config/env";
@@ -27,7 +18,6 @@ interface CallOptions {
   signal?: AbortSignal;
 }
 
-// Stand-ins for local development and tests (NEXT_PUBLIC_API_MOCKS).
 const DEMO_SCHOOLS: readonly School[] = [
   { slug: "northbridge", name: "Northbridge Academy", town: "East Legon", region: "Greater Accra" },
   { slug: "accragrace", name: "Accra Grace Academy", town: "Madina", region: "Greater Accra" },
@@ -54,7 +44,6 @@ function normalise(text: string): string {
     .trim();
 }
 
-/** GET /v1/schools/lookup/ → { results: [{ slug, name, town, region }] } */
 const lookupSchema = z.object({
   results: z.array(
     z.object({
@@ -67,11 +56,9 @@ const lookupSchema = z.object({
 });
 
 function toSchools(body: z.infer<typeof lookupSchema>): School[] {
-  // The API keeps the same 16 regions as src/lib/ghana.ts.
   return body.results.map((school) => ({ ...school, region: school.region as Region }));
 }
 
-/** Find a school by its exact address (slug). Resolves null if there is none. */
 export async function getSchool(
   slug: string,
   { signal }: CallOptions = {},
@@ -89,7 +76,6 @@ export async function getSchool(
   return DEMO_SCHOOLS.find((school) => school.slug === slug) ?? null;
 }
 
-/** Search schools by name or town. At most 8 results. */
 export async function searchSchools(
   query: string,
   { signal }: CallOptions = {},

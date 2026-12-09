@@ -5,18 +5,6 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn";
 
-/**
- * A small menu of actions (the "•••" on a table row, 02/11). Radix gives it the menu
- * pattern: arrow keys move between items, typing jumps to an item, Escape closes it and
- * focus goes back to the button.
- *
- *   <DropdownMenu>
- *     <DropdownMenuTrigger asChild><Button variant="ghost" size="icon">…</Button></DropdownMenuTrigger>
- *     <DropdownMenuContent>
- *       <DropdownMenuItem onSelect={…}>Assign to me</DropdownMenuItem>
- *     </DropdownMenuContent>
- *   </DropdownMenu>
- */
 export const DropdownMenu = MenuPrimitive.Root;
 export const DropdownMenuTrigger = MenuPrimitive.Trigger;
 

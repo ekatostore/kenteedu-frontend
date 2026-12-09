@@ -153,7 +153,6 @@ function Matrix({ member, onDone }: { member: StaffMember; onDone: (saved: boole
   );
 }
 
-/** "Change what they can do" on a staff member's Access tab (G4). */
 export function PermissionsButton({ member }: { member: StaffMember }) {
   const [open, setOpen] = useState(false);
   const [saved, setSaved] = useState(false);

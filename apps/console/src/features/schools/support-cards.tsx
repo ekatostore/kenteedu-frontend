@@ -48,8 +48,6 @@ function day(value: string): string {
   return longDate(parseDay(value)).replace(/^\w+ /, "");
 }
 
-// --- support sign-in --------------------------------------------------------------------------
-
 export function SupportCard({ school }: { school: SchoolDetail }) {
   const support = useSupport(school.id);
   const ask = useAskSupport(school.id);
@@ -62,7 +60,6 @@ export function SupportCard({ school }: { school: SchoolDetail }) {
   const current = support.data ? currentSession(support.data.sessions) : null;
 
   function open(sessionId: string) {
-    // Opened now, filled in when the link arrives: a tab opened after waiting gets blocked.
     const tab = window.open("", "_blank");
     link.mutate(sessionId, {
       onSuccess: ({ url }) => {
@@ -218,8 +215,6 @@ export function SupportCard({ school }: { school: SchoolDetail }) {
   );
 }
 
-// --- admins and password resets ---------------------------------------------------------------
-
 export function AdminsCard({ school }: { school: SchoolDetail }) {
   const { can } = useSession();
   const servable = SERVABLE.has(school.status);
@@ -330,8 +325,6 @@ export function AdminsCard({ school }: { school: SchoolDetail }) {
   );
 }
 
-// --- usage ----------------------------------------------------------------------------------
-
 function Row({ label, value, detail }: { label: string; value: string; detail?: string }) {
   return (
     <div className="flex flex-col gap-0.5">
@@ -421,8 +414,6 @@ export function UsageCard({ school }: { school: SchoolDetail }) {
     </Card>
   );
 }
-
-// --- extend trial / grace -----------------------------------------------------------------------
 
 export function ExtendDialog({
   school,

@@ -6,10 +6,6 @@ import { useRef } from "react";
 
 import { cn } from "@/lib/utils";
 
-/**
- * A line that fills from left to right as it scrolls up the screen (from 85% to 35% of the
- * viewport height). Decorative. Shown full, without movement, when motion is reduced.
- */
 export function ScrollProgressLine({ className }: { className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const reduceMotion = useReducedMotion();

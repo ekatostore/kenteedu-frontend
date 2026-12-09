@@ -2,10 +2,6 @@ import { siteConfig } from "@/config/site";
 
 import { ogColors } from "./theme";
 
-/**
- * The placeholder logo tile (gold square, first letter) for generated images.
- * TODO(brand): swap for the real logo once the name is chosen.
- */
 export function BrandMark({
   size,
   radius,
@@ -28,7 +24,6 @@ export function BrandMark({
         justifyContent: "center",
         fontSize: Math.round(size * 0.56),
         fontWeight: 800,
-        // The image renderer reads every style it is given: never pass `undefined`.
         ...(fontFamily ? { fontFamily } : {}),
         lineHeight: 1,
       }}

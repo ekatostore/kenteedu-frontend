@@ -5,8 +5,6 @@ import { z } from "zod";
 
 import { api } from "@/lib/api";
 
-/** Message templates (07/06): backend apps/communication/views.py. */
-
 const text = z
   .string()
   .nullish()
@@ -57,7 +55,6 @@ export function useTemplates() {
   });
 }
 
-/** The text with the sample values filled in, and what it costs as an SMS. */
 export function usePreview(value: string) {
   return useQuery({
     queryKey: templateKeys.preview(value),

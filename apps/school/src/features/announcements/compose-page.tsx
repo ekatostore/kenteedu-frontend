@@ -53,7 +53,6 @@ import {
 const card = "rounded-2xl border border-line bg-surface-raised p-5 sm:p-6";
 const FIELDS = ["title", "body", "classes", "channels", "date", "time"] as const;
 
-/** The value a moment after it stops changing, so the estimate isn't asked on every keystroke. */
 function useSettled<T>(value: T, delay = 500): T {
   const [settled, setSettled] = useState(value);
   useEffect(() => {
@@ -119,7 +118,6 @@ function Compose({
   const [values, setValues] = useState<ComposeValues>(() =>
     composeValuesFrom(item, options, students),
   );
-  // Reached from the Students list ("Message guardians"), or a saved one for chosen guardians.
   const audiences =
     values.students.length > 0
       ? [{ key: "guardians", label: guardiansLabel(values.students.length) }, ...options.audiences]
@@ -127,7 +125,6 @@ function Compose({
   const [errors, setErrors] = useState<ComposeErrors>({});
   const [fileProblem, setFileProblem] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
-  // When the page opened: the date picker's limits (reading the clock in render isn't pure).
   const [openedAt] = useState(() => Date.now());
   const set = (next: Partial<ComposeValues>) => setValues((current) => ({ ...current, ...next }));
   const [campus, setCampus] = useState(
@@ -565,11 +562,9 @@ function Compose({
   );
 }
 
-/** New announcement (07/02), and changing a draft or scheduled one (`id`). */
 export function ComposePage({ id = "" }: { id?: string }) {
   const { can } = useSession();
   const params = useSearchParams();
-  // From "Message guardians" on the Students list: /announcements/new?students=a,b
   const students = id ? [] : studentsFromSearch(params);
   const options = useComposeOptions(can("announcements", "create"));
   const existing = useAnnouncement(id);

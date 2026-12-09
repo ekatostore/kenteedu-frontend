@@ -10,7 +10,6 @@ import { RequiresAccess } from "@/features/shell/status-pages";
 
 export type AttendanceTab = "register" | "history" | "reports";
 
-/** The attendance pages' header and tabs. Each tab keeps the class in its address. */
 export function AttendanceFrame({
   tab,
   title,

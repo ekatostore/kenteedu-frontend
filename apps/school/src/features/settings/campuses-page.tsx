@@ -420,8 +420,6 @@ function CampusesTab() {
   );
 }
 
-/** Settings → Campuses (/settings/campuses): the school's sites, their classes, and who is
- * limited to which campus (Multi-Campus). */
 export function CampusesPage() {
   return (
     <SettingsFrame tab="campuses">

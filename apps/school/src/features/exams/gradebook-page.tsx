@@ -154,14 +154,12 @@ function Sheet({
     }
   }, [book, draft, remarks, saveScores, term]);
 
-  // Autosave a moment after the last keystroke.
   useEffect(() => {
     if (!editable || !dirty) return;
     const timer = window.setTimeout(() => void flush(), AUTOSAVE_MS);
     return () => window.clearTimeout(timer);
   }, [dirty, editable, flush]);
 
-  // Warn before leaving with scores that aren't saved yet.
   useEffect(() => {
     if (!dirty) return;
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
@@ -543,7 +541,6 @@ function GradebookView() {
   };
 
   const list = choices.data?.results ?? [];
-  // A teacher lands on their first class–subject; whole-school staff choose.
   const loaded = choices.data;
   useEffect(() => {
     if (classId || !loaded) return;
@@ -676,7 +673,6 @@ function GradebookView() {
   );
 }
 
-/** Gradebook (06/07). */
 export function GradebookPage() {
   return <GradebookView />;
 }

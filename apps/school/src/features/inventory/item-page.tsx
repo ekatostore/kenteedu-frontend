@@ -199,7 +199,6 @@ function ItemView({ id }: { id: string }) {
   );
 }
 
-/** A stock item (/inventory/items/[id]): stock on hand, movements and the store's actions. */
 export function ItemPage({ id }: { id: string }) {
   return (
     <RequiresAccess module="inventory">

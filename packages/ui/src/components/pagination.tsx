@@ -2,11 +2,6 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { cn } from "../lib/cn";
 
-/**
- * Which page numbers to show: all of them up to 7, otherwise the first, the last and the
- * ones around the current page, with gaps ("…") between.
- *   pageItems(5, 12) → [1, "gap", 4, 5, 6, "gap", 12]
- */
 export function pageItems(current: number, total: number): (number | "gap")[] {
   if (total <= 7) return Array.from({ length: total }, (_, index) => index + 1);
   const pages = new Set([1, total, current - 1, current, current + 1]);
@@ -22,7 +17,6 @@ export function pageItems(current: number, total: number): (number | "gap")[] {
   return items;
 }
 
-/** "Showing 1–6 of 14 requests". */
 export function showingText(page: number, pageSize: number, count: number, noun: string): string {
   if (count === 0) return `No ${noun}`;
   const first = (page - 1) * pageSize + 1;
@@ -35,7 +29,6 @@ export interface PaginationProps {
   pageSize: number;
   count: number;
   totalPages: number;
-  /** Plural, for "Showing 1–6 of 14 requests". */
   noun: string;
   onPageChange: (page: number) => void;
   className?: string;
@@ -44,10 +37,6 @@ export interface PaginationProps {
 const pageButton =
   "hover-tint inline-flex size-11 items-center justify-center rounded-lg font-sans text-body-sm font-bold tabular-nums";
 
-/**
- * The list footer on 02/11 and the other lists. On phones the numbered buttons would not fit
- * (up to nine 44px buttons), so below 640px it shows "Page 3 of 12" between the arrows.
- */
 export function Pagination({
   page,
   pageSize,

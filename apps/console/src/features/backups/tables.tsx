@@ -27,7 +27,6 @@ function SchoolCell({ school }: { school: { id: string; name: string } | null })
   );
 }
 
-/** Backups, newest first. `onRestore` is null for people who can't restore. */
 export function BackupsTable({
   rows,
   showSchool,
@@ -124,7 +123,6 @@ export function BackupsTable({
   );
 }
 
-/** Restores, unarchives and drills, newest first; each opens its own page with the log. */
 export function RestoresTable({
   rows,
   showSchool,

@@ -7,11 +7,6 @@ import { api } from "@/lib/api";
 
 import { feeKeys } from "./api";
 
-/**
- * Parents paying fees online (Paystack's checkout): backend apps/fees/services/online.py.
- * Money is a string, as in the rest of fees.
- */
-
 const text = z
   .string()
   .nullish()
@@ -79,7 +74,6 @@ export function useStartPayment(invoice: string) {
   });
 }
 
-/** Back from Paystack: asks every 4 seconds for a minute while it's still waiting. */
 export function useVerifyPayment(reference: string) {
   const client = useQueryClient();
   return useQuery({

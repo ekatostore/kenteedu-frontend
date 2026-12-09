@@ -2,14 +2,11 @@ import { count } from "@/lib/format";
 
 import type { Assignment, Subject } from "./api";
 
-/** Subjects & assignments (06/03) and Add subject (06/11). */
-
 export const KINDS = [
   { value: "core", label: "Core" },
   { value: "elective", label: "Elective" },
 ] as const;
 
-/** "KG 1 – JHS 3" from the subject's levels in school order (positions from the levels list). */
 export function levelRange(levels: { id: string; name: string }[], order: string[]): string {
   if (levels.length === 0) return "Not taught yet";
   const sorted = [...levels].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
@@ -54,7 +51,6 @@ export function subjectValuesFrom(subject: Subject | null): SubjectValues {
   };
 }
 
-/** A code from the name: "Career Technology" → "CT", "French" → "FRE". */
 export function suggestCode(name: string): string {
   const words = name
     .trim()
@@ -116,7 +112,6 @@ export const draftOf = (row: Assignment): AssignmentDraft => ({
   periods: String(row.periods_per_week),
 });
 
-/** PUT subjects/assignments/: only the rows that changed. */
 export function changedAssignments(rows: Assignment[], drafts: Record<number, AssignmentDraft>) {
   return rows.flatMap((row) => {
     const draft = drafts[row.id];
@@ -140,7 +135,6 @@ export function changedAssignments(rows: Assignment[], drafts: Record<number, As
 export const periodsProblem = (text: string): string | null =>
   /^\d{1,2}$/.test(text.trim()) && Number(text) <= 20 ? null : "0 to 20";
 
-/** "2 subjects need attention: a teacher is on leave and French has no teacher." */
 export function attentionLine(
   rows: Assignment[],
   drafts: Record<number, AssignmentDraft>,

@@ -1,20 +1,9 @@
 import { can } from "@/features/auth/access";
 import type { Account } from "@/features/auth/schemas";
 
-/**
- * The sidebar (04/01, 04/02, 03/14). Each link names the permission module its page needs,
- * so people only see what their role can open, and links of turned-off modules disappear
- * (the API leaves them out of the permission map). A section with nothing in it is left out.
- *
- * Teachers (data scope "own classes") get the Teaching section of 03/14 instead of the
- * whole-school lists. Library, transport, hostel and the other operations modules come when
- * the API has them.
- */
-
 export interface NavItem {
   label: string;
   href: string;
-  /** Any of these modules with `action` ("view" unless said) shows the link. Empty: everyone. */
   modules: string[];
   action?: "view" | "export";
 }
@@ -30,7 +19,6 @@ function item(label: string, href: string, ...modules: string[]): NavItem {
   return { label, href, modules };
 }
 
-/** Reports & analytics (04/06): its reports need a module's export right. */
 const REPORTS: NavItem = {
   label: "Reports & Analytics",
   href: "/reports",
@@ -133,7 +121,6 @@ export function navigationFor(account: NavFacts): NavSection[] {
     .filter((section) => section.items.length > 0);
 }
 
-/** The link to mark as the current page: the longest one that the path is on or under. */
 export function activeHref(pathname: string, sections: NavSection[]): string | null {
   let best: string | null = null;
   for (const section of sections) {

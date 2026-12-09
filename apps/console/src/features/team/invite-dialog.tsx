@@ -122,10 +122,6 @@ function InviteForm({
   );
 }
 
-/**
- * Invite someone to run the platform (02/10). They get an email with a one-time link to
- * choose a password and set up their authenticator; it works for 72 hours.
- */
 export function InviteDialog({
   open,
   onOpenChange,

@@ -38,10 +38,6 @@ type Status =
 
 const linkClasses = "font-semibold underline underline-offset-2";
 
-/**
- * Contact form. Validates a field when you leave it; a failed submit shows a linked error
- * summary and moves focus to it. ?topic=pricing (etc.) pre-selects the topic.
- */
 export function ContactForm() {
   const {
     register,
@@ -60,7 +56,6 @@ export function ContactForm() {
   const message = useWatch({ control, name: "message" });
 
   const [status, setStatus] = useState<Status>({ kind: "idle" });
-  // Bumped on every failed submit: shows the summary and moves focus to it.
   const [summaryRequest, setSummaryRequest] = useState(0);
 
   const summaryRef = useRef<HTMLDivElement>(null);
@@ -178,7 +173,6 @@ export function ContactForm() {
         onSelect={(id) => document.getElementById(id)?.focus()}
       />
 
-      {/* Honeypot: invisible to people and assistive tech; bots tend to fill it in. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label htmlFor="contact-hp">Leave this field empty</label>
         <input

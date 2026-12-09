@@ -296,7 +296,6 @@ function PaperForm({
   );
 }
 
-/** Add paper / change a paper (06/14). */
 export function PaperDialog({
   target,
   assessment,

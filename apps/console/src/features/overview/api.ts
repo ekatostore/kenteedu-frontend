@@ -5,7 +5,6 @@ import { z } from "zod";
 
 import { api, CONSOLE } from "@/lib/api";
 
-/** Money comes as a string ("31200.00"); numbers can come either way in older builds. */
 const money = z.union([z.string(), z.number()]).transform(String);
 
 const renewalSchema = z.object({
@@ -71,7 +70,6 @@ export function useOverview() {
   });
 }
 
-/** "38 active · 3 trial · 1 read-only" (statuses with nobody in them are left out). */
 export function schoolBreakdown(schools: Overview["schools"]): string {
   const parts = [
     [schools.active, "active"],

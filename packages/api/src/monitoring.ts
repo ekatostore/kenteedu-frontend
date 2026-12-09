@@ -1,9 +1,3 @@
-/**
- * Error monitoring (Sentry) settings shared by the three apps. Pure: the apps pass these to
- * Sentry.init. Off until NEXT_PUBLIC_SENTRY_DSN is set. Nothing personal is sent: no IP
- * addresses, cookies or request bodies, and one-time tokens are cut out of addresses.
- */
-
 const SECRET_PARAMS = /((?:^|[?&])(?:token|ticket|code|password|secret)=)[^&#]*/gi;
 
 export function scrubUrl(url: string): string {
@@ -39,7 +33,6 @@ export function scrubEvent<T extends ScrubbableEvent>(event: T): T {
   return event;
 }
 
-/** The origin the browser sends errors to, for the Content Security Policy (or ""). */
 export function sentryOrigin(dsn: string | undefined): string {
   if (!dsn) return "";
   try {
@@ -51,14 +44,11 @@ export function sentryOrigin(dsn: string | undefined): string {
 
 export interface MonitoringSettings {
   app: "web" | "console" | "school";
-  /** NEXT_PUBLIC_SENTRY_DSN: empty keeps Sentry off. */
   dsn: string | undefined;
   environment: string | undefined;
   release: string | undefined;
 }
 
-/** What each app passes to Sentry.init (the app reads its own NEXT_PUBLIC_* values, so
- * Next.js inlines them). */
 export function sentryOptions({ app, dsn, environment, release }: MonitoringSettings) {
   return {
     dsn,

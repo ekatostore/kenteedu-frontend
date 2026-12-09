@@ -233,11 +233,9 @@ function StaffForm({ member }: { member?: StaffMember }) {
   const roles = useRoles(canInvite && can("roles"));
   const staffRoles = (roles.data ?? []).filter((role) => role.kind === "staff");
   const classes = useClassOptions();
-  // Read once, so the narrowing below holds inside the Field render props.
   const departmentList = departments.data;
   const classList = classes.data;
   const canAssign = can("subjects", "edit") && can("students");
-  // Class teachers sign in: offered with a role, or when editing someone who has an account.
   const showClassTeacher =
     can("students") && (member ? member.account !== null : access.role !== "");
 
@@ -543,7 +541,6 @@ function StaffForm({ member }: { member?: StaffMember }) {
   );
 }
 
-/** Add staff member (05/05). */
 export function NewStaffPage() {
   return (
     <>

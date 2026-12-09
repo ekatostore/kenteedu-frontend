@@ -7,8 +7,6 @@ import { z } from "zod";
 import { api } from "@/lib/api";
 import { postForm } from "@/lib/upload";
 
-/** Announcements (07/01, 07/02): backend apps/communication/views.py. */
-
 const text = z
   .string()
   .nullish()
@@ -78,7 +76,6 @@ const optionsSchema = z.object({
   channels: z.array(z.object({ key: z.string(), label: z.string() })),
   classes: z.array(ref),
   can_pin: z.boolean(),
-  // Multi-Campus: post to one campus; limited staff must.
   campuses: z.array(z.object({ id: z.string(), name: z.string() })).default([]),
   campus_required: z.boolean().default(false),
 });
@@ -163,7 +160,6 @@ export function useAnnouncement(id: string) {
   });
 }
 
-/** Who it reaches and what SMS costs, for the numbers under each channel. */
 export function useEstimate(body: EstimateBody, enabled: boolean) {
   return useQuery({
     queryKey: announcementKeys.estimate(body),

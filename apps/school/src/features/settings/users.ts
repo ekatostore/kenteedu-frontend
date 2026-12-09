@@ -1,6 +1,5 @@
 import type { SchoolUser, UserAction } from "./api";
 
-/** Settings → Users' filters, kept in the address (?q=…&role=…&status=…&two_step=…&page=2). */
 export interface UserFilters {
   q: string;
   role: string;
@@ -60,11 +59,6 @@ export type RowAction = "change-role" | UserAction;
 
 const ADMIN_ROLES = new Set(["super_admin", "school_admin"]);
 
-/**
- * The "•••" menu for one person, following the API's guard rails (backend
- * apps/access/services/users.py): nothing changes your own role or suspends you; only a
- * Super Admin acts on a Super Admin. The API checks again (and "last active admin").
- */
 export function rowActions(
   user: Pick<SchoolUser, "id" | "status" | "role">,
   me: { id: string; role: string },
@@ -81,7 +75,6 @@ export function rowActions(
   return actions;
 }
 
-/** Roles someone may give: only a Super Admin makes Super Admins. */
 export function assignableRoles<T extends { key: string; is_system?: boolean }>(
   roles: T[],
   myRole: string,
@@ -93,7 +86,6 @@ export function isAdminRole(key: string): boolean {
   return ADMIN_ROLES.has(key);
 }
 
-/** "Now", "10 min ago", "1 hr ago", "Today", "Yesterday", "3 weeks ago", or "—". */
 export function lastActive(value: string | null, now: Date): string {
   if (!value) return "—";
   const then = new Date(value);

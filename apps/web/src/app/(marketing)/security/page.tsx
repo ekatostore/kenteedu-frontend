@@ -93,7 +93,6 @@ export default function SecurityPage() {
 
           <div className="flex flex-col gap-4 rounded-3xl border border-line bg-surface-raised p-7 sm:p-9">
             <h3 className="text-display-md">Data protection in Ghana</h3>
-            {/* TODO(legal): confirm this wording and our registration status with counsel. */}
             <p className="text-body text-muted">
               We process personal data in line with Ghana’s Data Protection Act, 2012 (Act 843).
               Your school remains responsible for its students’ records; we process them only to
@@ -125,7 +124,6 @@ export default function SecurityPage() {
                 Our team will answer questions from your board, proprietor or IT adviser.
               </p>
             </div>
-            {/* TODO(copy): replace with a real security contact address. */}
             <p className="inline-flex items-center gap-2 text-body font-bold">
               <Mail aria-hidden="true" className="size-5 text-success" />
               {siteConfig.contact.email}

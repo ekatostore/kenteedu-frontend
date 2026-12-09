@@ -15,7 +15,6 @@ import { FALLBACK_ERROR } from "@/lib/api";
 import { useAddPeople, useRemovePerson, useUpdateGroup, type Thread } from "./api";
 import { PeoplePicker } from "./people-picker";
 
-/** Who's in a conversation; group admins add and remove people; anyone can leave a group. */
 export function PeopleDialog({
   thread,
   open,

@@ -87,7 +87,6 @@ export const backupKeys = {
   restore: (id: string) => ["console", "backups", "restore", id] as const,
 };
 
-/** A restore or an archive changes the school, its database and the lists that show them. */
 function useRefresh() {
   const client = useQueryClient();
   return () => {
@@ -125,7 +124,6 @@ export function useBackups(filters: BackupFilters, pageSize = PAGE_SIZE) {
         signal,
       }),
     placeholderData: keepPreviousData,
-    // Running backups are checked again until they finish.
     refetchInterval: (query) => (anyRunning(query.state.data?.results) ? 5_000 : false),
   });
 }
@@ -149,10 +147,6 @@ export function useRestores(filters: RestoreFilters, pageSize = PAGE_SIZE) {
   });
 }
 
-/**
- * One restore with its log, asked for every 2 seconds while it runs. When it finishes, the
- * school and the lists are refreshed once (not this restore, which would ask again forever).
- */
 export function useRestore(id: string) {
   const client = useQueryClient();
   return useQuery({

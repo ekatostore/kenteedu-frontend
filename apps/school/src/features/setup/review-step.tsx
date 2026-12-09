@@ -138,7 +138,6 @@ function Cards({ review }: { review: Review }) {
   );
 }
 
-/** After launch: who was invited, and the way into the school. */
 function Launched({ result }: { result: LaunchResult }) {
   const router = useRouter();
   const client = useQueryClient();
@@ -149,7 +148,6 @@ function Launched({ result }: { result: LaunchResult }) {
 
   async function open() {
     setLeaving(true);
-    // The session now says the school is launched, so the app stops sending people to setup.
     client.removeQueries({ queryKey: setupKeys.all });
     await client.refetchQueries({ queryKey: meQueryKey });
     router.push(target);
@@ -317,7 +315,6 @@ function ReviewBody({ review }: { review: Review }) {
   );
 }
 
-/** Step 6 (03/08): a summary of every step, then launch. */
 export function ReviewStep() {
   const review = useReview();
   if (review.isPending) return <StepLoading step="review" title={TITLE} />;

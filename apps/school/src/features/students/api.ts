@@ -7,8 +7,6 @@ import { z } from "zod";
 import { dashboardKeys } from "@/features/dashboard/api";
 import { api } from "@/lib/api";
 
-/** Students (05/01–03, 05/09): backend apps/people/views.py. */
-
 const text = z
   .string()
   .nullish()
@@ -45,16 +43,13 @@ export const studentRowSchema = z.object({
   guardian: z.object({ name: z.string(), phone: text, relationship: text }).nullable(),
   status: z.string(),
   status_label: text,
-  /** This term's attendance rate (G4); null without registers or the right to see it. */
   attendance_rate: z.number().nullish(),
-  /** What's owing on issued invoices, "1450.00" (G4); null unless the office with Fees. */
   fees_balance: z.string().nullish(),
 });
 
 export type StudentRow = z.infer<typeof studentRowSchema>;
 
 const studentListSchema = paginated(studentRowSchema).extend({
-  /** Which of the extra columns this person gets. */
   columns: z.object({ attendance: z.boolean(), fees: z.boolean() }).optional(),
 });
 
@@ -115,8 +110,6 @@ export const studentSchema = studentRowSchema.extend({
     .nullable(),
   has_portal: z.boolean(),
   created_at: z.string().nullable().optional(),
-  // A subject teacher sees the profile and guardians; attendance and results are the class
-  // teacher's (and whole-school staff's).
   access: z
     .object({ attendance: z.boolean(), results: z.boolean() })
     .default({ attendance: true, results: true }),
@@ -261,7 +254,6 @@ export function useReportCard(id: string, enabled: boolean) {
   });
 }
 
-/** "Link existing guardian": search by name, phone or a child. */
 export function useGuardianSearch(q: string) {
   return useQuery({
     queryKey: studentKeys.guardians(q),
@@ -276,7 +268,6 @@ export function useGuardianSearch(q: string) {
   });
 }
 
-/** Lists, figures and the dashboard change with any change to a student. */
 function useRefreshStudents() {
   const client = useQueryClient();
   return (student?: Student) => {
@@ -330,7 +321,6 @@ export function useRestore(id: string) {
   });
 }
 
-/** Guardian links change the profile: it's fetched again. */
 function useRefreshProfile(id: string) {
   const client = useQueryClient();
   return () => {

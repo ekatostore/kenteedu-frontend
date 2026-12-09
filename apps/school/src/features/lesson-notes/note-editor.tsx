@@ -108,7 +108,6 @@ function LessonCard({
   );
 }
 
-/** Write or change a weekly lesson note: save as a draft, or submit it for review. */
 export function NoteEditor({
   options,
   note,
@@ -173,7 +172,6 @@ export function NoteEditor({
                 ),
               onError: (failure) => {
                 fail(failure);
-                // It's saved, so a new note now has an address of its own.
                 if (!note) onSaved(saved, "Saved as a draft, but not submitted yet.");
               },
             },
@@ -258,7 +256,6 @@ export function NoteEditor({
                   const classes = next?.classes.map((item) => item.id) ?? [];
                   set({
                     subject: event.target.value,
-                    // One class: chosen for them. Several streams: they tick which.
                     classes: classes.length === 1 ? classes : [],
                   });
                 }}

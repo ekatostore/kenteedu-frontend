@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-// Quick checks that the server is up. The other specs cover pages, forms and accessibility.
 test("home page renders with one main heading", async ({ page }) => {
   const response = await page.goto("/");
 

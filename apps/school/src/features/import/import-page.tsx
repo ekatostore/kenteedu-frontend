@@ -747,7 +747,6 @@ function TemplateButton() {
   );
 }
 
-/** Import students from Excel or CSV (05/07). */
 export function ImportPage() {
   return (
     <>

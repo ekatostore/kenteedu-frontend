@@ -2,7 +2,6 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn";
 
-/** Shared look for text inputs, selects and textareas. 16px text prevents iOS zoom on focus. */
 export const fieldControlClasses = cn(
   "w-full min-w-0 rounded-md border border-field bg-surface-raised px-3.5 text-body text-ink",
   "placeholder:text-muted",

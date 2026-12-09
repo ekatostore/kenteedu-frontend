@@ -25,7 +25,6 @@ import { ScheduleDemoDialog } from "./schedule-demo-dialog";
 import { StageStepper } from "./stage-stepper";
 import { isOpen, planBadge, STAGE_TONES } from "./stages";
 
-/** "received today 12:43", "received yesterday 16:20", "received on 20 Nov at 09:05". */
 export function receivedText(value: string, now: Date = new Date()): string {
   const days = daysAgo(value, now);
   if (days <= 0) return `received today ${clock(value)}`;
@@ -33,7 +32,6 @@ export function receivedText(value: string, now: Date = new Date()): string {
   return `received on ${dayMonth(new Date(value))} at ${clock(value)}`;
 }
 
-/** Where "Approve & create school" leads: the create-school form, filled in from the request. */
 export function createSchoolPath(requestId: string): string {
   return `/schools/new?request=${requestId}`;
 }
@@ -262,7 +260,6 @@ function RequestView({ id }: { id: string }) {
   );
 }
 
-/** Screen 02/12: one join request. */
 export function RequestPage({ id }: { id: string }) {
   return (
     <RequiresPermission permission="onboarding.view" title="Onboarding request">

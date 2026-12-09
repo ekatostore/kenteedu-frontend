@@ -1,24 +1,13 @@
 import { z } from "zod";
 
-/**
- * Public (browser-safe) environment variables for the console, validated at start-up.
- * `next.config.ts` imports this file, so a bad value fails `next build`.
- *
- * Read each one as a literal `process.env.NEXT_PUBLIC_*` so Next.js can inline it.
- * The API's address is server-only (API_ORIGIN in next.config.ts): the browser always
- * calls /api on the console's own address.
- */
-
 const hostWithOptionalPort =
   /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)*[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?::\d{1,5})?$/i;
 
 const schema = z.object({
   NEXT_PUBLIC_APP_ENV: z.enum(["development", "test", "preview", "production"]),
-  /** Schools live at <subdomain>.<this>, e.g. kenteedu.com. */
   NEXT_PUBLIC_TENANT_ROOT_DOMAIN: z
     .string()
     .regex(hostWithOptionalPort, "Use a bare domain such as kenteedu.com (no protocol, no path)."),
-  /** Shown in the sidebar footer: "Production · v2026.11.2". */
   NEXT_PUBLIC_APP_VERSION: z.string().max(40),
 });
 
@@ -50,7 +39,6 @@ if (!parsed.success) {
 
 export const env: Readonly<ConsoleEnv> = Object.freeze(parsed.data);
 
-/** "Production", "Preview"... for the badge in the top bar. */
 export const environmentLabel: Record<ConsoleEnv["NEXT_PUBLIC_APP_ENV"], string> = {
   production: "Production",
   preview: "Preview",

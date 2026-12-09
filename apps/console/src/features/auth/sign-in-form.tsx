@@ -20,7 +20,6 @@ import { safeNext } from "./paths";
 import { signInSchema, type SignInInput, type SignInValues } from "./schemas";
 import { useSetMe } from "./session";
 
-/** Screen 01: work email, password and authenticator code on one form. */
 export function SignInForm() {
   const router = useRouter();
   const params = useSearchParams();
@@ -50,7 +49,6 @@ export function SignInForm() {
     } catch (error) {
       setProblem(applyApiErrors(error, setError, ["email", "password", "code"]));
       if (error instanceof ApiError && error.code === "invalid_credentials") {
-        // The API never says which part was wrong: clear the secrets, keep the email.
         resetField("password");
         resetField("code");
         setFocus("password");

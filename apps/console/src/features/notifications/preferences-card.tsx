@@ -23,7 +23,6 @@ function PreferencesForm({ saved }: { saved: Preference[] }) {
   const [rows, setRows] = useState(saved);
   const [base, setBase] = useState(saved);
   const [done, setDone] = useState(false);
-  // The server's copy changed (saved here or elsewhere) and nothing is being edited: follow it.
   const dirty = JSON.stringify(rows) !== JSON.stringify(base);
   if (saved !== base && !dirty) {
     setBase(saved);
@@ -112,7 +111,6 @@ function PreferencesForm({ saved }: { saved: Preference[] }) {
   );
 }
 
-/** "How I'm notified" (02/13): each person's own channels per event. */
 export function PreferencesCard() {
   const preferences = usePreferences();
   return (

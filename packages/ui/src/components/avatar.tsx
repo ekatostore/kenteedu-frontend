@@ -8,7 +8,6 @@ const tones = [
   "bg-neutral-soft text-neutral-ink",
 ] as const;
 
-/** The first two words: "Tema International School" → "TI", "kumasiroyal" → "KU" (02/02). */
 export function initialsOf(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) return "?";
@@ -16,7 +15,6 @@ export function initialsOf(name: string): string {
   return `${words[0]![0]}${words[1]![0]}`.toUpperCase();
 }
 
-/** The same name always gets the same colour. */
 export function toneFor(key: string): (typeof tones)[number] {
   let hash = 0;
   for (const char of key) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
@@ -25,13 +23,11 @@ export function toneFor(key: string): (typeof tones)[number] {
 
 export interface AvatarProps {
   name: string;
-  /** Picks the colour; defaults to the name. Use a stable id when names can change. */
   colorKey?: string;
   size?: "sm" | "md";
   className?: string;
 }
 
-/** Initials in a soft circle. Decorative: the name is always written next to it. */
 export function Avatar({ name, colorKey, size = "md", className }: AvatarProps) {
   return (
     <span

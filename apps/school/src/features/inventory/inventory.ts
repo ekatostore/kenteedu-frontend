@@ -1,5 +1,3 @@
-/** Inventory: what the pages share that needs no React (tested in inventory.test.ts). */
-
 export const MOVES = [
   { value: "received", label: "Receive", verb: "Received" },
   { value: "issued", label: "Issue", verb: "Issued" },
@@ -28,7 +26,6 @@ export const ASSET_STATUSES = [
 
 export const UNITS = ["pieces", "boxes", "packs", "reams", "pairs", "sets", "bottles", "litres"];
 
-/** "85.00" → "GH₵ 85", null → "" */
 export function cedis(value: string | null | number): string {
   if (value === null || value === "") return "";
   const amount = Number(value);
@@ -39,20 +36,17 @@ export function cedis(value: string | null | number): string {
   })}`;
 }
 
-/** What a student pays for this many: price × quantity, to the pesewa. */
 export function chargeFor(price: string | null, quantity: number): string | null {
   if (!price || quantity <= 0) return null;
   return (Math.round(Number(price) * 100 * quantity) / 100).toFixed(2);
 }
 
-/** "+50", "−130" (a true minus sign). */
 export function signed(quantity: number): string {
   if (quantity > 0) return `+${quantity}`;
   if (quantity < 0) return `−${Math.abs(quantity)}`;
   return "0";
 }
 
-/** Who a movement went to or came from. */
 export function partyOf(movement: {
   student: { name: string } | null;
   staff: { full_name: string } | null;
@@ -64,7 +58,6 @@ export function partyOf(movement: {
   );
 }
 
-/** Each line issues what was asked for, or what's in stock if that's less. */
 export function issueDefaults(
   lines: { id: number; quantity: number; in_stock: number }[],
 ): Record<number, string> {

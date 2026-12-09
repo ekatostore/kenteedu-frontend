@@ -279,7 +279,6 @@ function Generate() {
   );
 }
 
-/** Generate term invoices (08/12): Choose → Preview → Send. The API makes them in the background. */
 export function GeneratePage() {
   return (
     <FeesFrame

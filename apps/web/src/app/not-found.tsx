@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-/** Root 404 — covers every unknown URL, so it brings its own header and footer. */
 export default function NotFound() {
   return (
     <MarketingShell>

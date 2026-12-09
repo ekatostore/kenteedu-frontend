@@ -30,7 +30,6 @@ import { DIRECTIONS } from "./transport";
 const message = (failure: unknown) =>
   failure instanceof ApiError ? failure.message || FALLBACK_ERROR : FALLBACK_ERROR;
 
-/** Put a student on a route, or change a rider's route, stop or direction. */
 export function RiderDialog({
   open,
   onOpenChange,
@@ -42,11 +41,8 @@ export function RiderDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   routes: Route[];
-  /** Changing this rider; leave out to add one. */
   rider?: Rider;
-  /** Start on this route when adding. */
   routeId?: string;
-  /** Adding this student (from their profile). */
   student?: PickedStudent;
 }) {
   const [student, setStudent] = useState<PickedStudent[]>(given ? [given] : []);
@@ -195,7 +191,6 @@ export function RiderDialog({
 
 const day = (value: string) => `${dayMonth(value)} ${value.slice(0, 4)}`;
 
-/** The Bus tab on a student's profile: their rides, current and past. */
 export function StudentRides({ studentId, name }: { studentId: string; name: string }) {
   const rides = useRiders({ student: studentId });
   const overview = useTransport();

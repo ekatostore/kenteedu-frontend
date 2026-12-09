@@ -7,10 +7,6 @@ import { useSession } from "@/features/auth/session";
 
 import { greetingName } from "./greeting";
 
-/**
- * The top of every dashboard (04/01): today's date and a greeting. The figures and widgets
- * for each role come with the dashboards stage.
- */
 export function Welcome() {
   const { account } = useSession();
   const [today] = useState(() => new Date());

@@ -12,10 +12,9 @@ interface ErrorPageProps {
   reset: () => void;
 }
 
-/** Shown inside the auth layout when a sign-in screen fails to render. */
 export default function AuthError({ error, reset }: ErrorPageProps) {
   useEffect(() => {
-    Sentry.captureException(error); // off until NEXT_PUBLIC_SENTRY_DSN is set
+    Sentry.captureException(error);
     console.error(error);
   }, [error]);
 

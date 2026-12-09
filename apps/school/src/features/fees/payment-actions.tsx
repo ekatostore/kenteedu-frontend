@@ -115,7 +115,6 @@ function ReverseDialog({
   );
 }
 
-/** A payment's receipt (download, print, send again) and, for recorded ones, Reverse. */
 export function PaymentActions({
   payment,
   onDone,

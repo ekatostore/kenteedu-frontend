@@ -192,8 +192,6 @@ function StaffCards() {
   const [busy, setBusy] = useState<"print" | "download" | null>(null);
   const [dialog, setDialog] = useState<"publish" | "unpublish" | null>(null);
 
-  // Report cards are the class teacher's: a teacher sees the classes they're class teacher
-  // of (the attendance picker lists exactly those); whole-school staff see every class.
   const fromAttendance = attendance.data?.results;
   const classes = whole
     ? (fromAttendance ?? [
@@ -543,7 +541,6 @@ function FamilyCards() {
   );
 }
 
-/** Report cards (06/08): a class's cards for staff; published cards for parents and students. */
 export function ReportCardsPage() {
   const { account } = useSession();
   return account.role.kind === "staff" ? <StaffCards /> : <FamilyCards />;

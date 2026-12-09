@@ -13,7 +13,6 @@ import { RELATIONSHIPS, type FormErrors, type GuardianDraft } from "./student-fo
 
 const SEARCH_DELAY_MS = 300;
 
-/** "Link existing guardian": type a name, phone or a child's name, then pick one. */
 function FindGuardian({
   idPrefix,
   chosen,
@@ -108,7 +107,6 @@ function FindGuardian({
   );
 }
 
-/** One parent or guardian on the enrollment form (05/03), or "Link guardian" on a profile. */
 export function GuardianFields({
   idPrefix,
   index,
@@ -121,7 +119,6 @@ export function GuardianFields({
   index: number;
   guardian: GuardianDraft;
   errors: FormErrors;
-  /** Finding an existing guardian needs guardians.view. */
   canSearch: boolean;
   onChange: (guardian: GuardianDraft) => void;
 }) {

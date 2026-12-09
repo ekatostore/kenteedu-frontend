@@ -406,7 +406,6 @@ function Approval() {
   );
 }
 
-/** Results approval (06/16). */
 export function ApprovalPage() {
   return <Approval />;
 }

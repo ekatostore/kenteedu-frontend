@@ -5,22 +5,9 @@ import { createContext, use, useCallback, useRef, useState, type ReactNode } fro
 import { Button } from "./button";
 import { Dialog, DialogClose, DialogContent, DialogFooter } from "./dialog";
 
-/**
- * "Are you sure?" in the app's own dialog, instead of the browser's confirm() box (which
- * can't be styled, looks like a warning from the browser, and blocks the page).
- *
- *   const confirm = useConfirm();
- *   if (!(await confirm({ title: "Delete Room 4?", confirmLabel: "Delete", tone: "danger" })))
- *     return;
- *
- * Put <ConfirmProvider> once around the app. Escape, the close button and Cancel answer
- * false; focus goes back to whatever was focused before.
- */
-
 export interface ConfirmOptions {
   title: ReactNode;
   description?: ReactNode;
-  /** The button that goes ahead: say what it does ("Remove the message"). */
   confirmLabel?: string;
   cancelLabel?: string;
   tone?: "danger" | "primary";
@@ -41,7 +28,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
   const answer = useRef<((value: boolean) => void) | null>(null);
 
   const ask = useCallback<Ask>((next) => {
-    answer.current?.(false); // a question still open is answered "no"
+    answer.current?.(false);
     setOptions(next);
     return new Promise<boolean>((resolve) => {
       answer.current = resolve;

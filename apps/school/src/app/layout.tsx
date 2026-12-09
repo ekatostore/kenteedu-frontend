@@ -15,7 +15,6 @@ export const metadata: Metadata = {
   description: `Your school on ${brand.name}.`,
   applicationName: brand.name,
   robots: { index: false, follow: false, nocache: true },
-  // The installed app (P1): app/manifest.ts names it after the school.
   appleWebApp: { capable: true, statusBarStyle: "default" },
   icons: { apple: "/pwa-icon/180" },
 };
@@ -29,8 +28,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang={brand.lang}
       className={cn(fontSans.variable, fontDisplay.variable, fontFallback.variable)}
+      suppressHydrationWarning
     >
-      {/* Extensions such as Grammarly add attributes to <body> before React loads. */}
       <body suppressHydrationWarning>
         <Providers>{children}</Providers>
         <ServiceWorker />

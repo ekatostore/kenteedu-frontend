@@ -9,7 +9,6 @@ import { Spinner } from "./spinner";
 export const buttonVariants = cva(
   [
     "hover-tint inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden font-bold whitespace-nowrap no-underline select-none",
-    // Press feedback: transform only. Colour changes come from the opacity-only tint.
     "transition-transform duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100",
     "disabled:cursor-not-allowed disabled:opacity-55 aria-disabled:cursor-not-allowed",
     "[&_svg]:pointer-events-none [&_svg]:size-[1.125em] [&_svg]:shrink-0",
@@ -17,13 +16,9 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        /** Gold — the main call to action. */
         primary: "bg-accent text-accent-foreground",
-        /** Deep green — strong secondary action on light surfaces. */
         brand: "bg-brand text-brand-foreground [--tint:rgb(255_255_255/0.12)]",
-        /** White with a border — quiet action on light surfaces. */
         outline: "border border-field bg-surface-raised text-ink",
-        /** Outline for dark (brand/ink) surfaces. */
         "outline-on-dark":
           "border-[1.5px] border-white/50 bg-transparent text-white [--tint:rgb(255_255_255/0.1)]",
         ghost: "bg-transparent text-ink",
@@ -45,14 +40,8 @@ export const buttonVariants = cva(
 );
 
 export interface ButtonProps extends ComponentProps<"button">, VariantProps<typeof buttonVariants> {
-  /** Render the child element (e.g. a Next.js `<Link>`) with button styles. */
   asChild?: boolean;
-  /**
-   * Shows a spinner and blocks repeat clicks. The button stays focusable
-   * (aria-disabled, not disabled) so keyboard and screen-reader users keep their place.
-   */
   loading?: boolean;
-  /** Text shown while loading, e.g. "Sending…". Defaults to the children. */
   loadingText?: string;
 }
 

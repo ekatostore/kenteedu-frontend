@@ -342,7 +342,6 @@ function StaffList() {
                         <td className={`${td} text-right`}>
                           <RowMenu
                             row={row}
-                            // Nobody changes their own status here (the API refuses "former").
                             canEdit={can("staff", "edit") && row.account?.id !== account.id}
                             onStatus={(status) => {
                               setMessage(null);
@@ -380,7 +379,6 @@ function StaffList() {
   );
 }
 
-/** Teachers & staff (05/04). */
 export function StaffPage() {
   return (
     <RequiresAccess module="staff">

@@ -124,7 +124,6 @@ function Health() {
   );
 }
 
-/** System health: is the platform ready for schools? (backend apps/core/readiness.py) */
 export function HealthPage() {
   return (
     <RequiresPermission permission="settings.view" title="System health">

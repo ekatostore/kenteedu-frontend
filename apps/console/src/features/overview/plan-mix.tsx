@@ -4,7 +4,6 @@ import type { Overview } from "./api";
 
 type Mix = NonNullable<Overview["billing"]>["plan_mix"];
 
-/** How many schools are on each plan (02/02). */
 export function PlanMix({ mix }: { mix: Mix }) {
   const total = mix.reduce((sum, plan) => sum + plan.schools, 0);
   if (total === 0) {

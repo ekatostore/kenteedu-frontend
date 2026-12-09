@@ -11,7 +11,6 @@ export interface FaqProps {
   eyebrow?: string;
 }
 
-/** FAQ list on native <details>: zero JavaScript, and answers stay indexable. */
 export function Faq({
   items,
   id = "faq",

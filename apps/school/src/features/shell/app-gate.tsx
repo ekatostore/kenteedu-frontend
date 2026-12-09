@@ -23,10 +23,6 @@ function Opening({ label }: { label: string }) {
   );
 }
 
-/**
- * Until the school is launched, the people who can run setup are taken there (03/03). My
- * profile stays open, so they can still turn on two-step or change their password.
- */
 function SetupFirst({ children }: { children: ReactNode }) {
   const { account, can } = useSession();
   const pathname = usePathname();
@@ -42,11 +38,6 @@ function SetupFirst({ children }: { children: ReactNode }) {
   return children;
 }
 
-/**
- * Everything after sign-in: checks the session first, then shows the app. When nobody is
- * signed in, the query client sends the browser to /sign-in (lib/providers.tsx). If the API
- * refuses the whole school (suspended, being updated…), that's all that shows.
- */
 export function AppGate({ children }: { children: ReactNode }) {
   const me = useMe();
   const signedOut = me.isError && isSessionEnded(me.error);

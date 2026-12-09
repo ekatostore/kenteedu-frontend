@@ -323,7 +323,6 @@ function Departments() {
   );
 }
 
-/** Academic setup → Departments (06/01). */
 export function DepartmentsPage() {
   return (
     <AcademicFrame tab="departments">

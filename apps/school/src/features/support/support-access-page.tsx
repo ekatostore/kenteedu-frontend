@@ -215,7 +215,6 @@ function Access() {
   );
 }
 
-/** Settings → Support access: approve KenteEdu support's requests, end visits, history. */
 export function SupportAccessPage() {
   return (
     <SettingsFrame tab="support-access">

@@ -3,7 +3,6 @@ export interface Faq {
   answer: string;
 }
 
-/** Home page FAQ (from the design). TODO(copy): confirm timings and renewal policy. */
 export const homeFaqs: readonly Faq[] = [
   {
     question: "How long does it take to get started?",

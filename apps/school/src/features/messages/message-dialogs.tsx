@@ -23,7 +23,6 @@ import { quoteText } from "./messages";
 const problemOf = (failure: unknown) =>
   failure instanceof ApiError ? failure.message || FALLBACK_ERROR : FALLBACK_ERROR;
 
-/** A photo full screen, with a download button. */
 export function ImageViewer({
   conversation,
   message,
@@ -82,7 +81,6 @@ export function ImageViewer({
   );
 }
 
-/** Forward a message to up to five of your conversations. */
 export function ForwardDialog({
   conversation,
   message,
@@ -183,7 +181,6 @@ export function ForwardDialog({
   );
 }
 
-/** Report a message to the school office (safeguarding). */
 export function ReportDialog({
   conversation,
   message,

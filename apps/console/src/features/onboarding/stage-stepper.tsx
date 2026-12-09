@@ -5,7 +5,6 @@ import { dayMonth } from "@/lib/format";
 
 import type { RequestDetail } from "./api";
 
-/** The pipeline across the top of 02/12. Stages already passed get a tick and their date. */
 export function StageStepper({ request }: { request: RequestDetail }) {
   const currentIndex = request.pipeline.findIndex((step) => step.current);
   return (

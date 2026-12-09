@@ -15,7 +15,6 @@ import { BackupsTable, RestoresTable } from "./tables";
 
 const RECENT = 5;
 
-/** A school's latest backups and restores on its page (02/06), with Restore for Super Admins. */
 export function SchoolBackupsCard({ schoolId }: { schoolId: string }) {
   const { staff } = useSession();
   const [now] = useState(() => new Date());

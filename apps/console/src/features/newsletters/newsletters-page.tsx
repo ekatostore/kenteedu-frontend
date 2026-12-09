@@ -344,7 +344,6 @@ function UnsubscribedList() {
   );
 }
 
-/** Newsletters: KenteEdu's emails to school admins, with their figures. */
 export function NewslettersPage() {
   const { can } = useSession();
   const { params } = useAddress();

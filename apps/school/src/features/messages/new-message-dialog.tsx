@@ -228,7 +228,6 @@ function NewMessageForm({ onDone }: { onDone: () => void }) {
   );
 }
 
-/** New message or group chat (07/05). Group chats are started by staff (the API's rule). */
 export function NewMessageDialog({
   open,
   onOpenChange,

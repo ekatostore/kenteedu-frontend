@@ -21,7 +21,6 @@ export const settingsSchema = z.object({
   support_sign_in_super_admin_only: z.boolean(),
   require_two_step_for_school_admins: z.boolean(),
   lockout_threshold: z.number().int(),
-  /** Chosen in the API's environment variables on Render, so shown but not changed here. */
   messaging: z.object({
     sms_provider: text,
     sms_sender_id: text,
@@ -38,7 +37,6 @@ export const settingsSchema = z.object({
 
 export type PlatformSettings = z.infer<typeof settingsSchema>;
 
-/** The fields PATCH settings/ accepts. */
 export type SettingsChanges = Partial<
   Pick<
     PlatformSettings,
@@ -100,7 +98,6 @@ export function useSaveSettings() {
   });
 }
 
-/** Backups need databases.manage; the settings page only reads them. */
 export function useBackupStatus(enabled: boolean) {
   return useQuery({
     queryKey: settingsKeys.backups,

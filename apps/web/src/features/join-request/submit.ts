@@ -8,7 +8,6 @@ import { delay, devMockMode } from "@/lib/dev-mock";
 
 import type { JoinRequest, JoinRequestField } from "./schema";
 
-/** API error paths (see toApiPayload) → form fields, for showing server errors inline. */
 const apiFieldMap: Record<string, JoinRequestField> = {
   "school.name": "schoolName",
   "school.type": "schoolType",
@@ -40,9 +39,7 @@ export function fromApiField(path: string): JoinRequestField | null {
 export type ConfirmationChannel = "sms" | "email";
 
 export interface JoinRequestReceipt {
-  /** Reference shown to the school, e.g. "REQ-2026-0148". */
   reference: string;
-  /** How the school is sent its confirmation. Unknown (undefined) → don't promise one. */
   confirmationChannels?: readonly ConfirmationChannel[];
 }
 
@@ -58,7 +55,6 @@ const receiptSchema = z
 
 const ALL_CHANNELS: readonly ConfirmationChannel[] = ["sms", "email"];
 
-/** Only promise what the API said it is sending. */
 export function confirmationLabel(
   channels: readonly ConfirmationChannel[] | undefined,
 ): string | null {
@@ -71,17 +67,13 @@ export function confirmationLabel(
 }
 
 interface SubmitContext {
-  /** Value of the hidden honeypot field — only bots fill it in. */
   honeypot: string;
-  /** Milliseconds between the form loading and being sent. */
   elapsedMs: number;
   signal?: AbortSignal;
 }
 
-/** Faster than any person can fill in the form. */
 const MIN_FILL_TIME_MS = 3_000;
 
-/** Shape sent to the API (apps/onboarding/serializers.py in the API project). */
 export function toApiPayload(data: JoinRequest) {
   return {
     school: {
@@ -116,10 +108,6 @@ export function toApiPayload(data: JoinRequest) {
   };
 }
 
-/**
- * The bot checks go to the API too, so it can apply them to requests that don't come through
- * this form (apps/core/antispam.py).
- */
 function toMeta({ honeypot, elapsedMs }: Pick<SubmitContext, "honeypot" | "elapsedMs">) {
   return { honeypot, elapsed_ms: Math.max(0, Math.round(elapsedMs)) };
 }
@@ -129,12 +117,6 @@ function fakeReference(): string {
   return `REQ-${new Date().getFullYear()}-${number}`;
 }
 
-/**
- * Send a "Request to join". The platform team is notified when the API receives it.
- *
- * Bots that fill the honeypot or submit impossibly fast get a normal-looking success, so
- * they learn nothing; the request is simply not sent. The API applies the same checks.
- */
 export async function submitJoinRequest(
   data: JoinRequest,
   { honeypot, elapsedMs, signal }: SubmitContext,
@@ -152,10 +134,9 @@ export async function submitJoinRequest(
     );
   }
 
-  // Stand-in for local development and tests (NEXT_PUBLIC_API_MOCKS).
   await delay(1_200, signal);
 
-  const mode = devMockMode(); // ?mock=error or ?mock=field-error
+  const mode = devMockMode();
   if (mode === "error") {
     throw new ApiError({
       status: 503,

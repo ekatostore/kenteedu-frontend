@@ -38,7 +38,6 @@ export const profileKeys = {
   devices: ["school", "me", "devices"] as const,
 };
 
-/** The account is GET me/; a change to two-step or the profile updates it in place. */
 function useUpdateMe() {
   const client = useQueryClient();
   return {
@@ -77,14 +76,11 @@ export function useChangePassword() {
       confirm_password: string;
     }) => api.post(`${ME}/password/`, values),
     onSuccess: () => {
-      // Other devices were signed out, and "password last changed" moved.
       void client.invalidateQueries({ queryKey: profileKeys.devices });
       void client.invalidateQueries({ queryKey: meQueryKey });
     },
   });
 }
-
-// --- two-step ------------------------------------------------------------------------------------
 
 export function useStartSms() {
   return useMutation({
@@ -133,8 +129,6 @@ export function useDisableTwoStep() {
     onSuccess: setTwoStep,
   });
 }
-
-// --- devices -------------------------------------------------------------------------------------
 
 export function useDevices() {
   return useQuery({

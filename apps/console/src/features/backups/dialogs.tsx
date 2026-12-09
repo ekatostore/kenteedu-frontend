@@ -34,10 +34,6 @@ export interface SchoolRef {
   slug: string;
 }
 
-/**
- * Every step here can't be taken back casually, so the person types the school's
- * subdomain, as the API asks. The button stays off until it matches.
- */
 function TypedConfirmForm({
   slug,
   body,
@@ -115,8 +111,6 @@ function TypedConfirmForm({
   );
 }
 
-// --- restore a backup ----------------------------------------------------------------------------
-
 function RestoreForm({ backup, school }: { backup: Backup; school: SchoolRef }) {
   const router = useRouter();
   const restore = useRestoreBackup(backup.id);
@@ -182,8 +176,6 @@ export function RestoreDialog({
   );
 }
 
-// --- undo a restore ------------------------------------------------------------------------------
-
 export function UndoRestoreDialog({
   restore,
   slug,
@@ -227,8 +219,6 @@ export function UndoRestoreDialog({
     </Dialog>
   );
 }
-
-// --- archive, unarchive, purge --------------------------------------------------------------------
 
 export function ArchiveDialog({
   school,

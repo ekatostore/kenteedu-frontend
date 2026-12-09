@@ -15,14 +15,12 @@ export const th = "px-3 py-3 text-left font-sans text-caption font-bold text-mut
 export const td = "px-3 py-3 align-top font-sans text-body-sm text-ink";
 export const card = "rounded-2xl border border-line bg-surface-raised p-5";
 
-/** Exeats with what the house staff can do to each: mark left or back, extend, cancel. */
 export function ExeatTable({
   exeats,
   runs,
   showHostel = true,
 }: {
   exeats: Exeat[];
-  /** The hostels this person runs (grants and marks exeats in). */
   runs: Hostel[];
   showHostel?: boolean;
 }) {

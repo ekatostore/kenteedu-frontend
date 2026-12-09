@@ -30,10 +30,6 @@ const COPY: Record<Unavailable, { icon: ReactNode; title: string; body: string }
   },
 };
 
-/**
- * Shown instead of everything else when the API refuses the whole school. For a suspension
- * the message the platform team wrote is shown as well.
- */
 export function SchoolUnavailable({
   reason,
   message,

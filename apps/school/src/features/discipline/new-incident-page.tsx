@@ -127,7 +127,6 @@ function RecordForm({ options }: { options: DisciplineOptions }) {
   );
 }
 
-/** Record an incident (/discipline/new?student=<id>&name=<name>). */
 export function NewIncidentPage() {
   const options = useDisciplineOptions();
   return (

@@ -10,7 +10,6 @@ import { useAttendanceClasses } from "./api";
 import { AttendanceFrame } from "./attendance-frame";
 import { HistoryTable } from "./history-table";
 
-/** A class's registers: when they were taken and what they counted. */
 export function HistoryPage() {
   const router = useRouter();
   const pathname = usePathname();

@@ -2,25 +2,18 @@ import { ApiError, NETWORK_ERROR_MESSAGE, toApiError, type QueryParams } from "@
 
 import { buildUrl } from "@/lib/api";
 
-/** 'attachment; filename="join-requests-2026-11-29.csv"' → "join-requests-2026-11-29.csv". */
 export function filenameFrom(disposition: string | null): string | null {
   if (!disposition) return null;
   const star = /filename\*=(?:UTF-8'')?([^;]+)/i.exec(disposition);
   if (star?.[1]) {
     try {
       return decodeURIComponent(star[1].trim().replace(/^"|"$/g, ""));
-    } catch {
-      // fall through to the plain name
-    }
+    } catch {}
   }
   const plain = /filename="?([^";]+)"?/i.exec(disposition);
   return plain?.[1]?.trim() ?? null;
 }
 
-/**
- * Download a file (a CSV export) from the API and save it. Errors come back as ApiError, so
- * "Narrow the filters…" can be shown instead of a page of JSON.
- */
 export async function downloadFile(
   path: string,
   query: QueryParams | undefined,
@@ -57,6 +50,5 @@ export async function downloadFile(
   document.body.append(link);
   link.click();
   link.remove();
-  // Give the browser a moment to start saving before the address is released.
   window.setTimeout(() => URL.revokeObjectURL(href), 10_000);
 }

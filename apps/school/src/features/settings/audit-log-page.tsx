@@ -317,7 +317,6 @@ function Events() {
   );
 }
 
-/** Settings → Audit log (09/05): every change anyone made in the school's account. */
 export function AuditLogPage() {
   const { can } = useSession();
   if (!can("audit_log")) {

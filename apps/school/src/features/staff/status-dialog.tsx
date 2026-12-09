@@ -80,7 +80,6 @@ function StatusForm({
   );
 }
 
-/** Active / on leave / former staff (POST staff/<id>/status/). */
 export function StatusDialog({
   change,
   onOpenChange,

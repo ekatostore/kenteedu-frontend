@@ -1,6 +1,5 @@
 type Tone = "accent" | "info" | "success" | "danger" | "neutral" | "warning" | "brand";
 
-/** Invoice status badges (02/08, 02/14): overdue in all its forms is red. */
 export function invoiceTone(status: string): Tone {
   if (status.startsWith("overdue")) return "danger";
   switch (status) {
@@ -58,7 +57,6 @@ export const NETWORKS = [
   { code: "airteltigo", label: "AirtelTigo" },
 ] as const;
 
-/** Every method but cash needs a reference (the API's rule). */
 export function needsReference(method: string): boolean {
   return method !== "cash";
 }

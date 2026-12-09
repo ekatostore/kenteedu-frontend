@@ -6,7 +6,6 @@ const { name } = siteConfig;
 const { legalName, dataProtectionRegistration } = siteConfig.company;
 const { privacyEmail, address } = siteConfig.contact;
 
-// TODO(legal): draft for review by Ghanaian counsel. Not legal advice; not yet in force.
 export const privacyNotice: LegalDocument = {
   slug: "privacy",
   title: "Privacy notice",

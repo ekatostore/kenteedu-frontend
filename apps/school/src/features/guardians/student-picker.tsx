@@ -13,7 +13,6 @@ export interface PickedStudent {
   detail: string;
 }
 
-/** Search students by name or admission number and collect the ones picked. */
 export function StudentPicker({
   idPrefix,
   label,

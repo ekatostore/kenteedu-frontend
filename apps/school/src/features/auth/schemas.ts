@@ -5,7 +5,6 @@ const text = z
   .nullish()
   .transform((value) => value ?? "");
 
-/** The left panel of the sign-in screens: the school behind this address (GET auth/school/). */
 export const schoolBrandSchema = z.object({
   name: z.string(),
   slug: z.string(),
@@ -53,7 +52,6 @@ export const billingNoticeSchema = z.object({
 
 export type BillingNotice = z.infer<typeof billingNoticeSchema>;
 
-/** GET me/ and the sign-in answer: everything the school app needs to draw itself. */
 export const accountSchema = z.object({
   id: z.string(),
   full_name: z.string(),
@@ -68,7 +66,6 @@ export const accountSchema = z.object({
     data_scope: z.string(),
     kind: z.string(),
   }),
-  /** {"students": ["view", "export"], …}: only modules that are on. */
   permissions: z.record(z.string(), z.array(z.string())),
   enabled_modules: z.array(z.string()),
   two_step: twoStepStateSchema,
@@ -83,7 +80,6 @@ export const accountSchema = z.object({
   billing_notice: billingNoticeSchema.nullable(),
   setup: z.object({ launched: z.boolean(), required: z.boolean() }),
   calendar: calendarSchema.nullable(),
-  /** Multi-Campus: the switcher's choices, whether they're limited, and what's chosen. */
   campuses: z
     .object({
       choices: z.array(z.object({ id: z.string(), name: z.string(), code: text })),
@@ -92,7 +88,6 @@ export const accountSchema = z.object({
     })
     .nullish()
     .transform((value) => value ?? null),
-  /** KenteEdu support signed in to look (view only): who, why and until when. */
   support: z
     .object({ staff_name: z.string(), reason: text, expires_at: z.string().nullable() })
     .nullish()
@@ -101,7 +96,6 @@ export const accountSchema = z.object({
 
 export type Account = z.infer<typeof accountSchema>;
 
-/** A code was sent: where to, and when another can be asked for. */
 export const codeSentSchema = z.object({
   sent_to: text,
   expires_in_seconds: z.number().default(300),
@@ -130,7 +124,6 @@ export const signInResultSchema = z.discriminatedUnion("status", [signedInSchema
 export type SignInResult = z.infer<typeof signInResultSchema>;
 export type SignedIn = z.infer<typeof signedInSchema>;
 
-/** "Your school is ready, Madam Owusu." (screen 09's left panel). */
 export const invitationSchema = z.object({
   full_name: z.string(),
   email: text,
@@ -155,7 +148,6 @@ export const invitationSchema = z.object({
 
 export type Invitation = z.infer<typeof invitationSchema>;
 
-/** The live checklist under a new password (screens 09, 10, 11). */
 export const passwordCheckSchema = z.object({
   rules: z.array(z.object({ key: z.string(), label: z.string(), met: z.boolean() })),
   strength: z.number(),

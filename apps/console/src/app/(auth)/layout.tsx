@@ -1,7 +1,6 @@
 import { KenteStripe } from "@repo/ui/kente-stripe";
 import type { ReactNode } from "react";
 
-/** Sign-in and setup links: a white card on the dark page, kente band on top (01). */
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col bg-ink-deep">

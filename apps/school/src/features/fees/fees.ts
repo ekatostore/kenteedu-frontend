@@ -1,7 +1,5 @@
 import type { Discount, InvoiceRow, Payment, PaymentBody, Structure } from "./api";
 
-/** Fees & payments (08/01, 08/02, 08/11, 08/12). Money arrives and leaves as "1450.00". */
-
 export const INVOICE_STATUS: Record<string, "neutral" | "success" | "warning" | "danger" | "info"> =
   {
     unpaid: "danger",
@@ -45,10 +43,8 @@ export const WHO_PAYS = [
   { value: "boarders", label: "Boarders" },
 ] as const;
 
-/** The API needs a reference for everything but cash. */
 export const needsReference = (method: string) => method !== "cash";
 
-/** Pesewas, so sums don't drift: "1,250.50" → 125050; null if it isn't money. */
 export function toPesewas(value: string): number | null {
   const clean = value.replace(/,/g, "").trim();
   if (!/^\d+(\.\d{1,2})?$/.test(clean)) return null;
@@ -57,8 +53,6 @@ export function toPesewas(value: string): number | null {
 }
 
 export const fromPesewas = (pesewas: number) => (pesewas / 100).toFixed(2);
-
-// --- fee structures -------------------------------------------------------------------------------
 
 export interface ItemValues {
   key: string;
@@ -121,14 +115,12 @@ export function structureValuesFrom(structure: Structure | null, term: string): 
   };
 }
 
-/** Items everyone pays (all students, or once per family), as "Required total per student". */
 export function requiredTotal(items: ItemValues[]): number {
   return items
     .filter((item) => item.required && (item.who_pays === "all" || item.who_pays === "family"))
     .reduce((sum, item) => sum + (toPesewas(item.amount) ?? 0), 0);
 }
 
-/** Opted-in, transport and boarding items are never required (the API's rule). */
 export const optionalOnly = (whoPays: string) =>
   whoPays === "opted_in" || whoPays === "transport" || whoPays === "boarders";
 
@@ -179,12 +171,9 @@ export function structureBody(values: StructureValues, status: "draft" | "active
   };
 }
 
-/** Once invoices are made, the API keeps the items, levels and term as they are. */
 export function lockedChanges(structure: Structure | null) {
   return structure !== null && structure.invoices > 0;
 }
-
-// --- payments ---------------------------------------------------------------------------------------
 
 export interface PaymentValues {
   amount: string;
@@ -251,15 +240,11 @@ export function paymentBody(values: PaymentValues, invoice: string): PaymentBody
   };
 }
 
-/** "MTN Mobile Money", "Cash". */
 export const methodLine = (payment: Pick<Payment, "method_label" | "network_label">) =>
   [payment.network_label, payment.method_label].filter(Boolean).join(" ");
 
-/** The balance left once this payment is in. */
 export const balanceAfter = (balance: string, amount: string) =>
   fromPesewas(Math.max(0, (toPesewas(balance) ?? 0) - (toPesewas(amount) ?? 0)));
-
-// --- discounts & scholarships (08/13) -------------------------------------------------------------
 
 export const DISCOUNT_RULES = [
   { value: "manual", label: "Scholarship / bursary" },
@@ -345,10 +330,7 @@ export function discountBody(values: DiscountValues) {
   };
 }
 
-/** Automatic discounts apply by rule; scholarships go to chosen students. */
 export const discountType = (rule: string) => (rule === "manual" ? "Chosen students" : "Automatic");
-
-// --- payment plans --------------------------------------------------------------------------------
 
 export interface Instalment {
   key: string;
@@ -364,7 +346,6 @@ function addMonths(day: string, months: number): string {
   return at.toISOString().slice(0, 10);
 }
 
-/** The balance split evenly over monthly instalments (the last one takes the pesewas left). */
 export function splitPlan(balance: string, count: number, firstDue: string): Instalment[] {
   const total = toPesewas(balance) ?? 0;
   const parts = Math.max(1, count);
@@ -376,7 +357,6 @@ export function splitPlan(balance: string, count: number, firstDue: string): Ins
   }));
 }
 
-/** The API's checks on a plan. */
 export function planProblems(
   instalments: Instalment[],
   balance: string,

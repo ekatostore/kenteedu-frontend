@@ -19,7 +19,6 @@ export interface DeclineDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
-/** Declining needs a reason: it's kept on the request and in the audit log. */
 export function DeclineDialog({ request, open, onOpenChange }: DeclineDialogProps) {
   const transition = useTransition(request.id);
   const [reason, setReason] = useState("");

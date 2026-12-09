@@ -49,8 +49,6 @@ function PayForm({ invoiceId, options }: { invoiceId: string; options: PayOption
           { amount: amountToSend(amount), method },
           {
             onSuccess: (started) => {
-              // Paystack's own page: card details and Mobile Money approval never touch us.
-              // Only Paystack (or this app, for the local stand-in) is ever followed.
               const target = checkoutUrl(started.authorization_url, window.location.origin);
               if (!target) {
                 setProblem("We couldn’t open the payment page. Please try again.");
@@ -162,7 +160,6 @@ function PayForm({ invoiceId, options }: { invoiceId: string; options: PayOption
   );
 }
 
-/** "Pay online" on a parent's invoice: Mobile Money or card through Paystack. */
 export function PayOnline({ invoiceId, balance }: { invoiceId: string; balance: string }) {
   const owing = toAmount(balance) > 0;
   const options = usePayOptions(invoiceId, owing);
@@ -203,7 +200,6 @@ export function PayOnline({ invoiceId, balance }: { invoiceId: string; balance: 
   );
 }
 
-/** Back from Paystack (?checkout=<reference>): did the payment go through? */
 export function PaymentReturn({ reference }: { reference: string }) {
   const router = useRouter();
   const pathname = usePathname();

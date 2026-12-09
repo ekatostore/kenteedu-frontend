@@ -1,11 +1,11 @@
 import { cn } from "../lib/cn";
 
 const heights = {
-  xs: "h-1", // 4px
-  sm: "h-1.5", // 6px
-  md: "h-2.5", // 10px
-  lg: "h-3.5", // 14px — top of hero and CTA band
-  xl: "h-7", // 28px — bottom of hero
+  xs: "h-1",
+  sm: "h-1.5",
+  md: "h-2.5",
+  lg: "h-3.5",
+  xl: "h-7",
 } as const;
 
 export interface KenteStripeProps {
@@ -14,11 +14,6 @@ export interface KenteStripeProps {
   className?: string;
 }
 
-/**
- * The Kente weave band used at the edges of dark sections. Purely decorative.
- * The pattern sits on an oversized inner layer that drifts sideways as the page scrolls
- * (the "weave" in globals.css), without revealing an edge.
- */
 export function KenteStripe({ variant = "primary", size = "lg", className }: KenteStripeProps) {
   return (
     <div

@@ -213,8 +213,6 @@ const backupSchema = z.object({
 
 export type BackupRow = z.infer<typeof backupSchema>;
 
-// --- keys and queries ----------------------------------------------------------------------------
-
 export interface SchoolFilters {
   q: string;
   status: string;
@@ -257,7 +255,6 @@ export function useSchools(filters: SchoolFilters) {
   });
 }
 
-/** `enabled: false` waits (the restore page only needs the school to undo). */
 export function useSchool(id: string, enabled = true) {
   return useQuery({
     queryKey: schoolKeys.school(id),
@@ -290,7 +287,6 @@ export function useSlugCheck(slug: string) {
   });
 }
 
-/** "Approve & create school": the form's starting values, from the join request. */
 export function useSchoolDraft(requestId: string | null) {
   return useQuery({
     queryKey: schoolKeys.draft(requestId ?? ""),
@@ -304,7 +300,6 @@ export function useSchoolDraft(requestId: string | null) {
   });
 }
 
-/** Screen 05 asks every 2 seconds while the job runs, then stops. */
 export function useProvisioning(id: string) {
   return useQuery({
     queryKey: schoolKeys.provisioning(id),
@@ -340,13 +335,10 @@ export function useLastBackup(id: string, enabled: boolean) {
         signal,
       }),
     enabled,
-    // A backup that's running is checked again until it finishes.
     refetchInterval: (query) =>
       query.state.data?.results[0]?.status === "running" ? 5_000 : false,
   });
 }
-
-// --- changes ---------------------------------------------------------------------------------------
 
 export interface CreateSchoolInput {
   name: string;

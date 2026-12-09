@@ -14,8 +14,6 @@ import { postForm } from "@/lib/upload";
 
 import { PHOTO_ACCEPT, photoProblem } from "./photos";
 
-/** A person's photo in a circle, or their initials when there's none. Decorative: the name
- * is always written next to it. */
 export function PhotoAvatar({
   name,
   colorKey,
@@ -25,7 +23,6 @@ export function PhotoAvatar({
 }: {
   name: string;
   colorKey?: string;
-  /** The API's address for the photo ("" or undefined: initials). */
   src?: string | null;
   size?: "sm" | "md";
   className?: string;
@@ -47,8 +44,6 @@ export function PhotoAvatar({
   );
 }
 
-/** "Change photo" and "Remove" under a profile's photo, for people who can edit it.
- * kind: "students" or "staff". Every list and profile is refreshed afterwards. */
 export function PhotoControls({
   kind,
   id,

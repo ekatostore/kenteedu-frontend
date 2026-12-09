@@ -12,7 +12,6 @@ import { ago, longDate } from "@/lib/format";
 import type { AnnouncementItem, CalendarItem, Lesson, Operation } from "./api";
 import { calendarLine, dateTile, hm, lessonBadge } from "./widgets";
 
-/** The dark band at the top of the admin, teacher and student dashboards. */
 export function Hero({
   date,
   greeting,
@@ -54,7 +53,6 @@ export function Hero({
   );
 }
 
-/** A white card with a title, an optional note or badge on the right, and its content. */
 export function Panel({
   id,
   title,
@@ -106,7 +104,6 @@ export function Empty({ children }: { children: ReactNode }) {
   return <p className="font-sans text-body-sm text-muted">{children}</p>;
 }
 
-/** A horizontal bar: green, or gold when it needs a look. */
 export function Bar({ value, tone = "success" }: { value: number; tone?: "success" | "accent" }) {
   return (
     <span aria-hidden="true" className="block h-2.5 overflow-hidden rounded-full bg-surface-sunken">
@@ -131,7 +128,6 @@ function DateTile({ value }: { value: string }) {
   );
 }
 
-/** "Coming up" and "School calendar": date tiles with what and where. */
 export function CalendarList({ items }: { items: CalendarItem[] }) {
   if (items.length === 0) return <Empty>Nothing on the calendar in the next few weeks.</Empty>;
   return (
@@ -154,7 +150,6 @@ export function CalendarList({ items }: { items: CalendarItem[] }) {
   );
 }
 
-/** The latest announcements: title, then who and when. */
 export function AnnouncementList({ items }: { items: AnnouncementItem[] }) {
   const [now] = useState(() => new Date());
   if (items.length === 0) return <Empty>No announcements yet.</Empty>;
@@ -177,7 +172,6 @@ export function AnnouncementList({ items }: { items: AnnouncementItem[] }) {
   );
 }
 
-/** Today's lessons: time, subject and class (or teacher), room, and a state badge. */
 export function LessonList({
   lessons,
   describe,
@@ -219,8 +213,6 @@ const TONES: Record<Operation["tone"], string> = {
   alert: "border-l-danger",
 };
 
-/** One small card per optional module the person runs (or, for a parent, their child's bus,
- * boarding and library books). Each opens its module. */
 export function OperationTiles({ tiles, title }: { tiles: Operation[]; title: string }) {
   if (tiles.length === 0) return null;
   return (

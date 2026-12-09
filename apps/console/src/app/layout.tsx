@@ -25,8 +25,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang={brand.lang}
       className={cn(fontSans.variable, fontDisplay.variable, fontFallback.variable)}
+      suppressHydrationWarning
     >
-      {/* Extensions such as Grammarly add attributes to <body> before React loads. */}
       <body suppressHydrationWarning>
         <Providers>{children}</Providers>
       </body>

@@ -56,8 +56,8 @@ describe("timetable", () => {
       period: "p2",
     });
     expect(dropAction({ kind: "lesson", lesson: 4, label: "" }, 0, "p1", lesson(4))).toBe(null);
-    expect(startDay([{ day: 0 }, { day: 1 }], new Date(2026, 10, 29))).toBe(0); // a Sunday → Monday
-    expect(startDay([{ day: 0 }, { day: 1 }], new Date(2026, 10, 24))).toBe(1); // a Tuesday
+    expect(startDay([{ day: 0 }, { day: 1 }], new Date(2026, 10, 29))).toBe(0);
+    expect(startDay([{ day: 0 }, { day: 1 }], new Date(2026, 10, 24))).toBe(1);
   });
 
   it("checks the school day", () => {

@@ -14,11 +14,6 @@ export interface SchoolHandoverProps {
   autoFocusHeading?: boolean;
 }
 
-/**
- * Step 2: each school signs in on its own address (<school>.<root>/sign-in), where its
- * sign-in page, two-step and password reset live. This site only finds the school, remembers
- * it on this device, and sends the person there.
- */
 export function SchoolHandover({
   school,
   onChangeSchool,

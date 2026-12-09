@@ -7,11 +7,6 @@ import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 import { SkipLink } from "./skip-link";
 
-/**
- * Page frame for the marketing site: skip link, Kente band, sticky header, main, footer.
- * Shared by the (marketing) layout and the root 404 page.
- * Every marketing page starts with a dark (brand) band, so the header blends into it.
- */
 export function MarketingShell({ children }: { children: ReactNode }) {
   return (
     <MotionProvider>

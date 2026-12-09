@@ -469,7 +469,6 @@ function Databases() {
   );
 }
 
-/** Screen 02/09: every school's database, schema rollouts and the clusters. */
 export function DatabasesPage() {
   return (
     <RequiresPermission permission="databases.manage" title="Tenant databases">

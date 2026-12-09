@@ -17,7 +17,6 @@ import { runnable } from "./hostel-page";
 
 const day = (value: string) => `${dayMonth(value)} ${value.slice(0, 4)}`;
 
-/** The Hostel tab on a student's profile: where they board (and have), and their exeats. */
 export function StudentBoarding({ studentId, name }: { studentId: string; name: string }) {
   const stays = useBoarders({ student: studentId });
   const exeats = useExeats({ student: studentId, show: "all" });

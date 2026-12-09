@@ -431,7 +431,6 @@ function Return({ onDone }: { onDone: (text: string) => void }) {
   );
 }
 
-/** The library desk: lend to a borrower, take books back, renew, record lost books. */
 export function Desk() {
   const [notice, setNotice] = useState<string | null>(null);
   return (

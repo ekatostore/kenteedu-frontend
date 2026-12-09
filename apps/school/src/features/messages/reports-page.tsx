@@ -21,9 +21,6 @@ import { stamp } from "@/lib/format";
 
 import { useReport, useReports, useReviewReport } from "./api";
 
-/** Messages → Reports (C1): messages people reported to the school, for the staff who
- * look after safeguarding (Messages: delete). */
-
 const problemOf = (failure: unknown) =>
   failure instanceof ApiError ? failure.message || FALLBACK_ERROR : FALLBACK_ERROR;
 

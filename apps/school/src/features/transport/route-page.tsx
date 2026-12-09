@@ -356,7 +356,6 @@ function RouteView({ id }: { id: string }) {
   );
 }
 
-/** A route (/transport/routes/[id]): its crew, stops and riders. */
 export function RoutePage({ id }: { id: string }) {
   return (
     <RequiresAccess module="transport">

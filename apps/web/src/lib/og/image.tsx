@@ -11,13 +11,11 @@ export const OG_CONTENT_TYPE = "image/png";
 
 type LoadedFonts = Awaited<ReturnType<typeof loadOgFonts>>;
 
-/** Only pass fonts when some were found; an empty list would remove the built-in fallback. */
 function fontOptions(fonts: LoadedFonts) {
   return fonts.length > 0 ? { fonts } : {};
 }
 
 function KenteStripe({ height }: { height: number }) {
-  // Enough repeats to cover 1200px; flex children because the renderer has no repeating gradients.
   const repeats = Math.ceil(OG_SIZE.width / kenteRepeat.reduce((sum, [, width]) => sum + width, 0));
   return (
     <div style={{ display: "flex", width: "100%", height, overflow: "hidden" }}>
@@ -34,13 +32,11 @@ function KenteStripe({ height }: { height: number }) {
 }
 
 export interface OgImageContent {
-  /** Small gold label above the title, e.g. "Pricing". */
   eyebrow?: string;
   title: string;
   subtitle?: string;
 }
 
-/** The shared 1200×630 share card: brand green, Kente stripes, logo, title and address. */
 export async function renderOgImage({ eyebrow, title, subtitle }: OgImageContent) {
   const fonts = await loadOgFonts();
   const host = new URL(siteConfig.url).host;
@@ -139,15 +135,8 @@ export async function renderOgImage({ eyebrow, title, subtitle }: OgImageContent
   );
 }
 
-export type IconVariant =
-  /** Rounded gold tile on a transparent background — favicons and the web app manifest. */
-  | "rounded"
-  /** Edge-to-edge gold square — Apple touch icon (iOS adds its own rounded corners). */
-  | "full"
-  /** Letter kept inside the central safe zone — Android may crop it to a circle. */
-  | "maskable";
+export type IconVariant = "rounded" | "full" | "maskable";
 
-/** Square icon built from the brand tile. */
 export async function renderIcon(size: number, variant: IconVariant = "rounded") {
   const fonts = await loadOgFonts();
   const tile = variant === "maskable" ? Math.round(size * 0.62) : size;

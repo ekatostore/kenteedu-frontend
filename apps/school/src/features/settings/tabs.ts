@@ -1,6 +1,5 @@
 import type { Action } from "@/features/auth/access";
 
-/** The tabs of Settings (09/01–07, 09/12), each its own address. */
 export const SETTINGS_TABS = [
   { key: "general", label: "General", href: "/settings/general", module: "settings" },
   {
@@ -51,14 +50,12 @@ export type SettingsTab = (typeof SETTINGS_TABS)[number]["key"];
 
 type Can = (module: string, action?: Action) => boolean;
 
-/** The tabs this person may open (a tab for an optional module only while it's on). */
 export function visibleTabs(can: Can, enabled: readonly string[] = []) {
   return SETTINGS_TABS.filter(
     (tab) => can(tab.module) && (!("optional" in tab) || enabled.includes(tab.optional)),
   );
 }
 
-/** Where /settings goes: the first tab this person may open, or null for none. */
 export function firstTab(can: Can, enabled: readonly string[] = []): string | null {
   return visibleTabs(can, enabled)[0]?.href ?? null;
 }

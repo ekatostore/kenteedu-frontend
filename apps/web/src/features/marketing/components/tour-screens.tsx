@@ -6,11 +6,6 @@ import { cn } from "@/lib/utils";
 
 import { AppTabBar, BrowserFrame, MiniBar, PhoneFrame } from "./device-frames";
 
-/*
- * Illustrations for the product tour. Made-up school, pupils and figures throughout.
- * Each frame is announced as a single image with the description from content/tour.ts.
- */
-
 const ADDRESS = schoolHost("northbridge");
 
 function Card({ className, children }: { className?: string; children: ReactNode }) {
@@ -59,8 +54,6 @@ function Initials({ name, className }: { name: string; className?: string }) {
     </span>
   );
 }
-
-/* ── Head teacher ─────────────────────────────────────────────────────── */
 
 const attendanceByClass = [
   { name: "KG 2", value: 96 },
@@ -141,8 +134,6 @@ export function HeadTeacherScreen({ description }: { description: string }) {
   );
 }
 
-/* ── Teacher ──────────────────────────────────────────────────────────── */
-
 const register = [
   { name: "Abena Asare", present: true },
   { name: "Kofi Boateng", present: true },
@@ -204,8 +195,6 @@ export function TeacherScreen({ description }: { description: string }) {
     </PhoneFrame>
   );
 }
-
-/* ── Accounts office ──────────────────────────────────────────────────── */
 
 type FeeStatus = "Paid" | "Part-paid" | "Owing";
 
@@ -287,8 +276,6 @@ export function AccountsScreen({ description }: { description: string }) {
     </BrowserFrame>
   );
 }
-
-/* ── Parent ───────────────────────────────────────────────────────────── */
 
 const results = [
   { subject: "Mathematics", score: 84, grade: 2 },

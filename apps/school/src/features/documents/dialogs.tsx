@@ -55,7 +55,6 @@ export function UploadDialog({
   studentId?: string;
   staffId?: string;
   folderId?: string;
-  /** "Efua Boateng": whose file it is, for the title. */
   whose?: string;
 }) {
   const upload = useUploadDocument();

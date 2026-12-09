@@ -7,7 +7,6 @@ import { fetchSchoolBrand } from "@/features/auth/api";
 
 export const brandQueryKey = ["school", "brand"] as const;
 
-/** The school behind this address, for the sign-in screens and the sidebar. */
 export function useSchoolBrand() {
   return useQuery({
     queryKey: brandQueryKey,
@@ -17,10 +16,6 @@ export function useSchoolBrand() {
   });
 }
 
-/**
- * The API refuses a whole school before anything else (backend apps/tenancy/middleware.py):
- * no school at this address, still being set up, suspended, or being updated.
- */
 export type Unavailable = "not_found" | "setting_up" | "suspended" | "updating";
 
 export function unavailableReason(error: unknown): Unavailable | null {

@@ -32,7 +32,6 @@ describe("buildMetadata", () => {
   });
 
   it("never lets a non-production build be indexed", () => {
-    // Tests run outside production, so even indexable pages are marked noindex.
     expect(buildMetadata({ path: "/pricing" }).robots).toEqual({ index: false, follow: true });
   });
 });

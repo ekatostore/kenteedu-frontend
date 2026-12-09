@@ -377,7 +377,6 @@ function TeamContent() {
   );
 }
 
-/** Screen 02/10. Everyone with team.view sees the team; only the Super Admin changes it. */
 export function TeamPage() {
   return (
     <RequiresPermission permission="team.view" title="Team & access">

@@ -6,8 +6,6 @@ import { z } from "zod";
 import { ensureCsrf } from "@/features/auth/api";
 import { api } from "@/lib/api";
 
-/** KenteEdu support sign-in, the school's side: backend apps/support/views.py. */
-
 const text = z
   .string()
   .nullish()
@@ -46,7 +44,6 @@ export function useSupportAccess() {
     queryKey: KEY,
     queryFn: ({ signal }) =>
       api.get("v1/settings/support-access/", { schema: accessSchema, signal }),
-    // A request or a visit can start while the page is open.
     refetchInterval: 30_000,
   });
 }
@@ -73,7 +70,6 @@ export function useSupportAnswer() {
   });
 }
 
-/** The console's one-time link signs this browser in as support. */
 export async function enterSupport(ticket: string): Promise<{ status: string }> {
   await ensureCsrf();
   return api.post(

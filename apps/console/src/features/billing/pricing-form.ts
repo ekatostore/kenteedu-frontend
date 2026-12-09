@@ -1,7 +1,3 @@
-/**
- * 02/07 as plain data: a plan card's form, its checks and what "Save pricing" sends.
- */
-
 import type { AddOn, AddOnInput, Plan, PlanChanges, Policy, PolicyChanges } from "./api";
 
 export interface PlanForm {
@@ -19,7 +15,6 @@ export interface PlanForm {
 
 export type PlanErrors = Partial<Record<keyof PlanForm, string>>;
 
-/** "25.00" → "25.00"; "2500.00" → "2,500" for the minimum charge as 02/07 shows it. */
 function plainAmount(value: string): string {
   const amount = Number(value);
   if (!Number.isFinite(amount)) return value;
@@ -56,7 +51,6 @@ export function emptyPlanForm(): PlanForm {
   };
 }
 
-/** "1,500.50" → 1500.5; anything that isn't a number → NaN. */
 export function parseAmount(value: string): number {
   const cleaned = value.replace(/[,\s]/g, "").replace(/^GH₵/i, "");
   return cleaned === "" ? Number.NaN : Number(cleaned);
@@ -104,7 +98,6 @@ export function policyForm(policy: Policy): PolicyChanges {
   };
 }
 
-/** The API's "plans.1.price_per_student" → the second card's price field. */
 export function planErrorsFromApi(
   fieldErrors: Readonly<Record<string, readonly string[]>>,
   codes: readonly string[],

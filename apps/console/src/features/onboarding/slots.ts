@@ -1,9 +1,3 @@
-/**
- * Demo times (02/16). The API's rules (apps/onboarding/scheduling.py): working days,
- * 08:00–17:00 Ghana time, within 3 months, never over another demo of the same host. Ghana
- * keeps GMT all year, so a Ghana time is the same instant as UTC.
- */
-
 export const DAY_START_MINUTES = 8 * 60;
 export const DAY_END_MINUTES = 17 * 60;
 export const STEP_MINUTES = 30;
@@ -27,12 +21,10 @@ function hhmm(minutes: number): string {
   return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
 }
 
-/** The instant a Ghana date and time stands for. */
 export function ghanaInstant(date: string, time: string): number {
   return Date.parse(`${date}T${time}:00Z`);
 }
 
-/** Today's date in Ghana: "2026-11-29". */
 export function ghanaToday(now: Date = new Date()): string {
   return now.toISOString().slice(0, 10);
 }
@@ -47,15 +39,10 @@ export function isWorkingDay(date: string): boolean {
   return day >= 1 && day <= 5;
 }
 
-/** The last day a demo can be booked for. */
 export function latestDay(now: Date = new Date()): string {
   return addDays(ghanaToday(now), MAX_DAYS_AHEAD);
 }
 
-/**
- * Where the date starts: today if it's a working day with time left for a half-hour demo,
- * otherwise the next working day.
- */
 export function firstBookableDay(now: Date = new Date()): string {
   const today = ghanaToday(now);
   const minutesNow = now.getUTCHours() * 60 + now.getUTCMinutes();
@@ -65,7 +52,6 @@ export function firstBookableDay(now: Date = new Date()): string {
   return day;
 }
 
-/** Why a date can't be used, in the API's words, or null when it's fine. */
 export function dateProblem(date: string, now: Date = new Date()): string | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return "Choose a date.";
   if (date < ghanaToday(now)) return "Choose today or a later date.";
@@ -74,7 +60,6 @@ export function dateProblem(date: string, now: Date = new Date()): string | null
   return null;
 }
 
-/** Every half-hour start that fits the duration before 17:00, and whether it's free. */
 export function slotsFor(
   date: string,
   duration: number,
@@ -100,7 +85,6 @@ export function slotsFor(
   return slots;
 }
 
-/** endTime("08:30", 45) → "09:15". */
 export function endTime(time: string, duration: number): string {
   const [hours = 0, minutes = 0] = time.split(":").map(Number);
   return hhmm(hours * 60 + minutes + duration);

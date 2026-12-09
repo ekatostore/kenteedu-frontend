@@ -527,7 +527,6 @@ function Discounts() {
   );
 }
 
-/** Discounts & scholarships (08/13): applied when invoices are made. */
 export function DiscountsPage() {
   return (
     <FeesFrame

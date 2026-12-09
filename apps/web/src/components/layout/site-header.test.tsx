@@ -11,13 +11,11 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/pricing",
 }));
 
-// No Next.js router exists in unit tests; a plain anchor keeps link behaviour testable.
 vi.mock("next/link", () => ({
   default: ({ href, children, ...props }: ComponentProps<"a">) => (
     <a
       href={href}
       {...props}
-      // Like next/link: the onClick prop runs first, then the browser navigation is replaced.
       onClick={(event) => {
         props.onClick?.(event);
         event.preventDefault();

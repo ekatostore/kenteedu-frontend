@@ -17,10 +17,6 @@ export interface AlertProps extends Omit<ComponentProps<"div">, "title"> {
   title?: ReactNode;
 }
 
-/**
- * Inline message. It is not announced by itself: pass role="alert" for errors that appear
- * after an action, or role="status" for confirmations.
- */
 export function Alert({ tone = "info", title, className, children, ...props }: AlertProps) {
   const { className: toneClassName, Icon } = toneStyles[tone];
 

@@ -1,14 +1,7 @@
 import type { Account } from "./schemas";
 
-/**
- * What a person may do, from GET me/ (backend apps/access/permissions.py). Permissions come
- * as {"students": ["view", "export"], …} and already leave out modules that are turned off,
- * so a missing module means either "not allowed" or "turned off": `access()` tells which.
- */
-
 export type Action = "view" | "create" | "edit" | "delete" | "export";
 
-/** Permission modules that belong to an optional module the school can turn off. */
 export const OPTIONAL_MODULE: Readonly<Record<string, string>> = {
   messages: "messaging",
   fees: "fees",
@@ -21,7 +14,6 @@ export const OPTIONAL_MODULE: Readonly<Record<string, string>> = {
   documents: "documents",
 };
 
-/** Names as the 403 and module-off screens say them (03/14, 03/15). */
 export const MODULE_LABELS: Readonly<Record<string, string>> = {
   students: "Students",
   staff: "Staff",
@@ -64,7 +56,6 @@ export function moduleOn(account: AccessFacts, module: string): boolean {
 
 export type Access = "allowed" | "module_off" | "denied";
 
-/** "module_off" wins over "denied": a turned-off module says so to everyone (03/15). */
 export function access(account: AccessFacts, module: string, action: Action = "view"): Access {
   if (!moduleOn(account, module)) return "module_off";
   return can(account, module, action) ? "allowed" : "denied";

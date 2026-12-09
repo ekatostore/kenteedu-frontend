@@ -5,8 +5,6 @@ import { z } from "zod";
 
 import { api } from "@/lib/api";
 
-/** Subjects & assignments (06/03, 06/11): backend apps/people/views.py. */
-
 const text = z
   .string()
   .nullish()
@@ -88,7 +86,6 @@ export function useAssignments(classId: string) {
   });
 }
 
-/** Teaching staff (not former), with how many periods they already teach. */
 export function useTeacherOptions(enabled = true) {
   return useQuery({
     queryKey: subjectKeys.teachers,
@@ -103,7 +100,6 @@ export function useTeacherOptions(enabled = true) {
   });
 }
 
-/** Subjects and assignments show on class pages, staff profiles and the timetable too. */
 function useAfterSubjects() {
   const client = useQueryClient();
   return () => {

@@ -5,9 +5,6 @@ import { z } from "zod";
 
 import { api, CONSOLE } from "@/lib/api";
 
-/** A school's support tools (backend apps/support/views.py) and Extend trial / grace
- * (apps/billing/console_views.py ExtendView). */
-
 const text = z
   .string()
   .nullish()
@@ -132,7 +129,6 @@ export function useSupport(schoolId: string) {
     queryKey: keys.support(schoolId),
     queryFn: ({ signal }) =>
       api.get(`${base(schoolId)}/support/`, { schema: supportSchema, signal }),
-    // While a request waits for the school, its answer shows up here.
     refetchInterval: (query) =>
       query.state.data?.sessions.some((s) => s.mine && s.status === "requested") ? 5000 : false,
   });
@@ -226,7 +222,6 @@ export function useExtend(schoolId: string) {
       }),
     onSuccess: (options) => {
       client.setQueryData(keys.extend(schoolId), options);
-      // The school's status, renewal and invoices change.
       void client.invalidateQueries({ queryKey: ["console", "schools"] });
       void client.invalidateQueries({ queryKey: ["console", "billing"] });
     },

@@ -78,7 +78,6 @@ function healthFrom(student: Student): HealthValues | null {
   return { ...student.health };
 }
 
-/** "JHS 1A · 38 / 40" (and "full" when it is). */
 function classLabel(option: ClassOption): string {
   const base = `${option.name} · ${option.enrolled} / ${option.capacity}`;
   return option.free <= 0 ? `${base} (full)` : base;
@@ -91,7 +90,6 @@ function StudentForm({
 }: {
   classes: ClassOption[];
   student?: Student;
-  /** "Add student" on a class's page (06/09) starts with that class chosen. */
   startClass?: string;
 }) {
   const { account, can } = useSession();
@@ -377,7 +375,6 @@ function StudentForm({
                   setGuardians((current) =>
                     current.map((item, i) => {
                       if (i === index) return changed;
-                      // One primary contact.
                       return changed.is_primary && !guardian.is_primary
                         ? { ...item, is_primary: false }
                         : item;
@@ -510,7 +507,6 @@ function NewStudent() {
   return <StudentForm classes={classes.data} startClass={params.get("class") ?? undefined} />;
 }
 
-/** New student enrollment (05/03). */
 export function NewStudentPage() {
   return (
     <>
@@ -547,7 +543,6 @@ function EditStudent({ id }: { id: string }) {
   return <StudentForm classes={classes.data} student={student.data} />;
 }
 
-/** Edit a student: the enrollment form without the guardians (they're on the profile). */
 export function EditStudentPage({ id }: { id: string }) {
   return (
     <>

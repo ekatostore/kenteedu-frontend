@@ -1,7 +1,5 @@
 import type { Catalogue, Report, Schedule, ScheduleBody } from "./api";
 
-/** Reports & analytics (04/06). */
-
 export const WEEKDAYS = [
   "Monday",
   "Tuesday",
@@ -13,7 +11,6 @@ export const WEEKDAYS = [
 ];
 export const MAX_RECIPIENTS = 10;
 
-/** Sections with only the reports whose title or description matches. */
 export function filterCatalogue(sections: Catalogue["sections"], q: string): Catalogue["sections"] {
   const needle = q.trim().toLowerCase();
   if (!needle) return sections;
@@ -41,7 +38,6 @@ export const downloadValuesFrom = (report: Report, term: string): DownloadValues
   output: report.formats[0] ?? "csv",
 });
 
-/** ?term=&class=&period=&output= for the parameters this report takes. */
 export function downloadQuery(report: Report, values: DownloadValues) {
   return {
     term: report.params.includes("term") ? values.term || undefined : undefined,
@@ -61,7 +57,6 @@ const ordinal = (day: number) => {
   return `${day}${{ 1: "st", 2: "nd", 3: "rd" }[day % 10] ?? "th"}`;
 };
 
-/** "Weekly on Monday", "Monthly on the 1st". */
 export function describeSchedule(
   schedule: Pick<Schedule, "frequency" | "weekday" | "day_of_month">,
 ): string {
@@ -98,7 +93,6 @@ export function scheduleValuesFrom(schedule: Schedule | null, email: string): Sc
   };
 }
 
-/** Addresses split on commas, semicolons, spaces or new lines. */
 export const emailsIn = (text: string) =>
   text
     .split(/[\s,;]+/)

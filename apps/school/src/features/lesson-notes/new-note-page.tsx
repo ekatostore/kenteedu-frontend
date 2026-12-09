@@ -13,7 +13,6 @@ import { useNoteOptions } from "./api";
 import { defaultWeek } from "./lesson-notes";
 import { NoteEditor } from "./note-editor";
 
-/** New lesson note (/lesson-notes/new?week=…&subject=…). */
 export function NewNotePage() {
   const router = useRouter();
   const params = useSearchParams();

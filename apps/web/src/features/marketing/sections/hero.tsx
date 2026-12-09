@@ -11,10 +11,6 @@ import { Parallax } from "@/components/motion/parallax";
 import { CheckItem } from "../components/check-item";
 import { heroHighlights } from "../content/home";
 
-/**
- * Home hero on the brand surface. The H1 renders immediately (it's the LCP element);
- * the product preview is decorative and hidden on phones, as in the mobile design.
- */
 export function Hero() {
   return (
     <section data-surface="dark" aria-labelledby="hero-title" className="bg-brand text-white">

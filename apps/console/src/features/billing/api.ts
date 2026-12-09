@@ -13,10 +13,7 @@ const text = z
   .string()
   .nullish()
   .transform((value) => value ?? "");
-/** Money arrives as strings ("9600.00"); older builds may send numbers. */
 const money = z.union([z.string(), z.number()]).transform(String);
-
-// --- pricing (02/07) -------------------------------------------------------------------------------
 
 export const planSchema = z.object({
   code: z.string(),
@@ -75,8 +72,6 @@ export const pricingSchema = z.object({
 });
 
 export type Pricing = z.infer<typeof pricingSchema>;
-
-// --- invoices, payments, subscriptions (02/08, 02/14) --------------------------------------------
 
 const schoolRef = z.object({ id: z.string(), name: z.string(), slug: z.string().default("") });
 const planRef = z.object({ code: z.string(), label: z.string(), per: z.string() });
@@ -233,16 +228,12 @@ const renewalsSchema = z.object({
 
 export type Renewal = z.infer<typeof renewalsSchema>["renewals"][number];
 
-// --- keys -------------------------------------------------------------------------------------------
-
 export interface ListFilters {
   q: string;
   plan: string;
   status: string;
   page: number;
-  /** Invoices only: one school's invoices (the link from a school's page). */
   school?: string;
-  /** Payments only. */
   method?: string;
 }
 
@@ -260,7 +251,6 @@ export const billingKeys = {
   renewals: (from: string, to: string) => ["console", "billing", "renewals", from, to] as const,
 };
 
-/** Billing changes show up on the overview, the schools and the school pages too. */
 function useRefreshBilling() {
   const client = useQueryClient();
   return () => {
@@ -269,8 +259,6 @@ function useRefreshBilling() {
     void client.invalidateQueries({ queryKey: ["console", "overview"] });
   };
 }
-
-// --- queries ----------------------------------------------------------------------------------------
 
 export function usePricing() {
   return useQuery({
@@ -370,8 +358,6 @@ export function useRenewals(from: string, to: string) {
     placeholderData: keepPreviousData,
   });
 }
-
-// --- changes ----------------------------------------------------------------------------------------
 
 export interface PlanChanges {
   code: string;
@@ -509,7 +495,6 @@ export interface PaymentInput {
 
 const recordedSchema = z.object({ payment: paymentSchema, invoice: invoiceDetailSchema });
 
-/** Sent as a form, so the proof of payment (a file) can go with it. */
 export function useRecordPayment(number: string) {
   const after = useInvoiceChange(number);
   return useMutation({

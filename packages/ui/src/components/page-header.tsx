@@ -3,16 +3,13 @@ import type { ReactNode } from "react";
 import { cn } from "../lib/cn";
 
 export interface PageHeaderProps {
-  /** The small line above the title, e.g. the section ("Platform", "Billing"). */
   eyebrow?: ReactNode;
   title: ReactNode;
   description?: ReactNode;
-  /** Buttons on the right, e.g. "Create school". */
   actions?: ReactNode;
   className?: string;
 }
 
-/** Page title block used at the top of every app page. */
 export function PageHeader({ eyebrow, title, description, actions, className }: PageHeaderProps) {
   return (
     <div

@@ -20,7 +20,6 @@ export function PlanBadge({ plan }: { plan: { label: string; per: string } }) {
   );
 }
 
-/** Upcoming renewals (02/02): the next 30 days, with each school's next invoice. */
 export function RenewalsTable({ renewals }: { renewals: Renewal[] }) {
   if (renewals.length === 0) {
     return (

@@ -20,10 +20,6 @@ import { AuthHeading, AuthShell, BackToSignIn } from "./auth-shell";
 import { checkPassword, confirmProblem, passwordProblem, strength } from "./password-rules";
 import type { PasswordCheck } from "./schemas";
 
-/**
- * The checklist: the rules the browser can check at once, then the API's answer (which adds
- * "Not used before") a moment after typing stops.
- */
 function useChecklist(password: string, token: string) {
   const [server, setServer] = useState<{ password: string; check: PasswordCheck } | null>(null);
 
@@ -33,7 +29,7 @@ function useChecklist(password: string, token: string) {
     const timer = window.setTimeout(() => {
       checkResetPassword(password, token, controller.signal)
         .then((check) => setServer({ password, check }))
-        .catch(() => undefined); // the form still checks on save
+        .catch(() => undefined);
     }, 400);
     return () => {
       window.clearTimeout(timer);
@@ -202,7 +198,6 @@ function ResetContent() {
   return <ResetForm token={token} account={link.data.account} />;
 }
 
-/** Screen 03/11, from the emailed link or the texted code (?token=…). */
 export function ResetPasswordPage() {
   return (
     <AuthShell>

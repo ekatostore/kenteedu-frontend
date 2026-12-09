@@ -5,7 +5,6 @@ import { Button } from "@repo/ui/button";
 import { footerNav, primaryCta } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 
-// Evaluated at build time (pages are static); the year updates with the next deployment.
 const YEAR = new Date().getFullYear();
 
 export function SiteFooter() {
@@ -52,7 +51,6 @@ export function SiteFooter() {
           <p>
             © {YEAR} {siteConfig.name}. All rights reserved.
           </p>
-          {/* TODO(copy): real company address, phone and email. */}
           <p>
             {address} · {phone} · {email}
           </p>

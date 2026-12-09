@@ -63,7 +63,6 @@ function look(item: ActivityItem) {
   };
 }
 
-/** Everything that happened to the request (02/12), newest first, from the audit log. */
 export function ActivityCard({ requestId }: { requestId: string }) {
   const activity = useActivity(requestId);
   const items = activity.data;

@@ -165,7 +165,6 @@ function CreateInvoiceForm({
         }
         const fields: Record<string, string> = {};
         for (const [key, messages] of Object.entries(error.fieldErrors)) {
-          // The API calls the lines "items"; the form calls them "lines".
           if (messages[0]) fields[key.replace(/^items\b/, "lines")] = messages[0];
         }
         setErrors(fields);
@@ -423,7 +422,6 @@ function CreateInvoiceForm({
 export interface CreateInvoiceDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** From a school's page: the school is already chosen. */
   school?: { id: string; name: string } | null;
 }
 

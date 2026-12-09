@@ -9,10 +9,6 @@ import { fontDisplay, fontFallback, fontSans } from "./fonts";
 
 import "@/styles/globals.css";
 
-/**
- * Last-resort screen when the root layout itself fails (it replaces <html>, so no shell or
- * providers). Reports the error to Sentry when NEXT_PUBLIC_SENTRY_DSN is set.
- */
 export default function GlobalError({
   error,
   reset,

@@ -8,16 +8,11 @@ import type { ReactNode } from "react";
 import { useSession } from "@/features/auth/session";
 
 export interface RequiresPermissionProps {
-  /** e.g. "onboarding.view" (backend apps/console/roles.py). */
   permission: string;
   title: string;
   children: ReactNode;
 }
 
-/**
- * The sidebar hides links people can't use, but an address can still be typed or shared.
- * This says so plainly instead of showing a page of errors. The API checks again anyway.
- */
 export function RequiresPermission({ permission, title, children }: RequiresPermissionProps) {
   const { can, staff } = useSession();
   if (can(permission)) return children;

@@ -128,8 +128,6 @@ function Paged({
   );
 }
 
-// --- stock ----------------------------------------------------------------------------------
-
 function Stock({ overview }: { overview: InventoryOverview }) {
   const { params, change } = useQueryState();
   const query = {
@@ -235,8 +233,6 @@ function Stock({ overview }: { overview: InventoryOverview }) {
     </section>
   );
 }
-
-// --- requests -------------------------------------------------------------------------------
 
 const REQUEST_TONES = {
   waiting: "warning",
@@ -432,8 +428,6 @@ function Requests({ overview }: { overview: InventoryOverview }) {
   );
 }
 
-// --- assets ---------------------------------------------------------------------------------
-
 export function AssetTable({ assets }: { assets: Asset[] }) {
   return (
     <div className="relative -mx-3 overflow-x-auto">
@@ -562,8 +556,6 @@ function Assets({ overview, mine = false }: { overview: InventoryOverview; mine?
     </section>
   );
 }
-
-// --- history --------------------------------------------------------------------------------
 
 export function MovementTable({
   movements,
@@ -694,8 +686,6 @@ function History() {
   );
 }
 
-// --- the page -------------------------------------------------------------------------------
-
 function Inventory() {
   const { params, change } = useQueryState();
   const overview = useInventory();
@@ -818,8 +808,6 @@ function Inventory() {
   );
 }
 
-/** Inventory (/inventory): the store's stock, requests, assets and history; other staff ask
- * the store and see what's in their care. */
 export function InventoryPage() {
   return (
     <RequiresAccess module="inventory">

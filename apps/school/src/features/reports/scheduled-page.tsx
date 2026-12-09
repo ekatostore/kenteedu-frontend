@@ -268,7 +268,6 @@ function ScheduleForm({
   );
 }
 
-/** Scheduled reports: emailed weekly or monthly as CSV (04/06). */
 export function ScheduledPage() {
   const { account } = useSession();
   const catalogue = useCatalogue();

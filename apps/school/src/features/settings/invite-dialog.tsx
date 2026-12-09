@@ -390,7 +390,6 @@ function InviteBody({ roles, onDone }: { roles: Role[]; onDone: (message: string
   );
 }
 
-/** Invite users (09/11): one person, or several pasted from a list. */
 export function InviteDialog({
   open,
   roles,

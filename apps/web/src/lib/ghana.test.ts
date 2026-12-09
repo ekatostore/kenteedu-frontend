@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { describe, expect, it } from "vitest";
 
 import {
@@ -38,8 +37,8 @@ describe("dates", () => {
 
   it("adds days and spots weekends", () => {
     expect(addDays("2026-11-27", 1)).toBe("2026-11-28");
-    expect(isWeekend("2026-11-28")).toBe(true); // Saturday
-    expect(isWeekend("2026-11-26")).toBe(false); // Thursday
+    expect(isWeekend("2026-11-28")).toBe(true);
+    expect(isWeekend("2026-11-26")).toBe(false);
   });
 
   it("formats dates the way the design shows them", () => {

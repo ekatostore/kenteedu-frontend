@@ -5,8 +5,6 @@ import { z } from "zod";
 
 import { api, CONSOLE } from "@/lib/api";
 
-/** System health: the deploy checks (backend apps/core/readiness.py). */
-
 const checkSchema = z.object({
   key: z.string(),
   area: z.string(),
@@ -38,7 +36,6 @@ export function useHealth() {
   });
 }
 
-/** Also try each provider's keys (Resend, Arkesel, Paystack, the buckets): a few seconds. */
 export function useProbe() {
   const client = useQueryClient();
   return useMutation({

@@ -550,7 +550,6 @@ function PricingEditor({ pricing }: { pricing: Pricing }) {
     policy: policyForm(base.policy),
   });
   const dirty = JSON.stringify({ plans, policy }) !== original;
-  // New data from the API (a plan added, saved elsewhere) while nothing is being edited.
   if (pricing !== base && !dirty) {
     setBase(pricing);
     setPlans(pricing.plans.map(planForm));
@@ -811,7 +810,6 @@ function PricingContent() {
   return <PricingEditor pricing={pricing.data} />;
 }
 
-/** Screen 02/07: plans, what happens after the grace period, add-ons. */
 export function PricingPage() {
   return (
     <RequiresPermission permission="billing.view" title="Plans & pricing">

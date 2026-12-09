@@ -1,10 +1,3 @@
-/**
- * Product modules — shared by the marketing site, the join form and (later) the app's
- * module settings. Core modules are always on; optional modules can be switched on or off
- * at any time without losing data.
- * TODO(copy): confirm the module descriptions with the product team.
- */
-
 export type ModuleKind = "core" | "optional";
 
 export interface ProductModule {

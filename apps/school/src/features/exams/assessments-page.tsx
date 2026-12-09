@@ -361,7 +361,6 @@ function Assessments() {
   );
 }
 
-/** Exams & assessments (06/06). */
 export function AssessmentsPage() {
   return <Assessments />;
 }

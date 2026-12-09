@@ -33,11 +33,6 @@ function validationMessage(raw: string, students: number | null): string | undef
   return undefined;
 }
 
-/**
- * "What would it cost us?" — compares a year on the Term plan with the Yearly plan.
- * The number box and the slider stay in sync. Screen readers hear one summary after
- * the user stops typing, not every keystroke.
- */
 export function PricingEstimator() {
   const sliderId = useId();
   const [raw, setRaw] = useState(String(DEFAULT_STUDENTS));

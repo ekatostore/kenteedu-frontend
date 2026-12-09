@@ -47,7 +47,6 @@ const TABS = [
 
 type TabKey = (typeof TABS)[number]["key"];
 
-/** Which tab each editable field is on, so a problem on another tab can be pointed to. */
 const FIELD_TAB: Record<keyof SettingsForm, TabKey> = {
   company_name: "general",
   company_tin: "general",
@@ -91,7 +90,6 @@ function Tabs({ current }: { current: TabKey }) {
   );
 }
 
-/** 02/18's section card: what it's for on the left, the settings on the right. */
 function Section({
   title,
   description,
@@ -112,7 +110,6 @@ function Section({
   );
 }
 
-/** A value set in the API's environment on Render: shown, not edited here. */
 function Fixed({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
   return (
     <div className="flex flex-col gap-1.5 font-sans">
@@ -193,7 +190,6 @@ function SettingsEditor({ settings, tab }: { settings: PlatformSettings; tab: Ta
   const [saved, setSaved] = useState(false);
 
   const dirty = JSON.stringify(form) !== JSON.stringify(settingsForm(base));
-  // Saved elsewhere (another tab, another person) while nothing is being edited here.
   if (settings !== base && !dirty) {
     setBase(settings);
     setForm(settingsForm(settings));
@@ -533,7 +529,6 @@ function SettingsContent() {
   );
 }
 
-/** Screen 02/18. Everyone with settings.view can read them; only the Super Admin saves. */
 export function SettingsPage() {
   return (
     <RequiresPermission permission="settings.view" title="Platform settings">

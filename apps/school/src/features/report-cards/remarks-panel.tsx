@@ -14,11 +14,6 @@ import { REMARK_LABELS, REMARK_LIMITS, remarkChanges } from "./report-cards";
 
 const LONG: (keyof Remarks)[] = ["conduct", "interests", "class_teacher_remark", "head_remark"];
 
-/**
- * The class teacher's words on one card (06/08): conduct, interests, the remark and where
- * the student goes next. The head's remark shows to whole-school staff only (the API's rule).
- * Keyed by student, so moving to the next student starts afresh.
- */
 export function RemarksPanel({
   card,
   term,

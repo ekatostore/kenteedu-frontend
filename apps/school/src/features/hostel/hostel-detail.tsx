@@ -387,7 +387,6 @@ function HostelView({ id }: { id: string }) {
   );
 }
 
-/** A hostel (/hostel/[id]): its staff, rooms, boarders and current exeats. */
 export function HostelDetailPage({ id }: { id: string }) {
   return (
     <RequiresAccess module="hostel">

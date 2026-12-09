@@ -7,8 +7,6 @@ import { z } from "zod";
 import { api, buildUrl } from "@/lib/api";
 import { postForm } from "@/lib/upload";
 
-/** Documents: backend apps/documents/views.py. */
-
 const text = z
   .string()
   .nullish()
@@ -102,7 +100,6 @@ export function useDocuments(query: Query, enabled = true) {
   });
 }
 
-/** Where the browser goes to download (or, with view, open) a document. */
 export function downloadUrl(id: string, view = false): string {
   return `${buildUrl(`v1/documents/${id}/download/`)}${view ? "?view=1" : ""}`;
 }

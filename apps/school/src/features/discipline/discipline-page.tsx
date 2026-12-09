@@ -44,7 +44,6 @@ const STATUS_CHIPS = [
   { value: "resolved", label: "Resolved" },
 ];
 
-/** A student's records, for the Discipline tab of their profile. */
 export function StudentIncidents({ studentId, name }: { studentId: string; name: string }) {
   const { can } = useSession();
   const list = useIncidents({ student: studentId });
@@ -496,7 +495,6 @@ function Discipline() {
   );
 }
 
-/** Discipline (/discipline): the term's records for staff, shared records for families. */
 export function DisciplinePage() {
   return (
     <RequiresAccess module="discipline">

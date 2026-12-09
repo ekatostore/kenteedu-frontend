@@ -264,7 +264,6 @@ function Years() {
   );
 }
 
-/** Academic setup → Years & terms (06/01). */
 export function YearsPage() {
   const { can } = useSession();
   return (

@@ -1,14 +1,10 @@
 import { parseDay } from "@/lib/format";
 
-/** Wording and small sums for the dashboards (04/01–05). */
-
-/** "08:00:00" → "08:00". */
 export function hm(value: string | null | undefined): string {
   if (!value) return "";
   return value.slice(0, 5);
 }
 
-/** The green date tile: "NOV" over "27". */
 export function dateTile(value: string): { month: string; day: string } {
   const date = parseDay(value);
   return {
@@ -17,7 +13,6 @@ export function dateTile(value: string): { month: string; day: string } {
   };
 }
 
-/** "Fri · Main Hall · 10:00", or "Tue · All classes". */
 export function calendarLine(item: {
   date: string;
   time?: string | null;
@@ -29,13 +24,11 @@ export function calendarLine(item: {
   return parts.filter(Boolean).join(" · ");
 }
 
-/** "96.4%", or "—" before anything is counted. */
 export function percent(rate: number | null | undefined): string {
   if (rate === null || rate === undefined) return "—";
   return `${Number.isInteger(rate) ? rate : rate.toFixed(1)}%`;
 }
 
-/** The attendance target is 95%; below it the bar turns gold (04/01). */
 export const ATTENDANCE_TARGET = 95;
 
 export type Tone = "success" | "accent" | "neutral" | "info" | "warning";
@@ -53,7 +46,6 @@ export function lessonBadge(state: string): { label: string; tone: Tone } {
   return LESSON_STATES[state] ?? { label: state, tone: "neutral" };
 }
 
-/** "3 of 38" → "3rd of 38". */
 export function ordinalPosition(position: string | null): string | null {
   if (!position) return null;
   const match = /^(\d+)(.*)$/.exec(position.trim());
@@ -65,7 +57,6 @@ export function ordinalPosition(position: string | null): string | null {
   return `${n}${suffix}${match[2]}`;
 }
 
-/** The buttons in a dashboard's dark header. */
 export function actionLink(
   key: string,
   schoolClass?: { id: string; name: string } | null,
@@ -89,7 +80,6 @@ export function actionLink(
   }
 }
 
-/** "18 of 40 scored" as a share of the bar. */
 export function share(part: number, whole: number): number {
   if (whole <= 0) return 0;
   return Math.max(0, Math.min(100, Math.round((100 * part) / whole)));

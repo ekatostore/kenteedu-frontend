@@ -1,6 +1,5 @@
 import { cn } from "@repo/ui/cn";
 
-/** The green tile with the school's first letter (02/03, 02/06). Decorative. */
 export function SchoolMark({ name, size = "md" }: { name: string; size?: "md" | "lg" }) {
   const letter = name.trim().charAt(0).toUpperCase() || "?";
   return (

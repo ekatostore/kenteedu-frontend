@@ -1,4 +1,3 @@
-/** Every public page and its h1 — the single list the page, accessibility and layout specs use. */
 export const publicPages = [
   { path: "/", heading: "Run your whole school from one place." },
   { path: "/modules", heading: "Everything your school runs on, in one place." },

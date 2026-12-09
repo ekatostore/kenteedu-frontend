@@ -1,7 +1,5 @@
 import type { Message, Presence, Receipt } from "./api";
 
-/** Messages & chat (07/04, 07/05, C1). Tested in messages.test.ts. */
-
 export const MESSAGE_TABS = [
   { value: "all", label: "All" },
   { value: "unread", label: "Unread" },
@@ -10,7 +8,6 @@ export const MESSAGE_TABS = [
   { value: "groups", label: "Groups" },
 ] as const;
 
-/** Not chips: reached from links above the list. */
 export const OTHER_TABS = ["archived", "requests"] as const;
 
 export type MessageTab = (typeof MESSAGE_TABS)[number]["value"] | (typeof OTHER_TABS)[number];
@@ -19,13 +16,9 @@ export const isTab = (value: string | null): value is MessageTab =>
   MESSAGE_TABS.some((tab) => tab.value === value) ||
   (OTHER_TABS as readonly string[]).includes(value ?? "");
 
-/** The API sends 50 at a time; a full page means there may be older ones. */
 export const PAGE = 50;
 export const MESSAGE_LIMIT = 4000;
 
-/** Older pages loaded by hand, then the latest page (polled), without repeats, oldest first.
- * Messages still being sent (pending) go last, unless the API already has them (same
- * client_id). */
 export function mergeMessages(
   older: Message[],
   latest: Message[],
@@ -49,8 +42,6 @@ export function mergeMessages(
   return merged;
 }
 
-// --- C1: the chat ------------------------------------------------------------------------------
-
 export const REACTIONS = ["👍", "❤️", "😂", "😮", "😢", "🙏", "👏", "✅"] as const;
 export const EDIT_MINUTES = 15;
 export const VOICE_SECONDS = 120;
@@ -63,15 +54,12 @@ export const MUTE_CHOICES = [
   { value: "always", label: "Always" },
 ] as const;
 
-/** Edits are allowed for 15 minutes after sending (the API checks too). */
 export function canEdit(message: Message, now: Date = new Date()): boolean {
   if (!message.mine || message.system || message.deleted || message.id.startsWith("pending:"))
     return false;
   return now.getTime() - new Date(message.created_at).getTime() <= EDIT_MINUTES * 60_000;
 }
 
-/** Where the "New messages" line goes: before the first message from someone else after
- * the time you last read the conversation. -1: nothing new. */
 export function firstUnread(messages: Message[], lastReadAt: string | null | undefined): number {
   const since = lastReadAt ? new Date(lastReadAt).getTime() : null;
   return messages.findIndex(
@@ -82,7 +70,6 @@ export function firstUnread(messages: Message[], lastReadAt: string | null | und
   );
 }
 
-/** The ticks' words, for screen readers and the tooltip. */
 export function receiptLabel(receipt: Receipt | null | undefined, group: boolean): string {
   if (!receipt) return "";
   if (group && receipt.of > 1) {
@@ -93,7 +80,6 @@ export function receiptLabel(receipt: Receipt | null | undefined, group: boolean
   return { sent: "Sent", delivered: "Delivered", read: "Read" }[receipt.state];
 }
 
-/** "Online", "Last seen today at 14:05", "Last seen yesterday at 09:12", "Last seen 3 Dec". */
 export function presenceText(
   presence: Presence | null | undefined,
   clock: (value: string) => string,
@@ -111,7 +97,6 @@ export function presenceText(
   return `Last seen ${seen.getDate()} ${month}`;
 }
 
-/** "Kojo is typing…", "Kojo and Ama are typing…", "3 people are typing…". */
 export function typingText(names: string[]): string {
   const first = names.map((name) => name.split(" ")[0] ?? name);
   if (first.length === 0) return "";
@@ -120,13 +105,11 @@ export function typingText(names: string[]): string {
   return `${first.length} people are typing…`;
 }
 
-/** "0:07", "1:45". */
 export function duration(seconds: number): string {
   const whole = Math.max(0, Math.round(seconds));
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
 }
 
-/** The "@ka" being typed just before the caret, if any: what to look up for a mention. */
 export function mentionQuery(text: string, caret: number): { start: number; query: string } | null {
   const before = text.slice(0, caret);
   const found = /(^|\s)@([^\s@]{0,30})$/.exec(before);
@@ -135,7 +118,6 @@ export function mentionQuery(text: string, caret: number): { start: number; quer
   return { start: caret - query.length - 1, query };
 }
 
-/** Put "@Full Name " in place of the "@ka" being typed. */
 export function insertMention(
   text: string,
   start: number,
@@ -149,7 +131,6 @@ export function insertMention(
   };
 }
 
-/** Only the people still named in the text (a mention deleted while writing goes). */
 export function keptMentions(text: string, chosen: Record<string, string>): string[] {
   return Object.entries(chosen)
     .filter(([, name]) => text.includes(`@${name}`))
@@ -163,7 +144,6 @@ export type Segment =
 
 const LINK = /https?:\/\/[^\s<>"']+/gi;
 
-/** A message's text as plain text, links (http and https only) and @mentions. */
 export function segments(body: string, mentions: string[] = []): Segment[] {
   const parts: Segment[] = [];
   const names = mentions.filter(Boolean).map((name) => `@${name}`);
@@ -206,7 +186,6 @@ export function segments(body: string, mentions: string[] = []): Segment[] {
   return parts;
 }
 
-/** A short line for a reply quote or the pinned bar. */
 export function quoteText(body: string, contentType: string, deleted: boolean): string {
   if (deleted) return "This message was deleted";
   if (contentType.startsWith("audio/")) return "🎤 Voice note";
@@ -240,7 +219,6 @@ export interface NewValues {
 
 export type NewErrors = Partial<Record<"name" | "people" | "text", string>>;
 
-/** Everyone chosen, one by one and through the quick-add groups, without repeats. */
 export function memberIds(
   values: Pick<NewValues, "people" | "groups">,
   quick: { key: string; people: string[] }[],

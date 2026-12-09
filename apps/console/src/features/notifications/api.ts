@@ -36,7 +36,6 @@ const pageSchema = paginated(notificationSchema).extend({
 
 export type NotificationPage = z.infer<typeof pageSchema>;
 
-/** "all", "unread", or a category ("onboarding", "billing", "databases"). */
 export type NotificationFilter = string;
 
 export const CATEGORIES = [
@@ -155,7 +154,6 @@ export function useSavePreferences() {
   });
 }
 
-/** The shared inbox that also gets new requests (platform settings, Super Admin only). */
 export function useSaveAlsoEmail() {
   const client = useQueryClient();
   return useMutation({
@@ -168,10 +166,6 @@ export function useSaveAlsoEmail() {
   });
 }
 
-/**
- * Where a notification's button goes. Links are console paths ("/onboarding/requests/…");
- * older ones may be full addresses, which are reduced to their path. Anything else: none.
- */
 export function consolePath(link: string): string | null {
   if (!link) return null;
   if (link.startsWith("/") && !link.startsWith("//")) return link;

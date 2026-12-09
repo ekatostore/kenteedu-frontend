@@ -195,7 +195,6 @@ export interface SuspendDialogProps {
   onSuspended: () => void;
 }
 
-/** Screen 02/15. The form starts fresh each time it opens. */
 export function SuspendDialog({ school, open, onOpenChange, onSuspended }: SuspendDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

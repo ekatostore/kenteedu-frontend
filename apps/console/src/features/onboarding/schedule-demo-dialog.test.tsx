@@ -58,7 +58,6 @@ function renderDialog() {
 
 beforeEach(() => {
   mocks.mutate.mockReset();
-  // Monday 30 November 2026, 09:10 in Ghana.
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(new Date(Date.UTC(2026, 10, 30, 9, 10)));
 });

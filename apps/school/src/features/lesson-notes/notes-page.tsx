@@ -547,7 +547,6 @@ function Notes() {
   );
 }
 
-/** Lesson notes (/lesson-notes): my notes, notes to review, and the week overview. */
 export function NotesPage() {
   return (
     <RequiresAccess module="lesson_notes">

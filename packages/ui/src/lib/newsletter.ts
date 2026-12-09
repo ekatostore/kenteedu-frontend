@@ -1,8 +1,3 @@
-/**
- * Newsletter content, shared by the school app and the console: the blocks, the checks the
- * API makes (backend apps/newsletters/blocks.py) and the figures on a report. Pure.
- */
-
 export type BlockType = "heading" | "text" | "image" | "button" | "divider";
 
 export interface Block {
@@ -50,7 +45,6 @@ export const IMAGE_MAX_BYTES = 5 * 1024 * 1024;
 
 const TYPES = new Set<string>(BLOCK_TYPES.map((item) => item.type));
 
-/** A fresh block with an id no other block has. */
 export function newBlock(type: BlockType, existing: readonly Block[]): Block {
   const taken = new Set(existing.map((block) => block.id));
   let n = existing.length + 1;
@@ -92,7 +86,6 @@ export function changeBlock(blocks: readonly Block[], index: number, patch: Part
   return blocks.map((block, at) => (at === index ? { ...block, ...patch } : block));
 }
 
-/** The blocks the API sent, tidied (unknown kinds dropped). */
 export function blocksFrom(raw: unknown): Block[] {
   if (!Array.isArray(raw)) return [];
   const blocks: Block[] = [];
@@ -112,14 +105,12 @@ export function blocksFrom(raw: unknown): Block[] {
   return blocks;
 }
 
-/** What the API accepts as a link: a full web address or mailto:. */
 export function goodUrl(url: string): boolean {
   return /^(https?:\/\/[^\s/]+\S*|mailto:[^\s@]+@[^\s@]+)$/.test(url.trim());
 }
 
 export type BlockProblems = Record<string, Partial<Record<keyof Block, string>>>;
 
-/** The API's checks, per block id. `sending`: empty blocks count as problems too. */
 export function blockProblems(blocks: readonly Block[], sending: boolean): BlockProblems {
   const found: BlockProblems = {};
   const note = (block: Block, key: keyof Block, message: string) => {
@@ -156,7 +147,6 @@ export function blockProblems(blocks: readonly Block[], sending: boolean): Block
   return found;
 }
 
-/** The API's field errors ("blocks": [{}, {"text": ["…"]}]) by block id. */
 export function problemsFromApi(
   blocks: readonly Block[],
   fieldErrors: Readonly<Record<string, readonly string[]>>,
@@ -184,7 +174,6 @@ export function imageProblem(file: { size: number; type: string; name: string })
   return null;
 }
 
-/** "a@x.com, b@y.com" or one per line → the addresses, and the first one that isn't. */
 export function parseAddresses(value: string): { addresses: string[]; problem: string | null } {
   const parts = value
     .split(/[\s,;]+/)
@@ -198,8 +187,6 @@ export function parseAddresses(value: string): { addresses: string[]; problem: s
     return { addresses, problem: `Send tests to up to ${MAX_TEST_ADDRESSES} addresses.` };
   return { addresses, problem: null };
 }
-
-// --- reports ------------------------------------------------------------------------------------
 
 export interface NewsletterStats {
   sent: number;
@@ -236,7 +223,6 @@ export const STATUS_TONES: Record<string, "neutral" | "info" | "warning" | "succ
   sent: "success",
 };
 
-/** The recipients filter on a report, in the API's words. */
 export const RECIPIENT_FILTERS = [
   { value: "", label: "Everyone" },
   { value: "opened", label: "Opened" },
@@ -247,7 +233,6 @@ export const RECIPIENT_FILTERS = [
   { value: "skipped", label: "Not sent" },
 ] as const;
 
-/** "Delivered to 412 of 420 · 3 bounced" under the figures. */
 export function deliveryLine(stats: NewsletterStats): string {
   const parts = [
     `Delivered to ${stats.delivered.toLocaleString("en-GB")} of ${stats.sent.toLocaleString("en-GB")}`,
@@ -259,7 +244,6 @@ export function deliveryLine(stats: NewsletterStats): string {
   return parts.join(" · ");
 }
 
-/** A local date and time ("2026-12-10", "08:30") → an ISO instant, or null if unusable. */
 export function scheduleInstant(date: string, time: string): string | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time)) return null;
   const when = new Date(`${date}T${time}:00`);

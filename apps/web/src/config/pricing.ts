@@ -1,8 +1,3 @@
-/**
- * Subscription plans — shared by the marketing site, the join form and (later) the app.
- * TODO(copy): confirm prices, SMS allowances and the grace period before launch.
- */
-
 export const TERMS_PER_YEAR = 3;
 
 export type PlanId = "term" | "yearly";
@@ -10,7 +5,6 @@ export type PlanId = "term" | "yearly";
 export interface Plan {
   id: PlanId;
   name: string;
-  /** Ghana cedis per student for one billing period. */
   pricePerStudent: number;
   period: "term" | "year";
   billing: string;
@@ -51,12 +45,10 @@ export const plans: Record<PlanId, Plan> = {
 
 export const planList: readonly Plan[] = [plans.term, plans.yearly];
 
-/** Fraction saved per student by paying yearly instead of three terms (65 vs 75 → 0.133). */
 export function yearlySaving(): number {
   return 1 - plans.yearly.pricePerStudent / (plans.term.pricePerStudent * TERMS_PER_YEAR);
 }
 
-/** Cost of a full academic year on each plan for a given number of students. */
 export function annualCost(students: number): Record<PlanId, number> {
   return {
     term: students * plans.term.pricePerStudent * TERMS_PER_YEAR,

@@ -17,10 +17,6 @@ interface MobileNavProps {
   className?: string;
 }
 
-/**
- * Slide-in menu for screens below `lg`. Every link is wrapped in SheetClose, so choosing one
- * closes the menu and Radix returns focus to the menu button.
- */
 export function MobileNav({ pathname, open, onOpenChange, className }: MobileNavProps) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -73,7 +69,6 @@ export function MobileNav({ pathname, open, onOpenChange, className }: MobileNav
 
           <div className="mt-auto flex flex-col gap-1 text-body-sm text-on-dark">
             <p className="font-bold text-white">Talk to our onboarding team</p>
-            {/* TODO(copy): turn into tel:/WhatsApp links once the real numbers are confirmed. */}
             <p>
               Call or WhatsApp {siteConfig.contact.phone} · {siteConfig.contact.hours}
             </p>

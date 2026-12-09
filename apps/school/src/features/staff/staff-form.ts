@@ -1,7 +1,5 @@
 import { isGhanaPhone } from "@/lib/phone";
 
-/** Add staff (05/05), its edit mode, and the staff list's filters (05/04). */
-
 export const TITLES = ["Mr.", "Mrs.", "Ms.", "Miss", "Dr.", "Rev.", "Prof."] as const;
 
 export const CONTRACTS = [
@@ -62,7 +60,6 @@ export function staffQuery(filters: StaffFilters) {
   };
 }
 
-/** The status a row shows: someone invited but not yet signed in reads "Invited". */
 export function rowStatus(row: {
   status: string;
   status_label: string;
@@ -133,10 +130,6 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const GHANA_CARD = /^GHA-?\d{9}-?\d$/i;
 const SSNIT = /^[A-Za-z]\d{12}$/;
 
-/**
- * The API's checks. A masked Ghana Card or SSNIT number (shown to readers who can't edit
- * staff) is never sent back, so it isn't checked.
- */
 export function validateStaff(values: StaffValues, options: { invite: boolean }): FormErrors {
   const errors: FormErrors = {};
   if (!values.first_name.trim()) errors.first_name = "Enter the first name.";
@@ -185,7 +178,6 @@ function teachingInput(teaching: TeachingRow[]) {
     .map((row) => ({ subject: row.subject, classes: row.classes }));
 }
 
-/** POST staff/. No role means no sign-in account (and no invitation). */
 export function addStaffInput(
   values: StaffValues,
   access: AccessValues,
@@ -207,7 +199,6 @@ export function addStaffInput(
   return body;
 }
 
-/** PATCH staff/<id>/: what changed; masked ID numbers are left out. */
 export function updateStaffInput(
   values: StaffValues,
   base: StaffValues,
@@ -232,7 +223,6 @@ export function updateStaffInput(
   return changes;
 }
 
-/** Classes a subject can be taught in: those at the subject's grade levels. */
 export function classesForSubject<T extends { level: string }>(
   classes: T[],
   levels: { name: string }[],

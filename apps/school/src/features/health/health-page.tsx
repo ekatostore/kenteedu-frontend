@@ -46,7 +46,6 @@ function useQueryState() {
   return { params, change };
 }
 
-/** A student's visits, for their profile. */
 export function StudentVisits({ studentId, name }: { studentId: string; name: string }) {
   const visits = useVisits({ student: studentId });
   return (
@@ -379,7 +378,6 @@ function Health() {
   );
 }
 
-/** Health (/health): sick-bay visits and health alerts; families see shared visits. */
 export function HealthPage() {
   return (
     <RequiresAccess module="health">

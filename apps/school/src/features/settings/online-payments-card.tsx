@@ -206,7 +206,6 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-/** The Mobile Money & cards card's body (09/12): where parents' payments settle. */
 export function OnlinePaymentsBody({
   payments,
   onNotice,
@@ -352,7 +351,6 @@ export function OnlinePaymentsBody({
   );
 }
 
-/** The card's badge. */
 export function OnlinePaymentsBadge({ payments }: { payments: Payments }) {
   const state = onlineState(payments);
   if (state === "on") return <Badge tone="success">Parents can pay</Badge>;

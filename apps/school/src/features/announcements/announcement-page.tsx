@@ -15,10 +15,6 @@ import { RequiresAccess } from "@/features/shell/status-pages";
 import { useAnnouncement, useMarkAnnouncementRead, type Announcement } from "./api";
 import { Post, RemoveDialog } from "./announcements-page";
 
-/**
- * One announcement, on its own page: where the bell and notification emails link to
- * (/announcements/<id>). Opening it marks it read.
- */
 export function AnnouncementPage({ id }: { id: string }) {
   const { can, account } = useSession();
   const router = useRouter();

@@ -2,7 +2,6 @@ import type { DatabaseStatus, SchoolStatus } from "./api";
 
 type Tone = "accent" | "info" | "success" | "danger" | "neutral" | "warning" | "brand";
 
-/** Status badges on 02/03 and 02/06. */
 export const SCHOOL_TONES: Record<SchoolStatus, Tone> = {
   draft: "neutral",
   provisioning: "warning",
@@ -23,7 +22,6 @@ export const DATABASE_TONES: Record<DatabaseStatus, Tone> = {
   restoring: "warning",
 };
 
-/** The Status filter on 02/03, in the order a person thinks of them. */
 export const STATUS_FILTERS: { value: string; label: string }[] = [
   { value: "", label: "All" },
   { value: "active", label: "Active" },
@@ -55,12 +53,10 @@ export const REGIONS = [
   "Western North",
 ] as const;
 
-/** A school still being set up has no working database yet: its page is the setup screen. */
 export function isSettingUp(status: SchoolStatus): boolean {
   return status === "provisioning" || status === "failed";
 }
 
-/** The plan badge from a label: "Yearly plan" → green "Yearly", "Term plan" → gold "Term". */
 export function planBadge(label: string | null): { label: string; tone: Tone } | null {
   if (!label) return null;
   const short = label.replace(/ plan$/i, "");

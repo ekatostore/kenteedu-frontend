@@ -1,7 +1,5 @@
 import type { Level, SchoolClass } from "./api";
 
-/** Classes & sections (06/02), Add class / section (06/10), class detail (06/09). */
-
 export interface ClassFilters {
   group: string;
   q: string;
@@ -24,11 +22,6 @@ export interface LevelGroup {
   classes: SchoolClass[];
 }
 
-/**
- * The levels to show, in school order, each with its classes from the (filtered) list. A
- * search shows only levels with a match; otherwise empty levels show too, so sections can be
- * added to them.
- */
 export function levelGroups(
   levels: Level[],
   classes: SchoolClass[],
@@ -44,7 +37,6 @@ export function levelGroups(
     .filter((group) => !filters.q.trim() || group.classes.length > 0);
 }
 
-/** The groups that have levels, for the chips ("All levels", "Kindergarten", …). */
 export function groupChips(levels: Level[]): { value: string; label: string }[] {
   const seen = new Map<string, string>();
   for (const level of [...levels].sort((a, b) => a.position - b.position)) {
@@ -56,7 +48,6 @@ export function groupChips(levels: Level[]): { value: string; label: string }[] 
   ];
 }
 
-/** How full a class is: the bar on each card, red once it's full. */
 export function fill(enrolled: number, capacity: number): { percent: number; full: boolean } {
   if (capacity <= 0) return { percent: 0, full: enrolled > 0 };
   return {
@@ -65,7 +56,6 @@ export function fill(enrolled: number, capacity: number): { percent: number; ful
   };
 }
 
-/** "JHS 1C" for one- or two-letter sections, "SHS 1 Science" for longer ones (the API's name). */
 export function className(level: string, section: string): string {
   const clean = section.trim();
   if (!clean) return level;
@@ -95,7 +85,6 @@ export function validateClass(values: ClassValues): ClassErrors {
   return errors;
 }
 
-/** POST classes/ (with copy_from) or PATCH classes/<id>/. */
 export function classBody(values: ClassValues, copyFrom: string | null, editing: boolean) {
   return {
     ...(editing ? {} : { level: values.level }),
@@ -125,7 +114,6 @@ export function validateLevel(values: LevelValues): Partial<Record<keyof LevelVa
   return errors;
 }
 
-/** "A, B" → ["A", "B"]: the sections a new level starts with. */
 export function sectionList(text: string): string[] {
   const seen = new Set<string>();
   return text
@@ -134,7 +122,6 @@ export function sectionList(text: string): string[] {
     .filter((item) => item && !seen.has(item) && (seen.add(item), true));
 }
 
-/** A teacher's part in a class on "My classes": "Class teacher · Mathematics, Science". */
 export function myRole(mine: { class_teacher: boolean; subjects: string[] } | undefined): string {
   if (!mine) return "";
   return [mine.class_teacher ? "Class teacher" : "", mine.subjects.join(", ")]

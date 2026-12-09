@@ -157,8 +157,6 @@ function ClassesList() {
   const canEdit = can("classes", "edit");
   const canDelete = can("classes", "delete");
   const canPromote = can("students", "edit") && account.role.data_scope === "all";
-  // Teachers get "My classes": only the classes they lead or teach in (the API sends no
-  // others), with their part in each.
   const teaching = account.role.data_scope === "own_classes";
   const levelList = levels.data?.levels ?? [];
   const list = classes.data?.results ?? [];
@@ -333,7 +331,6 @@ function ClassesList() {
   );
 }
 
-/** Classes & sections (06/02). */
 export function ClassesPage() {
   return (
     <RequiresAccess module="classes">

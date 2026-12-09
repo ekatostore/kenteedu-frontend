@@ -11,7 +11,6 @@ import { notApprovedLine, remarksLine, score } from "./report-cards";
 const th = "px-3 py-3 font-bold";
 const td = "px-3 py-3 align-middle text-body-sm";
 
-/** A class's Results tab (06/09): this term's averages and positions from the report cards. */
 export function ClassResults({ classId }: { classId: string }) {
   const list = useClassCards(classId);
   if (list.isPending) return <Skeleton className="h-64 rounded-2xl" />;

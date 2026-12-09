@@ -10,8 +10,6 @@ import { useState } from "react";
 import { useAuditLog } from "@/features/settings/extras-api";
 import { stamp } from "@/lib/format";
 
-/** The staff profile's Activity tab: what this person did in the app, from the audit log
- * (people who can see the audit log only). */
 export function StaffActivity({ accountId, name }: { accountId: string; name: string }) {
   const [page, setPage] = useState(1);
   const events = useAuditLog({ who: accountId, page: String(page) });

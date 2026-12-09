@@ -338,7 +338,6 @@ function Notifications() {
   );
 }
 
-/** Notifications centre (07/03): everyone has one. */
 export function NotificationsPage() {
   return <Notifications />;
 }

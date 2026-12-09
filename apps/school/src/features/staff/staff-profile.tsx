@@ -109,8 +109,6 @@ function Details({ rows }: { rows: { label: string; value: string }[] }) {
   );
 }
 
-// --- create a sign-in account ------------------------------------------------------------------
-
 function AccountForm({
   member,
   onDone,
@@ -196,8 +194,6 @@ function AccountForm({
     </form>
   );
 }
-
-// --- the profile ---------------------------------------------------------------------------------
 
 function Header({
   member,
@@ -492,7 +488,6 @@ function Profile({ id }: { id: string }) {
   const [creating, setCreating] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const { can } = useSession();
-  // Staff files: the people who keep personnel records (they can edit staff).
   const tabs = TABS.filter(
     (item) =>
       (item.key !== "documents" || (can("documents") && can("staff", "edit"))) &&
@@ -661,7 +656,6 @@ function Profile({ id }: { id: string }) {
   );
 }
 
-/** Staff profile (05/10). */
 export function StaffProfilePage({ id }: { id: string }) {
   return (
     <RequiresAccess module="staff">

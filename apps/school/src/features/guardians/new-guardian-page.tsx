@@ -159,7 +159,6 @@ function AddGuardianForm() {
   );
 }
 
-/** Add parent / guardian (05/11). */
 export function NewGuardianPage() {
   return (
     <>

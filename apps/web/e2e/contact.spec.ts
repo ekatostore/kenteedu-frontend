@@ -17,7 +17,6 @@ test.describe("contact", () => {
     await page
       .getByRole("textbox", { name: "Message" })
       .fill("How does billing work for two campuses?");
-    // The form ignores anything sent faster than a person could type it.
     await page.waitForTimeout(3_100);
     await page.getByRole("button", { name: "Send message" }).click();
 

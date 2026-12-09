@@ -9,7 +9,6 @@ import { brandQueryKey } from "@/features/school/api";
 import { modulesSchema, profileSchema, setupKeys } from "@/features/setup/api";
 import { api } from "@/lib/api";
 
-/** Settings (09/01–04, 11): backend apps/school/views.py and apps/access/views.py. */
 const SETTINGS = "v1/settings";
 
 const text = z
@@ -28,8 +27,6 @@ export const settingsKeys = {
   catalogue: ["school", "settings", "roles", "catalogue"] as const,
 };
 
-// --- General (09/02) --------------------------------------------------------------------------
-
 export function useGeneral() {
   return useQuery({
     queryKey: settingsKeys.general,
@@ -44,15 +41,12 @@ export function useSaveGeneral() {
       api.patch(`${SETTINGS}/general/`, changes, { schema: profileSchema }),
     onSuccess: (saved) => {
       client.setQueryData(settingsKeys.general, saved);
-      // The name and logo show in the sidebar and on the sign-in pages.
       void client.invalidateQueries({ queryKey: brandQueryKey });
       void client.invalidateQueries({ queryKey: meQueryKey });
       void client.invalidateQueries({ queryKey: setupKeys.profile });
     },
   });
 }
-
-// --- Modules (09/01) --------------------------------------------------------------------------
 
 export function useModules() {
   return useQuery({
@@ -68,15 +62,12 @@ export function useSaveModules() {
       api.put(`${SETTINGS}/modules/`, { enabled }, { schema: modulesSchema }),
     onSuccess: (saved) => {
       client.setQueryData(settingsKeys.modules, saved);
-      // Menus, permissions and the roles' "module off" all follow the change.
       void client.invalidateQueries({ queryKey: meQueryKey });
       void client.invalidateQueries({ queryKey: settingsKeys.roles });
       void client.invalidateQueries({ queryKey: setupKeys.modules });
     },
   });
 }
-
-// --- Users (09/03) ----------------------------------------------------------------------------
 
 export const userSchema = z.object({
   id: z.string(),
@@ -125,7 +116,6 @@ export function useUserStats() {
   });
 }
 
-/** After any change to people: the list, the figures and the roles' user counts. */
 function useRefreshUsers() {
   const client = useQueryClient();
   return () => {
@@ -224,8 +214,6 @@ export function useBulkUserAction() {
   });
 }
 
-// --- Roles & permissions (09/04) ----------------------------------------------------------------
-
 export const roleSchema = z.object({
   key: z.string(),
   name: z.string(),
@@ -238,7 +226,6 @@ export const roleSchema = z.object({
   is_system: z.boolean(),
   is_protected: z.boolean(),
   requires_two_step: z.boolean().default(false),
-  /** KenteEdu requires two-step for this role at every school (G4): the switch stays on. */
   two_step_forced: z.boolean().default(false),
   permissions: z.record(z.string(), z.array(z.string())),
   users: z.number().default(0),
@@ -281,7 +268,6 @@ export function useCatalogue() {
   });
 }
 
-/** Saving a role changes what people with it can do, so the session is refreshed too. */
 function useRefreshRoles() {
   const client = useQueryClient();
   return () => {

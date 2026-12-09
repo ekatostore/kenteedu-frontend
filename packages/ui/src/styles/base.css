@@ -1,14 +1,3 @@
-/*
- * Shared base styles for every app: the on-dark variant, element defaults (fonts, focus ring,
- * selection), reduced motion, brand utilities, the kente weave and the native select.
- * Import after Tailwind and tokens.css:
- *
- *   @import "tailwindcss";
- *   @import "@repo/ui/styles/tokens.css";
- *   @import "@repo/ui/styles/base.css";
- *   @source "<path to>/packages/ui/src";
- */
-/* Style elements placed on a dark surface: <section data-surface="dark">…</section> */
 @custom-variant on-dark (&:where([data-surface="dark"], [data-surface="dark"] *));
 
 @layer base {
@@ -16,7 +5,6 @@
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    /* Keep anchored headings clear of the sticky header. */
     scroll-padding-top: 6rem;
   }
 
@@ -44,11 +32,6 @@
     text-wrap: balance;
   }
 
-  /*
-   * Use lining figures (no numbers dipping below the line) in headings and display numbers,
-   * whatever the display font draws by default. Setting --tw-numeric-figure as well
-   * keeps them lining when a tabular-nums utility is added.
-   */
   h1,
   h2,
   h3,
@@ -57,7 +40,6 @@
     font-variant-numeric: lining-nums;
   }
 
-  /* Interface text uses --font-sans; running text (body, paragraphs) uses --font-body. */
   button,
   input,
   select,
@@ -80,10 +62,6 @@
     text-wrap: pretty;
   }
 
-  /*
-   * Grid items default to min-width: auto, so on phones (one implicit column) a wide table
-   * inside a grid item stretched the whole page sideways instead of scrolling in its own box.
-   */
   .grid > * {
     min-width: 0;
   }
@@ -97,10 +75,6 @@
     color: var(--color-ink);
   }
 
-  /*
-   * One focus style everywhere: a 3px ring that passes WCAG's 3:1 non-text contrast.
-   * Green on light surfaces; gold on dark surfaces (green on brand green is too faint).
-   */
   :focus-visible {
     outline: 3px solid var(--color-success);
     outline-offset: 2px;
@@ -112,7 +86,6 @@
   }
 }
 
-/* Respect the user's reduced-motion setting everywhere, including third-party CSS. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -124,8 +97,6 @@
   }
 }
 
-/* ── Brand utilities ───────────────────────────────────────────────────── */
-
 @utility bg-kente {
   background-image: var(--kente-pattern);
 }
@@ -134,7 +105,6 @@
   background-image: var(--kente-pattern-alt);
 }
 
-/* Page container: 1200px max, 20px side padding on phones, 32px from md. */
 @utility container-page {
   width: 100%;
   max-width: 75rem;
@@ -146,7 +116,6 @@
   }
 }
 
-/* Vertical rhythm for marketing sections: 64px on phones, 96px from md. */
 @utility py-section {
   padding-block: 4rem;
 
@@ -155,10 +124,6 @@
   }
 }
 
-/*
- * Scrolls, but draws no scrollbar: the sidebar and tab strips. Touch, trackpads, the mouse
- * wheel (sidebar) and the keyboard still scroll; tab strips show which tab is chosen.
- */
 @utility scrollbar-none {
   scrollbar-width: none;
 
@@ -167,13 +132,6 @@
   }
 }
 
-/*
- * The row of tabs under a page title (Settings, Fees, Exams, a student's profile…). Scrolls
- * sideways on phones without a scrollbar. The grey rule under the tabs is an inset shadow,
- * not a border, so the chosen tab's 2px underline can sit on it without the strip also
- * scrolling up and down (which drew a tiny vertical scrollbar with arrows on Windows).
- * position: relative keeps screen-reader-only text inside the strip (see below).
- */
 @utility tab-strip {
   position: relative;
   overflow-x: auto;
@@ -186,10 +144,6 @@
   }
 }
 
-/*
- * Hover/press tint that animates opacity only (no colour transitions).
- * Override the tint per variant with --tint, e.g. [--tint:rgb(255_255_255/0.1)].
- */
 @utility hover-tint {
   position: relative;
   isolation: isolate;
@@ -217,12 +171,6 @@
   }
 }
 
-/*
- * Kente weave: the stripe pattern drifts sideways as the page scrolls (packages/ui
- * kente-stripe.tsx). Pure CSS on a scroll timeline, so it runs off the main thread and needs
- * no JavaScript; browsers without scroll timelines simply show a still stripe.
- * The inner layer is 6rem wider on each side, so ±3rem never shows an edge.
- */
 @keyframes kente-weave {
   from {
     transform: translateX(-3rem);
@@ -239,34 +187,25 @@
       animation-timeline: scroll(root block);
     }
 
-    /* Alternate stripes weave the other way. */
     [data-kente-weave="alt"] {
       animation-direction: reverse;
     }
   }
 }
 
-/* ── Native select (packages/ui native-select.tsx) ───────────────────── */
-
 @layer components {
   [data-slot="native-select"] select {
     appearance: none;
   }
 
-  /* "Choose…" placeholder still selected: show it like an input placeholder. */
   [data-slot="native-select"] select:has(> option[value=""]:checked) {
     color: var(--color-muted);
   }
 
-  /* Options keep the normal text colour (Windows and Linux draw the list with it). */
   [data-slot="native-select"] option {
     color: var(--color-ink);
   }
 
-  /*
-   * Customizable select (Chrome and Edge 135+): style the open list as well. Only with a
-   * mouse or trackpad — on touch screens the phone's own picker is easier to use.
-   */
   @supports (appearance: base-select) {
     @media (pointer: fine) {
       [data-slot="native-select"] select,
@@ -274,7 +213,6 @@
         appearance: base-select;
       }
 
-      /* We draw our own chevron. */
       [data-slot="native-select"] select::picker-icon {
         display: none;
       }
@@ -313,7 +251,7 @@
         display: flex;
         align-items: center;
         gap: 0.75rem;
-        min-block-size: 2.75rem; /* 44px touch target */
+        min-block-size: 2.75rem;
         padding: 0.5rem 0.75rem;
         border-radius: var(--radius-md);
         font: inherit;
@@ -333,7 +271,6 @@
         font-weight: 700;
       }
 
-      /* Tick on the right of the chosen option. */
       [data-slot="native-select"] option::checkmark {
         order: 1;
         margin-inline-start: auto;
@@ -341,12 +278,10 @@
         font-weight: 700;
       }
 
-      /* The "Choose…" placeholder belongs in the closed field, not in the list. */
       [data-slot="native-select"] option[value=""]:disabled {
         display: none;
       }
 
-      /* An optional field's "Choose one" option clears the answer: keep it, but quieter. */
       [data-slot="native-select"] option[value=""]:not(:disabled, :checked) {
         color: var(--color-muted);
       }

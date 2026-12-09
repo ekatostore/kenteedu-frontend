@@ -1,11 +1,8 @@
 import type { Report, Sheet, SheetRow } from "./api";
 
-/** Take attendance (06/05) and attendance reports (06/13). */
-
 export const STATUS_KEYS = ["present", "absent", "late", "excused"] as const;
 export type StatusKey = (typeof STATUS_KEYS)[number];
 
-/** The chosen button's colours, and the summary tiles' (06/05). */
 export const STATUS_STYLE: Record<StatusKey, { on: string; tile: string }> = {
   present: { on: "bg-success text-white", tile: "bg-success-soft text-success-ink" },
   absent: { on: "bg-danger text-white", tile: "bg-danger-soft text-danger-ink" },
@@ -18,7 +15,6 @@ export const SESSION_SETTINGS = [
   { value: "morning_afternoon", label: "Morning and afternoon registers" },
 ] as const;
 
-/** Today in Ghana (GMT all year), as the API's dates: "2026-11-23". */
 export function todayIso(now = new Date()): string {
   return now.toISOString().slice(0, 10);
 }
@@ -65,7 +61,6 @@ export const marksFrom = (rows: SheetRow[]): Record<string, Mark> =>
     ]),
   );
 
-/** The summary tiles, from what's on screen (not yet saved). */
 export function countMarks(marks: Record<string, Mark>) {
   const counts = { present: 0, absent: 0, late: 0, excused: 0, unmarked: 0 };
   for (const mark of Object.values(marks)) {
@@ -75,7 +70,6 @@ export function countMarks(marks: Record<string, Mark>) {
   return counts;
 }
 
-/** "Mark all present": students without a mark become Present; others keep theirs. */
 export function allPresent(marks: Record<string, Mark>): Record<string, Mark> {
   return Object.fromEntries(
     Object.entries(marks).map(([id, mark]) => [
@@ -85,7 +79,6 @@ export function allPresent(marks: Record<string, Mark>): Record<string, Mark> {
   );
 }
 
-/** PUT register/: marked students only (a draft can leave some unmarked). */
 export function marksBody(rows: SheetRow[], marks: Record<string, Mark>) {
   return rows.flatMap((row) => {
     const mark = marks[row.student.id];
@@ -104,7 +97,6 @@ export function hasChanges(rows: SheetRow[], marks: Record<string, Mark>): boole
   });
 }
 
-/** "JHS 2B · Morning register · Monday 23 November 2026" pieces, decided by the page. */
 export function registerState(
   sheet: Pick<Sheet, "register" | "problem">,
 ): "closed" | "submitted" | "draft" | "new" {
@@ -114,7 +106,6 @@ export function registerState(
   return "new";
 }
 
-/** "34 present, 1 absent" for screen readers and messages. */
 export function savedMessage(submit: boolean, sms: number | undefined, resubmit: boolean): string {
   if (!submit) return "Draft saved. Submit the register when every student is marked.";
   const base = resubmit ? "Changes saved." : "Register submitted.";
@@ -122,7 +113,6 @@ export function savedMessage(submit: boolean, sms: number | undefined, resubmit:
   return `${base} ${sms === 1 ? "1 guardian is" : `${sms} guardians are`} being texted.`;
 }
 
-/** Green at or above the target, gold below it, red below the follow-up line. */
 export function rateTone(
   rate: number | null,
   target: number,
@@ -176,7 +166,6 @@ export function reportSearch(filters: ReportFilters): string {
   return query ? `?${query}` : "";
 }
 
-/** The API's query; a custom period waits for both dates. */
 export function reportQuery(filters: ReportFilters): Record<string, string | undefined> {
   const custom = filters.period === "custom";
   const ready = custom && filters.start && filters.end && filters.start <= filters.end;
@@ -189,15 +178,11 @@ export function reportQuery(filters: ReportFilters): Record<string, string | und
   };
 }
 
-/** "Mostly Mondays", or a plain caption when nobody was late. */
 export function lateCaption(report: Pick<Report, "late" | "late_peak_day">): string {
   if (report.late === 0 || !report.late_peak_day) return "Nobody late";
   return `Mostly ${report.late_peak_day}s`;
 }
 
-// --- class teachers and stand-ins -----------------------------------------------------------
-
-/** The Class picker: an admin sees whose class it is ("JHS 1A · Kofi Mensah"). */
 export function classOption(item: {
   name: string;
   is_class_teacher: boolean;
@@ -209,7 +194,6 @@ export function classOption(item: {
     : `${item.name} · no class teacher`;
 }
 
-/** Shown above a register opened by someone who isn't the class's class teacher. */
 export function standInText(
   isClassTeacher: boolean,
   classTeacher: string | null | undefined,
@@ -217,7 +201,6 @@ export function standInText(
 ): string | null {
   if (isClassTeacher) return null;
   if (takenBy) {
-    // Correcting a register someone already took: it stays theirs.
     return `This register was taken by ${takenBy}. Your changes are saved to it.`;
   }
   if (classTeacher) {

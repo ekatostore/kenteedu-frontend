@@ -224,7 +224,6 @@ function ProvisioningView({ id }: { id: string }) {
   const name = school.data?.name;
   const status = run.data?.status;
 
-  // When the job ends, the school's status and database have changed too.
   useEffect(() => {
     if (status === "succeeded" || status === "failed") {
       void client.invalidateQueries({ queryKey: schoolKeys.school(id) });
@@ -312,7 +311,6 @@ function ProvisioningView({ id }: { id: string }) {
   );
 }
 
-/** Screen 02/05: a new school's database being set up, step by step. */
 export function ProvisioningPage({ id }: { id: string }) {
   return (
     <RequiresPermission permission="schools.view" title="Setting up a school">

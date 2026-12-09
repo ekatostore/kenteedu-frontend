@@ -44,7 +44,6 @@ function PanelRow({ label, value }: { label: string; value: ReactNode }) {
   );
 }
 
-/** 03/09's left panel: who it's for and, for the school's first admins, the plan. */
 function InvitationPanel({
   invitation,
   schoolName,
@@ -300,7 +299,6 @@ function InvitationContent({ token }: { token: string }) {
   return <AcceptForm token={token} invitation={invitation.data} />;
 }
 
-/** Screen 03/09: the link from an invitation email or text (/accept-invitation?token=…). */
 export function AcceptInvitationPage() {
   const params = useSearchParams();
   const token = params.get("token") ?? "";

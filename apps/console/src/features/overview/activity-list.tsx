@@ -35,7 +35,6 @@ function iconFor(activity: Activity): { Icon: LucideIcon; tone: string } {
   }
 }
 
-/** Recent platform activity (02/02): the latest audit events. */
 export function ActivityList({ items }: { items: Activity[] }) {
   return (
     <ul className="flex flex-col">

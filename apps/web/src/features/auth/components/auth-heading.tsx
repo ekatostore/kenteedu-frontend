@@ -5,14 +5,9 @@ import { useEffect, useRef, type ReactNode } from "react";
 export interface AuthHeadingProps {
   title: ReactNode;
   lead?: ReactNode;
-  /**
-   * Move focus to the heading when it appears. Only after the person has done something
-   * (so a fresh page load keeps focus at the top, where screen readers expect it).
-   */
   focusOnMount?: boolean;
 }
 
-/** The single h1 of each sign-in screen. */
 export function AuthHeading({ title, lead, focusOnMount = false }: AuthHeadingProps) {
   const ref = useRef<HTMLHeadingElement>(null);
 
@@ -30,7 +25,6 @@ export function AuthHeading({ title, lead, focusOnMount = false }: AuthHeadingPr
   );
 }
 
-/** "or" between two ways of signing in. */
 export function OrDivider() {
   return (
     <p className="flex items-center gap-3 text-caption font-semibold text-muted uppercase before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">

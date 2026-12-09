@@ -59,7 +59,6 @@ const ges: ScaleValues = {
 describe("academic setup", () => {
   it("describes years and terms", () => {
     const current = year("2026/2027", "2026-09-08", "current");
-    // Month names follow the browser's locale data ("Sep" or "Sept").
     expect(yearDates(current)).toMatch(/^8 Sept? 2026 – 23 Jul 2027$/);
     expect(termDates({ starts_on: "2027-01-12", ends_on: "2027-04-02" })).toBe("12 Jan – 2 Apr");
     expect(termState({ starts_on: "2026-09-08", ends_on: "2026-12-18" }, "2026-11-29")).toBe("now");

@@ -10,10 +10,6 @@ import { SessionProvider, useMe } from "@/features/auth/session";
 
 import { ConsoleShell } from "./console-shell";
 
-/**
- * Everything after sign-in: checks the session first, then shows the console. When nobody
- * is signed in, the query client sends the browser to /sign-in (lib/providers.tsx).
- */
 export function ConsoleGate({ children }: { children: ReactNode }) {
   const me = useMe();
   const signedOut = me.isError && isSessionEnded(me.error);

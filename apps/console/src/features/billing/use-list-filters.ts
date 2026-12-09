@@ -7,7 +7,6 @@ import { useSearchBox } from "@/lib/use-search-box";
 import type { ListFilters } from "./api";
 import { listFiltersFrom, listSearch } from "./filters";
 
-/** A billing list's filters, kept in the address, with a search box that follows them. */
 export function useListFilters() {
   const router = useRouter();
   const pathname = usePathname();

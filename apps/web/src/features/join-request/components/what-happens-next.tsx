@@ -8,7 +8,6 @@ const steps = [
   { title: "Your admin is invited", body: "They finish setup in about 10 minutes." },
 ];
 
-/** Sidebar next to the form (below it on phones). */
 export function WhatHappensNext() {
   return (
     <div className="flex flex-col gap-4.5">
@@ -51,7 +50,6 @@ export function WhatHappensNext() {
         <p className="text-body-sm text-muted">
           Call or WhatsApp our onboarding team, {siteConfig.contact.hours}.
         </p>
-        {/* TODO(copy): real onboarding phone number and email, as tel: and mailto: links. */}
         <p className="font-display text-display-md">{siteConfig.contact.phone}</p>
         <p className="text-body-sm text-muted">{siteConfig.contact.email}</p>
       </section>

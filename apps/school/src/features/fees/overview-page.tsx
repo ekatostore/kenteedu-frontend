@@ -312,7 +312,6 @@ function Overview() {
   );
 }
 
-/** Fees overview (08/01). */
 export function FeesOverviewPage() {
   const { account, can } = useSession();
   const [reminding, setReminding] = useState(false);

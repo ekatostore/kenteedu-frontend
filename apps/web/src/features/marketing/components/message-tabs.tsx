@@ -20,10 +20,6 @@ function subscribe(onChange: () => void) {
   return () => query.removeEventListener("change", onChange);
 }
 
-/**
- * Message types beside the phone. Wide screens: a timeline of one parent's day (Up/Down arrows
- * move between messages). Phones: chips that scroll sideways (Left/Right arrows).
- */
 export function MessageTabs({
   items,
   label,
@@ -33,7 +29,6 @@ export function MessageTabs({
 }: {
   items: readonly MessageTabItem[];
   label: string;
-  /** Shown above the timeline, e.g. "One parent's Monday". */
   dayLabel: string;
   intro: ReactNode;
   footer: ReactNode;
@@ -82,9 +77,7 @@ export function MessageTabs({
         </div>
       </div>
 
-      {/* Phones: right after the chips. Wide screens: right column, spanning both rows. */}
       <div className="relative lg:col-start-2 lg:row-span-2 lg:row-start-1">
-        {/* Soft light behind the phones */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-1/2 left-1/2 size-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-3xl"

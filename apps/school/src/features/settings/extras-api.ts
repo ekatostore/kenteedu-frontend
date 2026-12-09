@@ -6,10 +6,6 @@ import { z } from "zod";
 
 import { api } from "@/lib/api";
 
-/**
- * Settings → Audit log (09/05), Recycle bin (09/06) and Integrations (09/12). Backend:
- * apps/audit/school_views.py and apps/school/settings_views.py.
- */
 const SETTINGS = "v1/settings";
 
 const text = z
@@ -25,8 +21,6 @@ export const extrasKeys = {
   binList: (query: QueryParams) => ["school", "settings", "recycle-bin", "list", query] as const,
   integrations: ["school", "settings", "integrations"] as const,
 };
-
-// --- Audit log --------------------------------------------------------------------------------
 
 const auditEventSchema = z.object({
   id: z.number(),
@@ -80,8 +74,6 @@ export function useAuditPeople() {
 
 export const AUDIT_EXPORT_PATH = `${SETTINGS}/audit-log/export/`;
 
-// --- Recycle bin ------------------------------------------------------------------------------
-
 const binItemSchema = z.object({
   id: z.string(),
   type: z.string(),
@@ -129,7 +121,6 @@ export function useRecycleBin(query: QueryParams) {
   });
 }
 
-/** Restoring or deleting for good: the bin, and every list the items come back to. */
 export function useBinAction(kind: "restore" | "purge") {
   const client = useQueryClient();
   return useMutation({
@@ -153,14 +144,11 @@ export function useBinAction(kind: "restore" | "purge") {
       void client.invalidateQueries({ queryKey: extrasKeys.bin });
       void client.invalidateQueries({ queryKey: extrasKeys.audit });
       if (kind === "restore" && outcome.done.length > 0) {
-        // Classes, subjects, fees, announcements…: whatever came back shows up again.
         void client.invalidateQueries({ queryKey: ["school"] });
       }
     },
   });
 }
-
-// --- Integrations -----------------------------------------------------------------------------
 
 const settlementSchema = z.object({
   kind: z.string(),
@@ -252,8 +240,6 @@ export function useTestSms() {
     },
   });
 }
-
-// --- Where parents' online payments settle ------------------------------------------------------
 
 export type SettlementKind = "mobile_money" | "ghipss";
 

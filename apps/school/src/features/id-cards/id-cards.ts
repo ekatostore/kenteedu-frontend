@@ -1,5 +1,3 @@
-/** Student ID cards (05/12): the options, kept in the address. */
-
 export const LAYOUTS = [
   { value: "a4", label: "8 per A4 sheet" },
   { value: "card", label: "1 per page (card printer)" },
@@ -42,7 +40,6 @@ export function cardSearch(options: CardOptions): string {
   return query ? `?${query}` : "";
 }
 
-/** GET students/id-cards/ */
 export function cardQuery(options: CardOptions) {
   return {
     class: options.class,
@@ -52,13 +49,11 @@ export function cardQuery(options: CardOptions) {
   };
 }
 
-/** "JHS 2B · 38 cards · CR80 card size (85.6 × 54 mm)" */
 export function cardsLine(className: string, cards: number): string {
   const many = cards === 1 ? "1 card" : `${cards.toLocaleString("en-GH")} cards`;
   return [className, many, "CR80 card size (85.6 × 54 mm)"].filter(Boolean).join(" · ");
 }
 
-/** Pages the PDF will have: 8 cards a sheet or one a page, and twice that for both sides. */
 export function pageCount(cards: number, options: Pick<CardOptions, "layout" | "side">): number {
   const perSide = options.layout === "a4" ? Math.ceil(cards / 8) : cards;
   return options.side === "both" ? perSide * 2 : perSide;

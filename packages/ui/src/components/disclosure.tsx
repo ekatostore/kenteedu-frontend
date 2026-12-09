@@ -8,11 +8,6 @@ export interface DisclosureProps extends Omit<ComponentProps<"details">, "childr
   children: ReactNode;
 }
 
-/**
- * Expand/collapse built on native <details>. No JavaScript, the answer text stays in the HTML
- * (search engines and find-in-page can see it), and keyboard support comes for free.
- * Opening animates opacity/transform only; closing is instant.
- */
 export function Disclosure({ summary, children, className, ...props }: DisclosureProps) {
   return (
     <details

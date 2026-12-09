@@ -10,11 +10,6 @@ import { CheckItem } from "../components/check-item";
 import { SectionHeading } from "../components/section-heading";
 import { onboardingChecklist, onboardingSteps } from "../content/home";
 
-/**
- * "How onboarding works". Flat colours only (no gradients).
- * Wide screens: heading and the "have these ready" card on the left, the four steps as a
- * vertical timeline on the right. Phones: heading, steps, then the card.
- */
 export function OnboardingSteps() {
   const lastStep = onboardingSteps.length - 1;
 
@@ -35,7 +30,6 @@ export function OnboardingSteps() {
           />
         </div>
 
-        {/* Steps */}
         <Reveal
           as="ol"
           stagger
@@ -52,7 +46,6 @@ export function OnboardingSteps() {
                   index < lastStep && "pb-5",
                 )}
               >
-                {/* Line down to the next step's number */}
                 {index < lastStep && (
                   <span
                     aria-hidden="true"
@@ -94,7 +87,6 @@ export function OnboardingSteps() {
           })}
         </Reveal>
 
-        {/* What to have ready, and the two ways forward */}
         <div className="flex flex-col gap-6 rounded-3xl bg-surface p-6 text-ink sm:p-8 lg:col-start-1 lg:row-start-2 lg:self-start">
           <div className="flex flex-col gap-1.5">
             <h3 className="font-sans text-title">Have these ready for the call</h3>

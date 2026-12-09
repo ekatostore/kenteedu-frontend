@@ -277,8 +277,6 @@ function Report({ item, options }: { item: Newsletter; options: NewsletterOption
   );
 }
 
-/** One newsletter: the builder while it's a draft or scheduled, the report once it's out.
- * `id` empty: a new one. */
 export function NewsletterPage({ id = "" }: { id?: string }) {
   const options = useNewsletterOptions();
   const item = useNewsletter(id);

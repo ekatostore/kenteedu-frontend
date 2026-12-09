@@ -7,8 +7,6 @@ import { z } from "zod";
 import { dashboardKeys } from "@/features/dashboard/api";
 import { api } from "@/lib/api";
 
-/** Teachers & staff (05/04, 05/05, 05/10): backend apps/people/views.py. */
-
 const text = z
   .string()
   .nullish()
@@ -123,7 +121,6 @@ export function useStaffMember(id: string) {
   });
 }
 
-/** Departments need Academic setup (view); without it the form leaves the field out. */
 export function useDepartments(enabled: boolean) {
   return useQuery({
     queryKey: staffKeys.departments,

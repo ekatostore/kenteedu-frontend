@@ -61,7 +61,6 @@ export function staffLine(person: Person | null) {
   return person.phone ? `${person.full_name} · ${person.phone}` : person.full_name;
 }
 
-/** The hostels this person may grant exeats in and take the roll call for. */
 export function runnable(overview: HostelOverview): Hostel[] {
   return overview.hostels.filter(
     (hostel) => hostel.active && (overview.manages || hostel.on_staff),
@@ -106,8 +105,6 @@ function SearchBox({
     </form>
   );
 }
-
-// --- hostels --------------------------------------------------------------------------------
 
 function HostelCards({ overview }: { overview: HostelOverview }) {
   const office = overview.manages;
@@ -174,8 +171,6 @@ function HostelCards({ overview }: { overview: HostelOverview }) {
     </ul>
   );
 }
-
-// --- boarders -------------------------------------------------------------------------------
 
 export function BoarderTable({
   boarders,
@@ -359,8 +354,6 @@ function Boarders({ overview }: { overview: HostelOverview }) {
   );
 }
 
-// --- exeats ---------------------------------------------------------------------------------
-
 const SHOW_CHIPS = [
   { value: "current", label: "Current" },
   { value: "out", label: "Out now" },
@@ -451,8 +444,6 @@ function Exeats({ overview }: { overview: HostelOverview }) {
   );
 }
 
-// --- families -------------------------------------------------------------------------------
-
 function FamilyBoarding({ parent }: { parent: boolean }) {
   const stays = useMyBoarding(true);
   if (stays.isPending) return <Skeleton className="h-48 rounded-2xl" />;
@@ -536,8 +527,6 @@ function FamilyBoarding({ parent }: { parent: boolean }) {
     </ul>
   );
 }
-
-// --- the page -------------------------------------------------------------------------------
 
 function HostelHome() {
   const { account } = useSession();
@@ -652,8 +641,6 @@ function HostelHome() {
   );
 }
 
-/** Hostel (/hostel): the office's hostels, boarders and exeats; house staff see their
- * hostel; families their children's boarding. */
 export function HostelPage() {
   return (
     <RequiresAccess module="hostel">

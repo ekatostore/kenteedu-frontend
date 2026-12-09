@@ -1,11 +1,5 @@
 import { headers } from "next/headers";
 
-/**
- * Server code only (it reads the request's headers). The school behind this address, for the installed app's name and icon (P1). Asked of the
- * API from the server, the same way the browser's /api requests are forwarded (the API finds
- * the school from X-Forwarded-Host). Null when it can't be reached: the app then uses the
- * product's name.
- */
 export interface SchoolBrand {
   name: string;
   initial: string;

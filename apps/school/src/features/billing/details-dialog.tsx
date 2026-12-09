@@ -168,7 +168,6 @@ function DetailsForm({
   );
 }
 
-/** Edit billing details (09/07): who gets invoices and reminders, and how renewals are paid. */
 export function BillingDetailsDialog({
   open,
   details,

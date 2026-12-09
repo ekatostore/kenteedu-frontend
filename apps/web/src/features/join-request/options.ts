@@ -1,8 +1,3 @@
-/**
- * Answer options for the "Request to join" form. Values are stable ids sent to the API;
- * labels are what people see. TODO(copy): confirm the school types and visit areas.
- */
-
 interface Option<V extends string = string> {
   value: V;
   label: string;
@@ -11,7 +6,6 @@ interface Option<V extends string = string> {
 
 type Values<T extends readonly Option[]> = [T[number]["value"], ...T[number]["value"][]];
 
-/** The option values as a non-empty tuple, for z.enum(). */
 export function optionValues<T extends readonly Option[]>(options: T): Values<T> {
   return options.map((option) => option.value) as Values<T>;
 }
@@ -69,7 +63,6 @@ export const currentSystems = [
   { value: "nothing", label: "Nothing yet" },
 ] as const satisfies readonly Option[];
 
-// Relative labels on purpose: they never go out of date like "Term 2 (January 2027)".
 export const startTerms = [
   { value: "asap", label: "As soon as possible" },
   { value: "next-term", label: "Next term" },

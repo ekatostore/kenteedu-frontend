@@ -7,8 +7,6 @@ import { z } from "zod";
 import { studentRowSchema } from "@/features/students/api";
 import { api } from "@/lib/api";
 
-/** Parents & guardians (05/06, 05/11): backend apps/people/views.py. */
-
 const text = z
   .string()
   .nullish()
@@ -99,7 +97,6 @@ export function useInviteGuardians() {
   });
 }
 
-/** Link an existing guardian to one more student (from the guardians list). */
 export function useLinkToStudent() {
   const refresh = useRefreshGuardians();
   return useMutation({
@@ -109,7 +106,6 @@ export function useLinkToStudent() {
   });
 }
 
-/** Find active students to link (05/11 and "Link to a student"). */
 export function useStudentSearch(q: string) {
   return useQuery({
     queryKey: ["school", "guardians", "student-search", q] as const,

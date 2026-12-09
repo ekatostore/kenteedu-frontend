@@ -32,7 +32,7 @@ import { DevicesCard, PasswordCard, Section, TwoStepCard } from "./security-card
 const TABS = [
   { key: "profile", label: "Profile" },
   { key: "security", label: "Security" },
-  { key: "chat", label: "Chat" }, // C1: with the Messaging module
+  { key: "chat", label: "Chat" },
 ] as const;
 
 type Tab = (typeof TABS)[number]["key"];
@@ -73,7 +73,6 @@ function ProfileEditor({ account }: { account: Account }) {
 
   const dirty =
     JSON.stringify({ ...form, current_password: "" }) !== JSON.stringify(profileForm(base));
-  // Changed elsewhere (another tab) while nothing is being edited here.
   if (account !== base && !dirty) {
     setBase(account);
     setForm(profileForm(account));
@@ -238,7 +237,6 @@ function ProfileEditor({ account }: { account: Account }) {
   );
 }
 
-/** Screen 09/10: my details, and my account's security (password, two-step, devices). */
 export function ProfilePage() {
   const { account, can } = useSession();
   const params = useSearchParams();

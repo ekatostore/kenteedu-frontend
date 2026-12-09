@@ -35,7 +35,6 @@ import {
   type LevelValues,
 } from "./classes";
 
-/** "Add class / section" for a level, or "Edit <class>". */
 export type ClassTarget =
   { kind: "add"; level: string } | { kind: "edit"; schoolClass: SchoolClass };
 
@@ -61,7 +60,6 @@ function ClassForm({
   const staff = useStaffOptions();
   const { account } = useSession();
   const editing = target.kind === "edit" ? target.schoolClass : null;
-  // Multi-Campus: which campus the class is on (the switcher's, or the only one, to start).
   const campusChoices = account.campuses?.choices ?? [];
   const [campus, setCampus] = useState(
     () =>
@@ -453,7 +451,6 @@ export function LevelDialog({
   );
 }
 
-/** Delete a class or a whole grade level; the API refuses while either has students. */
 export type DeleteTarget =
   { kind: "class"; schoolClass: SchoolClass } | { kind: "level"; level: Level };
 

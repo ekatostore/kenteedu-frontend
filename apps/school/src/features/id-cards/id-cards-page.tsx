@@ -321,7 +321,6 @@ function IdCards() {
   );
 }
 
-/** Student ID cards: print preview (05/12). */
 export function IdCardsPage() {
   return (
     <>

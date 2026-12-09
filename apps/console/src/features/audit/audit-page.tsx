@@ -170,7 +170,6 @@ function AuditLog() {
               >
                 <option value="">Anyone</option>
                 <option value="system">System (automated jobs)</option>
-                {/* The API only filters by active members; search finds the others by name. */}
                 {team.data?.members
                   .filter((member) => member.is_active)
                   .map((member) => (
@@ -273,7 +272,6 @@ function AuditLog() {
   );
 }
 
-/** Screen 02/17. Only the Super Admin sees full IP addresses; others see 41.66.x.x. */
 export function AuditPage() {
   return (
     <RequiresPermission permission="audit.view" title="Platform audit log">

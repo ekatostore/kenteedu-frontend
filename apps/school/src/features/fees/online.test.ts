@@ -24,7 +24,7 @@ describe("paying online", () => {
 
   it("checks the amount like the API", () => {
     expect(amountProblem(options, "250")).toBe(null);
-    expect(amountProblem(options, "1377.50")).toBe(null); // the early price
+    expect(amountProblem(options, "1377.50")).toBe(null);
     expect(amountProblem(options, "abc")).toBe("Enter an amount in cedis, such as 250.00.");
     expect(amountProblem(options, "0")).toBe("Enter an amount in cedis, such as 250.00.");
     expect(amountProblem(options, "2000")).toBe("That’s more than the balance (GH₵ 1450.00).");

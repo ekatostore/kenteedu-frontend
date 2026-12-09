@@ -23,8 +23,6 @@ import {
   type AuthenticatorSetup,
 } from "./api";
 
-// --- SMS ---------------------------------------------------------------------------------------
-
 function SmsForm({ onDone }: { onDone: () => void }) {
   const start = useStartSms();
   const confirm = useConfirmSms();
@@ -33,7 +31,6 @@ function SmsForm({ onDone }: { onDone: () => void }) {
 
   const started = useRef(false);
   useEffect(() => {
-    // Send once when the dialog opens (not twice in development's strict mode).
     if (started.current) return;
     started.current = true;
     start.mutate();
@@ -104,8 +101,6 @@ export function SmsDialog({
   );
 }
 
-// --- authenticator app -------------------------------------------------------------------------
-
 function useQr(setup: AuthenticatorSetup | undefined) {
   const [qr, setQr] = useState<{ uri: string; image: string } | null>(null);
   useEffect(() => {
@@ -121,7 +116,6 @@ function useQr(setup: AuthenticatorSetup | undefined) {
   return qr && setup && qr.uri === setup.otpauth_uri ? qr.image : null;
 }
 
-/** Groups of four, so the key can be read out or typed: "JBSW Y3DP EHPK 3PXP". */
 export function spacedSecret(secret: string): string {
   return secret.replace(/(.{4})(?=.)/g, "$1 ");
 }
@@ -135,7 +129,6 @@ function AuthenticatorForm({ onDone }: { onDone: () => void }) {
 
   const started = useRef(false);
   useEffect(() => {
-    // A new secret once, when the dialog opens.
     if (started.current) return;
     started.current = true;
     start.mutate();
@@ -228,8 +221,6 @@ export function AuthenticatorDialog({
     </Dialog>
   );
 }
-
-// --- turn off ----------------------------------------------------------------------------------
 
 function DisableForm({ onDone }: { onDone: () => void }) {
   const disable = useDisableTwoStep();

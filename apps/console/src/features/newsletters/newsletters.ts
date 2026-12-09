@@ -1,5 +1,3 @@
-/** KenteEdu's newsletters to school admins: the form's values and who it goes to. Pure. */
-
 import type { Block } from "@repo/ui/newsletter";
 
 import type { Audience, Estimate, Newsletter } from "./api";
@@ -19,7 +17,6 @@ export const EMPTY_AUDIENCE: Audience = {
   official_email: false,
 };
 
-/** A new newsletter starts with a heading and some text, to every running school. */
 export function valuesFrom(item: Newsletter | null): Values {
   if (!item) {
     return {
@@ -52,7 +49,6 @@ export function saveBody(values: Values): Record<string, unknown> {
   };
 }
 
-/** Chosen schools, rather than schools by status and plan. */
 export function narrowed(audience: Audience): boolean {
   return audience.schools.length > 0;
 }
@@ -81,7 +77,6 @@ export function reachLine(estimate: Estimate | undefined): string {
   return `${parts.join(" · ")}.`;
 }
 
-/** The date or time a row shows in the list. */
 export function rowDate(row: {
   status: string;
   sent_at: string;
@@ -97,7 +92,6 @@ export function rowDate(row: {
   return { label: "Edited", value: row.updated_at };
 }
 
-/** "2026-12-10" and "08:30" for the date and time inputs, a day ahead at 08:00 by default. */
 export function defaultSchedule(now: Date): { date: string; time: string } {
   const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 8, 0);
   const pad = (n: number) => String(n).padStart(2, "0");

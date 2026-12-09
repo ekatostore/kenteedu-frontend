@@ -220,7 +220,6 @@ function BookForm({ book, onSaved }: { book: Book | null; onSaved: (book: Book) 
   );
 }
 
-/** Add a book (/library/books/new). */
 export function NewBookPage() {
   const router = useRouter();
   return (
@@ -307,7 +306,6 @@ function Copies({ book }: { book: Book }) {
   );
 }
 
-/** One book (/library/books/<id>): details, copies and who has them. */
 export function BookPage({ id }: { id: string }) {
   const router = useRouter();
   const params = useSearchParams();

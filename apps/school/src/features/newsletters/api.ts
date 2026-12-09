@@ -8,7 +8,6 @@ import { z } from "zod";
 import { api, apiRequest } from "@/lib/api";
 import { postForm } from "@/lib/upload";
 
-/** A school's newsletters to its families and staff: backend apps/newsletters/views.py. */
 const BASE = "v1/newsletters";
 
 const text = z
@@ -176,7 +175,6 @@ export function useNewsletter(id: string) {
     queryFn: ({ signal }) => api.get(`${BASE}/${id}/`, { schema: detailSchema, signal }),
     enabled: id !== "",
     retry: false,
-    // While it's going out, the figures fill in.
     refetchInterval: (query) => (query.state.data?.status === "sending" ? 3000 : false),
   });
 }

@@ -10,7 +10,6 @@ import { useState } from "react";
 import { signOut } from "@/features/auth/api";
 import { useSession } from "@/features/auth/session";
 
-/** Name and role in the top bar; opens to "Sign out". */
 export function UserMenu() {
   const { staff } = useSession();
   const router = useRouter();
@@ -22,7 +21,6 @@ export function UserMenu() {
     try {
       await signOut();
     } finally {
-      // Whatever the API said, nothing from this session stays in memory.
       client.clear();
       router.replace("/sign-in");
     }

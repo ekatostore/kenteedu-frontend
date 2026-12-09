@@ -16,13 +16,9 @@ interface GlobalErrorProps {
   reset: () => void;
 }
 
-/**
- * Last-resort screen when the root layout itself fails. It replaces <html>, so it can't rely
- * on the shell or any provider — keep it dependency-free.
- */
 export default function GlobalError({ error, reset }: GlobalErrorProps) {
   useEffect(() => {
-    Sentry.captureException(error); // off until NEXT_PUBLIC_SENTRY_DSN is set
+    Sentry.captureException(error);
     console.error(error);
   }, [error]);
 

@@ -45,9 +45,7 @@ const ICONS: Record<BlockType, LucideIcon> = {
 export interface BlockEditorProps {
   blocks: Block[];
   onChange: (blocks: Block[]) => void;
-  /** Pictures already uploaded, by id (for the thumbnails). */
   images: Record<string, NewsletterImage>;
-  /** Uploads a picture; resolves with it, or rejects with a message to show. */
   onUpload: (file: File) => Promise<NewsletterImage & { id: string }>;
   problems?: BlockProblems;
   disabled?: boolean;
@@ -315,7 +313,6 @@ function BlockFields({
   return <hr className="border-line" />;
 }
 
-/** The newsletter builder: stacked blocks with move, remove and add. */
 export function BlockEditor({
   blocks,
   onChange,

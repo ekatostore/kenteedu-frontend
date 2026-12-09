@@ -83,7 +83,7 @@ describe("SignInFlow — finding the school", () => {
 
     const results = await screen.findByRole("heading", { name: "1 school found" });
     await waitFor(() => expect(results).toHaveFocus());
-    expect(getSchool).not.toHaveBeenCalled(); // a name, not an address
+    expect(getSchool).not.toHaveBeenCalled();
 
     await user.click(screen.getByRole("button", { name: /Accra Grace Academy/ }));
     expect(
@@ -163,7 +163,6 @@ describe("SignInFlow — going to the school", () => {
       "Bookmark northbridge.localhost:3000 to go straight there next time.",
     );
 
-    // jsdom can't open another address: keep the click here, the handler still runs.
     link.addEventListener("click", (event) => event.preventDefault());
     await user.click(link);
     expect(JSON.parse(window.localStorage.getItem("signin.last-school") ?? "null")).toMatchObject({

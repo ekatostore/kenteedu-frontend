@@ -50,7 +50,6 @@ function valuesFrom(data: YearStepData, today: Date): YearValues {
   };
 }
 
-/** The API's errors for the year (the same keys as validateYear: "terms.0.starts_on"…). */
 export function errorsFromApi(failure: ApiError): YearErrors {
   const found: YearErrors = {};
   for (const [key, messages] of Object.entries(failure.fieldErrors)) {
@@ -256,7 +255,6 @@ function YearForm({ data }: { data: YearStepData }) {
         <div className="flex flex-col gap-4">
           {values.terms.map((term, index) => (
             <TermFields
-              // Terms have no id until saved; their place in the year is who they are.
               key={index}
               term={term}
               index={index}
@@ -362,7 +360,6 @@ function YearForm({ data }: { data: YearStepData }) {
   );
 }
 
-/** Step 2 (03/04): the current academic year, its terms and the grading scale. */
 export function YearStep() {
   const year = useYearStep();
   if (year.isPending) return <StepLoading step="academic_year" title={TITLE} />;

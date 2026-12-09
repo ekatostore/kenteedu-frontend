@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 
 import { moduleIcons } from "../content/module-icons";
 
-/** A module with its icon and description. `id` makes each card linkable: /modules#fees. */
 export function ModuleCard({ module }: { module: ProductModule }) {
   const Icon = moduleIcons[module.id] ?? Blocks;
   const optional = module.kind === "optional";

@@ -2,7 +2,6 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn";
 
-/** White panel with the cream border used across both apps. */
 export function Card({ className, ...props }: ComponentProps<"section">) {
   return (
     <section
@@ -13,7 +12,6 @@ export function Card({ className, ...props }: ComponentProps<"section">) {
   );
 }
 
-/** Card heading row: title on the left, an optional link or action on the right. */
 export function CardHeader({ className, ...props }: ComponentProps<"div">) {
   return (
     <div

@@ -1,5 +1,3 @@
-/** Library: what the pages share that needs no React (tested in library.test.ts). */
-
 export const COPY_TONE: Record<string, "neutral" | "success" | "info" | "warning" | "danger"> = {
   available: "success",
   on_loan: "info",
@@ -21,7 +19,6 @@ export const CATEGORY_SUGGESTIONS = [
   "Magazine",
 ];
 
-/** Copy numbers typed or scanned: one per line, or separated by commas or spaces. */
 export function parseNumbers(value: string): string[] {
   const seen = new Set<string>();
   const found: string[] = [];
@@ -35,7 +32,6 @@ export function parseNumbers(value: string): string[] {
   return found;
 }
 
-/** "Due 17 Dec", "3 days late", "Back 4 Dec". */
 export function loanLine(loan: {
   outcome: string;
   due_on: string;

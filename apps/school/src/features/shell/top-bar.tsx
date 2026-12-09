@@ -12,7 +12,6 @@ import { useUnreadCounts } from "@/features/notifications/api";
 import { CampusSwitcher } from "./campus-switcher";
 import { UserMenu } from "./user-menu";
 
-/** Search, the current term, notifications and the account menu (04/01). */
 export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const router = useRouter();
   const { account, can } = useSession();

@@ -20,7 +20,6 @@ import { useInstall } from "@/features/pwa/install";
 const item =
   "flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-3 font-sans text-body-sm text-ink outline-none data-[highlighted]:bg-surface-muted";
 
-/** Initials, name and role in the top bar (04/01); opens to My profile and Sign out. */
 export function UserMenu() {
   const confirm = useConfirm();
   const { account } = useSession();
@@ -31,7 +30,6 @@ export function UserMenu() {
   const install = useInstall();
 
   async function leave() {
-    // Registers or scores saved offline that haven't gone yet would be lost (P1).
     const waiting = (await items()).length;
     if (
       waiting > 0 &&
@@ -46,9 +44,7 @@ export function UserMenu() {
     try {
       await signOut();
     } catch {
-      // Offline: the session ends on the API when it next sees it; this device forgets now.
     } finally {
-      // Whatever the API said, nothing from this session stays in memory or on the device.
       await leaveDevice();
       client.clear();
       router.replace("/sign-in");

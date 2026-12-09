@@ -3,12 +3,10 @@ import { cn } from "../lib/cn";
 export interface FilterChip<T extends string> {
   value: T;
   label: string;
-  /** Shown in brackets: "New (3)". Leave it out when there's nothing to count. */
   count?: number;
 }
 
 export interface FilterChipsProps<T extends string> {
-  /** Names the group for screen readers, e.g. "Stage". */
   label: string;
   chips: readonly FilterChip<T>[];
   value: T;
@@ -16,10 +14,6 @@ export interface FilterChipsProps<T extends string> {
   className?: string;
 }
 
-/**
- * The pill filters above a list ("All (14)", "New (3)"…, 02/11 and 02/13). Each is a
- * toggle button; the chosen one is pressed. One is always chosen.
- */
 export function FilterChips<T extends string>({
   label,
   chips,
@@ -49,7 +43,6 @@ export function FilterChips<T extends string>({
                 : "border-field bg-surface-raised text-ink",
             )}
           >
-            {/* One piece of text, so screen readers hear "New (3)", not "New(3)". */}
             {chip.count === undefined ? chip.label : `${chip.label} (${chip.count})`}
           </button>
         );

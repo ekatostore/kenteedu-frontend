@@ -95,7 +95,6 @@ function VoiceBar({
 
 let picks = 0;
 
-/** A number for this choice of file, and its preview on this device (pictures only). */
 function newPick(picked: File, image: boolean) {
   picks += 1;
   return { token: picks, url: image ? URL.createObjectURL(picked) : null };
@@ -121,12 +120,11 @@ export function Composer({
   const recorder = useRecorder();
   const sendTyping = useSendTyping(id);
   const field = useRef<HTMLTextAreaElement>(null);
-  const picking = useRef(0); // which chosen file an upload is for
+  const picking = useRef(0);
   const listId = useId();
   const [text, setText] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [file, setFile] = useState<ChatFile | null>(null);
-  // The file as chosen on this device: a preview at once, while it uploads.
   const [local, setLocal] = useState<{
     url: string | null;
     name: string;
@@ -139,7 +137,6 @@ export function Composer({
   const [active, setActive] = useState(0);
   const group = thread.conversation.kind === "group";
 
-  // Starting an edit puts the message's text in the box (once per message).
   if (editing && editing.id !== editingId) {
     setEditingId(editing.id);
     setText(editing.body);
@@ -221,13 +218,12 @@ export function Composer({
     );
     setText("");
     setFile(null);
-    setLocal(null); // its preview now belongs to the message on its way
+    setLocal(null);
     setChosen({});
     setProblem(null);
     onDone();
   }
 
-  /** Take the chosen file off (it isn't sent). */
   function removeFile() {
     picking.current = 0;
     if (local?.url) URL.revokeObjectURL(local.url);
@@ -266,11 +262,9 @@ export function Composer({
       size: picked.size,
       image,
     });
-    // Write the caption while it uploads.
     window.requestAnimationFrame(() => field.current?.focus());
     upload.mutate(picked, {
       onSuccess: (uploaded) => {
-        // Only if it's still the file on screen (not removed or replaced meanwhile).
         if (picking.current === token) setFile(uploaded);
       },
       onError: (failure) => {
@@ -283,7 +277,6 @@ export function Composer({
     });
   }
 
-  /** A picture pasted into the box, or dropped on the composer. */
   function pickFrom(files: FileList | null | undefined): boolean {
     const picked = Array.from(files ?? []).find((item) =>
       ["image/png", "image/jpeg", "application/pdf"].includes(item.type),
@@ -328,7 +321,6 @@ export function Composer({
   const empty = !text.trim() && !file && !local;
 
   return (
-    // Dropping a file is a shortcut: the attach button and pasting do the same with a keyboard.
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <form
       className="relative flex shrink-0 flex-col gap-2 border-t border-line p-2 sm:p-4"

@@ -60,7 +60,6 @@ function RowActions({ row }: { row: RequestItem }) {
 const th = "px-3 py-3 font-bold";
 const td = "px-3 py-4 align-middle";
 
-/** Join requests (02/11). The school name opens the request. */
 export function RequestsTable({ rows, now }: { rows: RequestItem[]; now: Date }) {
   return (
     <div className="relative -mx-3 overflow-x-auto">

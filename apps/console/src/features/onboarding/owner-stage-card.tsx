@@ -12,7 +12,6 @@ import { FALLBACK_ERROR } from "@/lib/forms";
 import { useAssign, useTransition, type Person, type RequestDetail } from "./api";
 import { STAGE_LABELS, type Stage } from "./stages";
 
-/** What to say when a change didn't go through. A 409 means the page was out of date. */
 export function changeError(error: unknown): string {
   if (error instanceof ApiError && error.code === "stage_changed") {
     return `${error.message} We’ve loaded the latest, so check it before trying again.`;
@@ -22,9 +21,7 @@ export function changeError(error: unknown): string {
 
 export interface OwnerStageCardProps {
   request: RequestDetail;
-  /** Everyone who handles onboarding: the people a request can be given to. */
   team: Person[];
-  /** Declining needs a reason, so it opens the dialog instead of moving straight away. */
   onDecline: () => void;
 }
 
@@ -36,7 +33,6 @@ export function OwnerStageCard({ request, team, onDecline }: OwnerStageCardProps
   const mine = request.owner?.id === staff.id;
 
   const people = team.filter((person): person is { id: string; full_name: string } => !!person.id);
-  // Someone who no longer handles onboarding can still own an older request.
   if (request.owner?.id && !people.some((person) => person.id === request.owner?.id)) {
     people.push({ id: request.owner.id, full_name: request.owner.full_name });
   }

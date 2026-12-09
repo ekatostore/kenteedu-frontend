@@ -14,7 +14,6 @@ import { percent } from "./attendance";
 const th = "px-3 py-3 font-bold";
 const td = "px-3 py-3 align-middle text-body-sm text-ink";
 
-/** A class's registers, newest first (History; the class page's Attendance tab). */
 export function HistoryTable({
   classId,
   start,

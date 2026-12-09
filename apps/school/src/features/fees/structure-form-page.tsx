@@ -66,7 +66,6 @@ function StructureForm({
   const [values, setValues] = useState<StructureValues>(() =>
     structureValuesFrom(structure, term || terms.current || ""),
   );
-  // Multi-Campus: a structure for one campus, or every campus (limited staff: theirs).
   const campusChoices = account.campuses?.choices ?? [];
   const [campus, setCampus] = useState(
     () =>
@@ -476,7 +475,6 @@ function StructureForm({
   );
 }
 
-/** New or changed fee structure (08/11). "Save fee structure" makes it active. */
 export function StructureFormPage({ id = "" }: { id?: string }) {
   const { can } = useSession();
   const params = useSearchParams();

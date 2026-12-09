@@ -77,7 +77,6 @@ function Section({
   );
 }
 
-/** Waits a moment after typing stops, so the subdomain isn't checked on every key. */
 function useDebounced(value: string, delay = 400): string {
   const [settled, setSettled] = useState(value);
   useEffect(() => {
@@ -215,7 +214,6 @@ function CreateForm({
   const set = <K extends CreateField>(field: K, value: CreateValues[K]) => {
     setValues((current) => {
       const next = { ...current, [field]: value };
-      // The subdomain follows the name until someone types one.
       if (field === "name" && !slugTouched) next.slug = slugFrom(String(value));
       return next;
     });
@@ -229,7 +227,6 @@ function CreateForm({
   function fail(found: CreateErrors) {
     setErrors(found);
     setShowSummary(false);
-    // Re-show so focus moves to the summary each time.
     window.requestAnimationFrame(() => setShowSummary(true));
   }
 
@@ -718,7 +715,6 @@ function CreateSchool() {
   );
 }
 
-/** Screen 02/04. With ?request=<id>, it starts from that join request. */
 export function CreateSchoolPage() {
   return (
     <RequiresPermission permission="schools.manage" title="Create a school">

@@ -13,12 +13,10 @@ export interface StatCardProps {
   label: string;
   value: ReactNode;
   detail?: ReactNode;
-  /** The short coloured bar under the figure (02/02). */
   bar?: keyof typeof bars;
   className?: string;
 }
 
-/** A headline figure: "Schools · 42 · 38 active · 3 trial · 1 read-only". */
 export function StatCard({ label, value, detail, bar, className }: StatCardProps) {
   return (
     <div

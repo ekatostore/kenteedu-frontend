@@ -10,8 +10,6 @@ import { itemFor, put, recall, remember } from "@/features/offline/store";
 import { api } from "@/lib/api";
 import { postForm } from "@/lib/upload";
 
-/** Exams & results (06/06, 06/07, 06/16): backend apps/exams/views.py. */
-
 const text = z
   .string()
   .nullish()
@@ -24,7 +22,6 @@ const optionsSchema = z.object({
   kinds: z.array(z.object({ key: z.string(), label: z.string() })),
   components: z.array(z.object({ key: z.string(), label: z.string() })),
   groups: z.array(z.object({ key: z.string(), label: z.string(), levels: z.array(ref) })),
-  /** False for subject teachers: they set class work for what they teach (`teaching`). */
   whole_school: z.boolean().default(true),
   teaching: z.array(z.object({ subject: ref, classes: z.array(ref) })).default([]),
 });
@@ -49,7 +46,6 @@ export const assessmentSchema = z.object({
   status: z.string(),
   status_label: text,
   timetable_published_at: text,
-  /** Admins change any assessment; a teacher only the class work they set. */
   can_change: z.boolean().default(true),
 });
 
@@ -126,7 +122,6 @@ export const gradebookSchema = z.object({
   sheet: sheetInfoSchema,
   can_edit: z.boolean(),
   marks: z.array(z.object({ key: z.string(), label: z.string() })),
-  /** Offline changes someone else got to first (P1); see features/offline. */
   conflicts: z
     .array(
       z.object({
@@ -141,7 +136,6 @@ export const gradebookSchema = z.object({
       }),
     )
     .optional(),
-  /** Scores saved on this phone only, waiting to be sent (never from the API). */
   queued: z.boolean().optional(),
   import: z
     .object({
@@ -266,7 +260,6 @@ export function fetchGradebookChoices(term = "", signal?: AbortSignal) {
   );
 }
 
-/** The gradebooks this person can open (their own class–subjects; everything for admins). */
 export function useGradebookChoices(term = "") {
   return useQuery({
     queryKey: examKeys.picker(term),
@@ -274,7 +267,6 @@ export function useGradebookChoices(term = "") {
   });
 }
 
-/** The API's copy (kept on the phone for offline), with scores waiting to be sent on top. */
 export async function fetchGradebook(
   classId: string,
   subject: string,
@@ -336,7 +328,6 @@ const sheetKey = (body: SheetKey) =>
 
 type ScoresBody = SheetKey & { scores: ScoreChange[]; remarks: Record<string, string> };
 
-/** Without a connection the scores are kept on this phone and sent later (P1). */
 async function saveScoresOrQueue(body: ScoresBody): Promise<Gradebook> {
   const key = gradebookKey(body.school_class, body.subject, body.term ?? "");
   try {
@@ -426,8 +417,6 @@ export function useRemind() {
   });
 }
 
-// --- the exam timetable (06/14) -----------------------------------------------------------------
-
 const clock = z.string().transform((value) => value.slice(0, 5));
 
 export const paperSchema = z.object({
@@ -464,7 +453,6 @@ const timetableSchema = z.object({
     }),
   ),
   papers: z.array(paperSchema),
-  /** The papers the signed-in person invigilates (staff only). */
   my_papers: z.array(paperSchema).default([]),
   clashes: z.array(z.string()),
   clash_check_passed: z.boolean(),

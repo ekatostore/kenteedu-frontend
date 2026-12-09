@@ -8,11 +8,6 @@ type OgFont = {
   style: "normal";
 };
 
-/**
- * Optional brand fonts for generated images. next/font files aren't reachable from here, so
- * drop TTF files into src/assets/fonts to use them (see the README there). Missing files are
- * skipped and the renderer's built-in sans-serif is used instead.
- */
 const files = [
   { file: "Raleway-Bold.ttf", name: "Raleway", weight: 700 },
   { file: "Inter-Regular.ttf", name: "Inter", weight: 400 },
@@ -40,7 +35,6 @@ export function loadOgFonts(): Promise<OgFont[]> {
   return cache;
 }
 
-/** CSS font-family for headings: Raleway when it was loaded, otherwise the text font. */
 export function headingFamily(fonts: readonly OgFont[]): string {
   return fonts.some((font) => font.name === "Raleway") ? '"Raleway"' : '"Inter", sans-serif';
 }

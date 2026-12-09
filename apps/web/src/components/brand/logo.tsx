@@ -2,17 +2,11 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 export interface LogoProps {
-  /** onDark = white wordmark for brand/ink surfaces. */
   tone?: "onLight" | "onDark";
   size?: "sm" | "md";
   className?: string;
 }
 
-/**
- * Placeholder logo: a gold tile with the first letter plus the wordmark.
- * TODO(brand): replace with the real logo (SVG) once the name is chosen.
- * Decorative by default — wrap it in a link with an accessible name where needed.
- */
 export function Logo({ tone = "onLight", size = "md", className }: LogoProps) {
   const initial = siteConfig.name.charAt(0).toUpperCase();
 

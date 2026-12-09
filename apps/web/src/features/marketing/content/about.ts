@@ -18,11 +18,6 @@ export interface AboutItem {
   body: string;
 }
 
-/**
- * About page copy.
- * TODO(copy): replace the story with the founders' own words, and add the team once the
- * people and photos are confirmed. Keep every claim here something we can stand behind.
- */
 export const aboutStory: readonly string[] = [
   "Running a school in Ghana means juggling a lot: class registers, Excel sheets for scores, receipt books for fees, and WhatsApp groups to reach parents. Head teachers and administrators spend evenings copying the same information from one place to another.",
   `We built ${siteConfig.name} to bring all of that into one simple system — designed around how schools here actually work: three terms a year, report cards parents can read, fees in cedis, and SMS for parents who don’t have smartphones.`,

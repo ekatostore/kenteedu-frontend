@@ -9,7 +9,6 @@ const settings = {
   release: process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA,
 } as const;
 
-/** Error monitoring on the server (Node.js and edge): off until NEXT_PUBLIC_SENTRY_DSN is set. */
 export function register() {
   if (process.env.NEXT_RUNTIME === "nodejs" || process.env.NEXT_RUNTIME === "edge") {
     Sentry.init(sentryOptions(settings));

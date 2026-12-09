@@ -1,7 +1,5 @@
 import type { Visit } from "./api";
 
-/** Health: what the pages share that needs no React (tested in health.test.ts). */
-
 export const OUTCOMES = [
   { value: "back_to_class", label: "Back to class" },
   { value: "rested", label: "Rested in the sick bay" },
@@ -9,7 +7,6 @@ export const OUTCOMES = [
   { value: "referred", label: "Referred to a hospital or clinic" },
 ] as const;
 
-/** Sent home or referred: always shared, and the family is told. */
 export const ALWAYS_SHARED = new Set(["sent_home", "referred"]);
 
 export function outcomeTone(outcome: string): "neutral" | "info" | "warning" | "danger" {
@@ -35,7 +32,6 @@ export interface VisitValues {
 
 export type VisitErrors = Partial<Record<keyof VisitValues, string>>;
 
-/** "2026-12-03T09:40" in the browser's time (Ghana is GMT). */
 export function localNow(now: Date): string {
   const shifted = new Date(now.getTime() - now.getTimezoneOffset() * 60_000);
   return shifted.toISOString().slice(0, 16);

@@ -6,8 +6,6 @@ import { z } from "zod";
 
 import { api } from "@/lib/api";
 
-/** Health: backend apps/health/views.py. */
-
 const text = z
   .string()
   .nullish()
@@ -26,7 +24,6 @@ export const visitSchema = z.object({
   visited_at: z.string(),
   complaint: text,
   temperature: z.string().nullable(),
-  /** Null for people who don't record visits (class teachers, parents). */
   treatment: z.string().nullable(),
   medication: z.string().nullable(),
   notes: z.string().nullable(),

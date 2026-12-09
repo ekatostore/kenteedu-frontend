@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { readPrefill } from "./prefill";
@@ -23,14 +22,13 @@ const valid: JoinRequestInput = {
 
 beforeEach(() => {
   vi.useFakeTimers();
-  vi.setSystemTime(new Date("2026-11-25T09:00:00Z")); // a Wednesday
+  vi.setSystemTime(new Date("2026-11-25T09:00:00Z"));
 });
 
 afterEach(() => {
   vi.useRealTimers();
 });
 
-/** First message per field — the one the form shows. */
 function issuesFor(input: JoinRequestInput): Record<string, string> {
   const result = joinRequestSchema.safeParse(input);
   if (result.success) return {};

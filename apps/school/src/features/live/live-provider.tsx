@@ -27,18 +27,15 @@ import {
 
 interface LiveValue {
   connected: boolean;
-  /** Tell the others in a conversation that you're typing (dropped when not connected). */
   send: (data: object) => void;
 }
 
 const Live = createContext<LiveValue>({ connected: false, send: () => undefined });
 
-/** Whether the live connection is open (polling can slow down while it is). */
 export function useLiveConnected(): boolean {
   return use(Live).connected;
 }
 
-// Who is typing where (C1): a small store outside React, so only the conversation re-renders.
 let typing: Typing = {};
 const listeners = new Set<() => void>();
 const changed = () => {
@@ -51,7 +48,6 @@ const subscribe = (listener: () => void) => {
 
 let pruneTimer: number | undefined;
 
-/** Someone typed: keep them for a few seconds, then let them go (and tell the screen). */
 function noteTyping(conversation: string, person: { id: string; name: string }) {
   const now = Date.now();
   typing = addTyping(pruneTyping(typing, now), conversation, person, now);
@@ -64,7 +60,6 @@ function noteTyping(conversation: string, person: { id: string; name: string }) 
   }, 1_000);
 }
 
-/** The names of the people typing in a conversation right now. */
 export function useTyping(conversation: string): string[] {
   const snapshot = useSyncExternalStore(
     subscribe,
@@ -74,7 +69,6 @@ export function useTyping(conversation: string): string[] {
   return typingNames(snapshot, conversation);
 }
 
-/** A function that says "I'm typing" in this conversation, at most every few seconds. */
 export function useSendTyping(conversation: string, every = 3_000): () => void {
   const { send } = use(Live);
   const last = useRef(0);
@@ -88,10 +82,6 @@ export function useSendTyping(conversation: string, every = 3_000): () => void {
 
 const ticketSchema = z.object({ url: z.string().nullable() });
 
-/** Keeps a WebSocket open to the API (apps/live) while someone is signed in. Each push says
- * what changed; the matching queries are refreshed through /api as usual. With live updates
- * off, or the connection down, the app goes on polling. The pings every 25 seconds also keep
- * you "online" for the people you chat with (C1). */
 export function LiveProvider({ children }: { children: ReactNode }) {
   const client = useQueryClient();
   const [connected, setConnected] = useState(false);
@@ -125,7 +115,7 @@ export function LiveProvider({ children }: { children: ReactNode }) {
         later();
         return;
       }
-      if (!url || stopped) return; // live updates are off: keep polling
+      if (!url || stopped) return;
       socket = new WebSocket(url);
       socketRef.current = socket;
       socket.onopen = () => {

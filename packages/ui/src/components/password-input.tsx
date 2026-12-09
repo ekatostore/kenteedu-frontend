@@ -9,16 +9,11 @@ import { Input } from "./input";
 
 export type PasswordInputProps = Omit<ComponentProps<"input">, "type">;
 
-/**
- * Password field with a show/hide toggle and a Caps Lock warning.
- * The toggle is a separate button (aria-pressed) so the field keeps its own label.
- */
 export function PasswordInput({ className, onKeyDown, onKeyUp, id, ...props }: PasswordInputProps) {
   const [visible, setVisible] = useState(false);
   const [capsLock, setCapsLock] = useState(false);
 
   function checkCapsLock(event: KeyboardEvent<HTMLInputElement>) {
-    // getModifierState is missing on some virtual keyboards; treat that as "off".
     setCapsLock(event.getModifierState?.("CapsLock") ?? false);
   }
 

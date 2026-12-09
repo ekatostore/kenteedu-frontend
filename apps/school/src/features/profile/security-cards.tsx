@@ -24,7 +24,6 @@ import { useChangePassword, useDevices, useSignOutDevice, useSignOutOthers } fro
 import { changedText } from "./profile-form";
 import { AuthenticatorDialog, DisableDialog, SmsDialog } from "./two-step-dialogs";
 
-/** 09/10's section card: what it's for on the left, the controls on the right. */
 export function Section({
   id,
   title,

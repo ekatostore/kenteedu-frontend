@@ -343,7 +343,6 @@ function UnsubscribedList() {
   );
 }
 
-/** Newsletters: the school's emails to parents and staff, with their figures. */
 export function NewslettersPage() {
   const { can } = useSession();
   const { params } = useAddress();

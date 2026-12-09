@@ -7,8 +7,6 @@ import { z } from "zod";
 import { useLiveConnected } from "@/features/live/live-provider";
 import { api } from "@/lib/api";
 
-/** Notifications (07/03): backend apps/communication/views.py. */
-
 const text = z
   .string()
   .nullish()
@@ -45,7 +43,6 @@ const preferenceSchema = z.object({
   in_app: z.boolean(),
   sms: z.boolean(),
   email: z.boolean(),
-  /** Phone notifications to the installed app (P1); older APIs leave it out. */
   push: z.boolean().default(false),
   locked: z.array(z.string()),
 });
@@ -70,7 +67,6 @@ export function useNotifications(query: { filter?: string; category?: string; pa
   });
 }
 
-/** The bell's red dot and the Messages badge, checked every minute. */
 export function useUnreadCounts() {
   const live = useLiveConnected();
   return useQuery({
@@ -79,7 +75,6 @@ export function useUnreadCounts() {
       api.get("v1/notifications/counts/", {
         schema: countsSchema.extend({
           messages: z.number().nullable(),
-          // C1: families' first messages waiting for this member of staff.
           message_requests: z.number().nullish(),
         }),
         signal,

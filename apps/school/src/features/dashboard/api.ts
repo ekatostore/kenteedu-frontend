@@ -5,18 +5,11 @@ import { z } from "zod";
 
 import { api } from "@/lib/api";
 
-/**
- * GET dashboard/ (backend apps/dashboards/services.py): one answer per role, picked by the
- * API (admin, teacher, parent or student). A widget the role can't see, or whose module is
- * off, is left out rather than sent empty.
- */
-
 const text = z
   .string()
   .nullish()
   .transform((value) => value ?? "");
 
-/** Decimals may arrive as numbers or strings. */
 const num = z
   .union([z.number(), z.string()])
   .nullish()
@@ -75,7 +68,6 @@ export type Results = z.infer<typeof resultsSchema>;
 
 const attendanceSchema = z.object({ rate: num, days_absent: num }).nullable();
 
-/** A tile for an optional module (apps/dashboards/operations.py). */
 export const operationSchema = z.object({
   key: z.string(),
   label: z.string(),
@@ -94,7 +86,6 @@ const adminSchema = z.object({
   greeting: z.string(),
   summary: text,
   core_modules_only: z.boolean().default(false),
-  // Multi-Campus: which campus the figures are for (none: the whole school).
   campus: z.string().nullish(),
   actions: z.array(z.string()),
   widgets: z.object({
@@ -294,7 +285,6 @@ export const dashboardKeys = {
   one: (child: string) => ["school", "dashboard", child] as const,
 };
 
-/** Refreshed every 5 minutes while open, so "Now" and today's registers keep up. */
 export function useDashboard(child: string) {
   return useQuery({
     queryKey: dashboardKeys.one(child),

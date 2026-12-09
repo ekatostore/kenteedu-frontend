@@ -14,7 +14,6 @@ import { enterSupport } from "./api";
 
 function Entering() {
   const params = useSearchParams();
-  // The link works once: read it, then take it out of the address bar.
   const [ticket] = useState(() => params.get("ticket") ?? "");
   const entry = useQuery({
     queryKey: ["school", "support-enter", ticket],
@@ -29,7 +28,6 @@ function Entering() {
   }, [ticket]);
 
   useEffect(() => {
-    // A full load, so the whole app starts with the support session.
     if (entry.isSuccess) window.location.replace("/dashboard");
   }, [entry.isSuccess]);
 
@@ -56,7 +54,6 @@ function Entering() {
   );
 }
 
-/** /support/enter?ticket=…: the KenteEdu console's one-time link for support sign-in. */
 export function SupportEnterPage() {
   return (
     <AuthShell>

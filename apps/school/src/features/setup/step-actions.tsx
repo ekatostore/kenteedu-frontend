@@ -13,11 +13,6 @@ import { around, stepPath, type StepKey } from "./steps";
 
 export type SaveKind = "draft" | "continue";
 
-/**
- * Every step's "Save as draft" and "Continue". `save` does the step's own checks and the
- * API call, and resolves false when it stopped to show a problem. Continue then goes to the
- * next step; a draft stays and says it's saved.
- */
 export function useStepSave(step: StepKey, save: (kind: SaveKind) => Promise<boolean>) {
   const router = useRouter();
   const [busy, setBusy] = useState<SaveKind | null>(null);
@@ -87,7 +82,6 @@ export function StepActions({
   );
 }
 
-/** The problem from the last save, above the step's cards. */
 export function SaveProblem({ problem }: { problem: string | null }) {
   if (!problem) return null;
   return (

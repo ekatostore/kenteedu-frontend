@@ -269,7 +269,6 @@ function SchoolsList() {
   );
 }
 
-/** Screen 02/03: every school (tenant) on the platform. */
 export function SchoolsPage() {
   return (
     <RequiresPermission permission="schools.view" title="Schools">

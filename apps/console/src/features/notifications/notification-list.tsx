@@ -103,7 +103,6 @@ function Item({ item }: { item: Notification }) {
   );
 }
 
-/** Notifications grouped by day (02/13), newest first. */
 export function NotificationList({ items, now }: { items: Notification[]; now: Date }) {
   return (
     <div className="flex flex-col gap-6">

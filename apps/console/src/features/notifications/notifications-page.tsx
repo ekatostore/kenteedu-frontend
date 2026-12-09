@@ -22,7 +22,6 @@ function emptyText(filter: NotificationFilter): string {
   return "Nothing in this category.";
 }
 
-/** Screen 02/13: my notifications, how I get them, and who hears about new requests. */
 export function NotificationsPage() {
   const { can } = useSession();
   const [filter, setFilter] = useState<NotificationFilter>("all");

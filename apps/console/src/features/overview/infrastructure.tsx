@@ -2,7 +2,6 @@ import { count, when } from "@/lib/format";
 
 import type { Overview } from "./api";
 
-/** "Today 02:00", "Yesterday", "18 Dec". */
 function backupWhen(value: string): string {
   const label = when(value);
   if (label.includes(":")) return `Today ${label}`;
@@ -20,7 +19,6 @@ function Figure({ label, value, warn = false }: { label: string; value: string; 
   );
 }
 
-/** Infrastructure (02/02): databases, migrations, backups and the job queue. */
 export function Infrastructure({
   data,
   jobs,

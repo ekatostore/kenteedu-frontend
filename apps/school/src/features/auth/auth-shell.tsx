@@ -14,7 +14,6 @@ import { SchoolUnavailable } from "@/features/school/school-unavailable";
 
 import type { SchoolBrand } from "./schemas";
 
-/** "← Back to sign in" above the heading on 03/10, 03/11, 03/12. */
 export function BackToSignIn({ onClick }: { onClick?: () => void }) {
   const className =
     "mb-6 inline-flex min-h-11 items-center gap-2 font-sans text-body-sm font-bold text-success underline underline-offset-2";
@@ -61,7 +60,6 @@ function Address({ address }: { address: string }) {
   );
 }
 
-/** The welcome text and role chips at the bottom of 03/02's panel. */
 export function SignInPanel() {
   return (
     <div className="flex max-w-xl flex-col gap-6">
@@ -85,7 +83,6 @@ export function SignInPanel() {
   );
 }
 
-/** "School accounts are created by the KenteEdu team." under the sign-in form. */
 export function AccountsNote({ address }: { address: string }) {
   return (
     <div className="mt-8 flex flex-col items-center gap-1 rounded-xl bg-surface-sunken px-5 py-4 text-center font-sans text-body-sm text-ink-soft">
@@ -103,13 +100,6 @@ export function AccountsNote({ address }: { address: string }) {
   );
 }
 
-/**
- * The sign-in screens: the school's green panel on the left (its name and mark, kente bands
- * top and bottom), the form on the right. Phones get a slim band on top instead. The school
- * comes from GET auth/school/; if the API refuses the whole school, that's all that shows.
- *
- * `panel` replaces the address at the bottom of the panel (03/02's welcome, 03/09's plan).
- */
 export function AuthShell({
   panel,
   children,
@@ -172,8 +162,6 @@ export function AuthShell({
           </div>
         </header>
         {school.isError && (
-          // Not the school itself: the API couldn't be reached. The form still shows; sending it
-          // explains what went wrong.
           <p role="status" className="sr-only">
             {school.error.message}
           </p>

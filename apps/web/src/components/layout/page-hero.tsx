@@ -10,10 +10,6 @@ export interface PageHeroProps {
   className?: string;
 }
 
-/**
- * The dark band at the top of every inner page (Request to join, Pricing, legal…).
- * It continues the header's brand surface, as in the design.
- */
 export function PageHero({ eyebrow, title, lead, children, className }: PageHeroProps) {
   return (
     <section data-surface="dark" className={cn("bg-brand text-white", className)}>

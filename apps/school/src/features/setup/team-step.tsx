@@ -100,7 +100,6 @@ function TeamForm({ data }: { data: TeamStepData }) {
             const number = index + 1;
             return (
               <li
-                // Rows have no id until launch; their place in the list is who they are.
                 key={index}
                 className="grid gap-4 rounded-xl border border-line p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_14rem_auto] md:items-start"
               >
@@ -183,7 +182,6 @@ function TeamForm({ data }: { data: TeamStepData }) {
   );
 }
 
-/** Step 5 (03/07): the people to invite when the school launches. */
 export function TeamStep() {
   const team = useTeamStep();
   if (team.isPending) return <StepLoading step="team" title={TITLE} />;

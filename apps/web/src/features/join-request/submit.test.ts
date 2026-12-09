@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ApiError } from "@/lib/api/errors";
@@ -7,7 +6,6 @@ import type * as EnvModule from "@/config/env";
 import { emptyJoinRequest, joinRequestSchema } from "./schema";
 import { confirmationLabel, submitJoinRequest } from "./submit";
 
-// These tests cover the real API path, so switch the stand-ins off.
 vi.mock("@/config/env", async (importOriginal) => {
   const actual = await importOriginal<typeof EnvModule>();
   return { ...actual, apiMocksEnabled: false };

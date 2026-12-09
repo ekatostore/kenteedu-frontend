@@ -2,10 +2,6 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn";
 
-/**
- * Decorative loading indicator. Always pair it with visible text (e.g. "Sending…"),
- * because the spin stops when the user prefers reduced motion.
- */
 export function Spinner({ className, ...props }: ComponentProps<"svg">) {
   return (
     <svg

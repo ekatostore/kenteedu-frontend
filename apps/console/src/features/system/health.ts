@@ -1,10 +1,7 @@
-/** System health: words and order. Pure. */
-
 import type { HealthCheck, HealthReport } from "./api";
 
 const ORDER = { fail: 0, warn: 1, ok: 2 } as const;
 
-/** Problems first within an area, then the rest as the API sent them. */
 export function sorted(checks: readonly HealthCheck[]): HealthCheck[] {
   return checks
     .map((check, index) => ({ check, index }))

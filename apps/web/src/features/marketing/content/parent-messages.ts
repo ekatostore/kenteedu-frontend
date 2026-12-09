@@ -7,23 +7,12 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-/**
- * "What parents receive" — sample SMS for a made-up school and pupil.
- *
- * Every message must fit in one SMS: 160 characters of the basic SMS character set, so write
- * "GHS" (not ₵) and straight quotes ' (not ’). A unit test checks this.
- * Phone numbers are deliberately not real.
- * TODO(confirm): sender ID in the school's name, and the parent app, before launch.
- */
-
-/** Alphanumeric sender ID: at most 11 characters. */
 export const SMS_SENDER = "NORTHBRIDGE";
 
 export interface ParentMessage {
   id: string;
   label: string;
   icon: LucideIcon;
-  /** When it is sent. */
   when: string;
   time: string;
   text: string;

@@ -28,7 +28,6 @@ function ModulesForm({ data }: { data: ModuleState }) {
   }
 
   const step = useStepSave("modules", async (kind) => {
-    // Keep the catalogue's order, so the saved list reads the same as the screen.
     const ids = data.optional.filter((item) => enabled.has(item.id)).map((item) => item.id);
     await save.mutateAsync({ enabled: ids, draft: kind === "draft" });
     return true;
@@ -148,7 +147,6 @@ function ModulesForm({ data }: { data: ModuleState }) {
   );
 }
 
-/** Step 3 (03/05): the optional modules (fees, messaging, library…). */
 export function ModulesStep() {
   const modules = useModulesStep();
   if (modules.isPending) return <StepLoading step="modules" title={TITLE} />;

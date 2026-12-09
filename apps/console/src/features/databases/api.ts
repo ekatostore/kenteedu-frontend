@@ -89,7 +89,6 @@ export function useServers() {
   });
 }
 
-/** The latest rollout, checked every few seconds while it runs. */
 export function useLatestRollout() {
   return useQuery({
     queryKey: databaseKeys.rollout,
@@ -138,7 +137,6 @@ export function useRetryFailed() {
   });
 }
 
-/** One school's migration again (the Retry on a failed row). */
 export function useMigrateSchool() {
   const client = useQueryClient();
   const refresh = useRefreshDatabases();

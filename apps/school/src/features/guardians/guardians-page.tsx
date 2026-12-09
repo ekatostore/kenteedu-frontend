@@ -112,7 +112,6 @@ function GuardianList() {
   const [exporting, setExporting] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
 
-  // Another page or filter: start the selection again, so nobody is invited unseen.
   const current = guardianSearch(filters);
   if (current !== view) {
     setView(current);
@@ -443,7 +442,6 @@ function GuardianList() {
   );
 }
 
-/** Parents & guardians (05/06). */
 export function GuardiansPage() {
   return (
     <RequiresAccess module="guardians">

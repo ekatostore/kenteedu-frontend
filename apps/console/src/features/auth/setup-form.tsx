@@ -34,7 +34,6 @@ type State =
   | { step: "invalid"; message: string }
   | { step: "ready"; token: string; link: SetupLink; qr: string };
 
-/** Read the token, take it out of the address bar, and ask the API who the link is for. */
 async function openLink(): Promise<State> {
   const url = new URL(window.location.href);
   const token = url.searchParams.get("token");
@@ -52,20 +51,12 @@ async function openLink(): Promise<State> {
   }
 }
 
-/** "JBSWY3DPEHPK3PXP" → "JBSW Y3DP EHPK 3PXP", easier to type by hand. */
 export function groupSecret(secret: string): string {
   return secret.replace(/(.{4})(?=.)/g, "$1 ");
 }
 
-/**
- * The page behind an invitation or 2-step reset link (CONSOLE_URL/setup?token=…).
- * The token is read once and taken out of the address bar, so it isn't left in the
- * browser's history; it's only ever sent in a POST body.
- */
 export function SetupFlow() {
   const [state, setState] = useState<State>({ step: "loading" });
-  // Opened once, even when React runs the effect twice in development: a second "inspect"
-  // could leave the server with a different authenticator secret than the QR shown.
   const opening = useRef<Promise<State> | null>(null);
 
   useEffect(() => {
@@ -113,7 +104,6 @@ function Authenticator({ link, qr }: { link: SetupLink; qr: string }) {
         Scan this with Google Authenticator, Microsoft Authenticator or 1Password.
       </p>
       <div className="flex flex-wrap items-center gap-5 rounded-xl bg-surface-sunken p-4">
-        {/* A data: URL made in the browser; next/image would add nothing here. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={qr}

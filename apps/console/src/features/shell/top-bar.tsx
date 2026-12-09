@@ -20,7 +20,6 @@ const environmentTone = {
   test: "neutral",
 } as const;
 
-/** Search, which environment this is, notifications and the account menu (02/02). */
 export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const router = useRouter();
   const { can } = useSession();

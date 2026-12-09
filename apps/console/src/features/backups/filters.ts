@@ -1,8 +1,6 @@
-/** Which list the backups page shows, and its filters, all kept in the address. */
 export type BackupsView = "backups" | "restores";
 
 export interface BackupFilters {
-  /** "" every database, "platform", or a school's id. */
   school: string;
   kind: string;
   status: string;
@@ -43,7 +41,6 @@ export function backupsPageFrom(params: URLSearchParams): {
   };
 }
 
-/** The address for a view and its filters; the school filter carries across both views. */
 export function backupsSearch(
   view: BackupsView,
   filters: { school: string; kind: string; status?: string; page: number },
@@ -88,17 +85,14 @@ export function restoreTone(status: string): Tone {
   }
 }
 
-/** The API compares the typed subdomain trimmed and lower-cased, so the button does too. */
 export function confirmMatches(typed: string, slug: string): boolean {
   return typed.trim().toLowerCase() === slug.toLowerCase();
 }
 
-/** A school's backup that finished and is still in storage can be restored from. */
 export function canRestoreFrom(backup: { status: string; school: unknown }): boolean {
   return backup.status === "succeeded" && backup.school !== null;
 }
 
-/** The restore's log, one line per step, without blank lines. */
 export function logLines(log: string): string[] {
   return log
     .split(/\r?\n/)
@@ -106,7 +100,6 @@ export function logLines(log: string): string[] {
     .filter((line) => line.trim() !== "");
 }
 
-/** Whole days left to undo a restore (0 on the last day, null once it can't be undone). */
 export function undoDaysLeft(undoUntil: string | null, now: Date = new Date()): number | null {
   if (!undoUntil) return null;
   const left = new Date(undoUntil).getTime() - now.getTime();

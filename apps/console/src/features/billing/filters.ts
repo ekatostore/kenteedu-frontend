@@ -1,6 +1,5 @@
 import type { ListFilters } from "./api";
 
-/** A billing list's filters from the address (?q=…&plan=…&status=…&page=2&school=…). */
 export function listFiltersFrom(params: URLSearchParams): ListFilters {
   const page = Number(params.get("page"));
   return {
@@ -25,7 +24,6 @@ export function listSearch(filters: ListFilters): string {
   return query ? `?${query}` : "";
 }
 
-/** The first and last day of the month `offset` months from `day` ("2026-12-01", "2026-12-31"). */
 export function monthRange(day: string, offset = 0): { from: string; to: string } {
   const [year = 1970, month = 1] = day.split("-").map(Number);
   const first = new Date(Date.UTC(year, month - 1 + offset, 1));

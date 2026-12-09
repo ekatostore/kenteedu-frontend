@@ -6,8 +6,6 @@ import { z } from "zod";
 import { personSchema } from "@/features/academic-setup/api";
 import { api } from "@/lib/api";
 
-/** Grade levels & classes (06/02, 06/09, 06/10): backend apps/academics/views.py. */
-
 const ACADEMICS = "v1/academics";
 
 const text = z
@@ -64,13 +62,8 @@ export const classSchema = z.object({
   capacity: z.number(),
   enrolled: z.number(),
   class_teacher: personSchema.nullable(),
-  // Multi-Campus: the class's campus (none while the school has one site).
   campus: z.object({ id: z.string(), name: z.string(), code: text }).nullish(),
-  // "My classes" (teachers only): their part in each class.
   mine: z.object({ class_teacher: z.boolean(), subjects: z.array(z.string()) }).optional(),
-  // One class's page only: what this person may do there. Attendance and every subject's
-  // results are the class teacher's (and whole-school staff's); a subject teacher sees the
-  // class list, profiles and their own subjects.
   access: z
     .object({
       class_teacher: z.boolean(),
@@ -133,7 +126,6 @@ export function useClass(id: string) {
   });
 }
 
-/** The class's subjects and who teaches them (needs subjects → view). */
 export function useClassAssignments(id: string, enabled: boolean) {
   return useQuery({
     queryKey: classKeys.assignments(id),
@@ -147,7 +139,6 @@ export function useClassAssignments(id: string, enabled: boolean) {
   });
 }
 
-/** Classes feed the students' class lists, the setup wizard and the dashboards too. */
 function useAfterClasses() {
   const client = useQueryClient();
   return () => {

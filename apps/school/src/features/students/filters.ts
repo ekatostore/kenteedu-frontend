@@ -1,8 +1,6 @@
-/** The Students list's filters, kept in the address (?q=…&class=…&status=…&gender=…&page=2). */
 export interface StudentFilters {
   q: string;
   class: string;
-  /** "active" when absent, as the API does; "all" shows everyone. */
   status: string;
   gender: "" | "male" | "female";
   page: number;
@@ -40,7 +38,6 @@ export function studentSearch(filters: StudentFilters): string {
   return query ? `?${query}` : "";
 }
 
-/** The API's query: the list and the CSV export use the same one. */
 export function studentQuery(filters: StudentFilters) {
   return {
     q: filters.q.trim() || undefined,
@@ -58,24 +55,19 @@ export const STATUS_TONE: Record<string, "success" | "warning" | "neutral" | "in
   graduated: "info",
 };
 
-// --- the list's extras (G4) ---------------------------------------------------------------------
-
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const MAX_MESSAGE_STUDENTS = 200;
 
-/** "?students=a,b" for the announcement composer ("Message guardians"). */
 export function messageSearch(ids: string[]): string {
   const clean = [...new Set(ids)].filter((id) => UUID.test(id)).slice(0, MAX_MESSAGE_STUDENTS);
   return clean.length > 0 ? `?students=${clean.join(",")}` : "";
 }
 
-/** The students named in the composer's address (only real ids, each once). */
 export function studentsFromSearch(params: URLSearchParams): string[] {
   const raw = params.get("students") ?? "";
   return [...new Set(raw.split(","))].filter((id) => UUID.test(id)).slice(0, MAX_MESSAGE_STUDENTS);
 }
 
-/** "96%" (one decimal only when it isn't whole); "—" without registers. */
 export function attendanceText(rate: number | null | undefined): string {
   if (rate === null || rate === undefined) return "—";
   return `${Number.isInteger(rate) ? rate : rate.toFixed(1)}%`;

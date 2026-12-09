@@ -2,8 +2,6 @@ import { ago } from "@/lib/format";
 
 import type { ClassWeek, Lesson, Period, Problems } from "./api";
 
-/** Timetable builder (06/04): the grid, its colours and what's said about it. */
-
 export const slotKey = (day: number, period: string) => `${day}:${period}`;
 
 export function lessonsBySlot(lessons: Lesson[]): Map<string, Lesson> {
@@ -27,7 +25,6 @@ const TONES = [
   "bg-warning-soft text-warning-ink",
 ] as const;
 
-/** Each subject keeps one colour wherever it appears (a stable hash of its id). */
 export function subjectTone(subjectId: string): string {
   let hash = 0;
   for (const char of subjectId) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
@@ -36,16 +33,13 @@ export function subjectTone(subjectId: string): string {
 
 export const isLessonPeriod = (period: Period) => period.kind === "lesson";
 
-/** "Break", "Lunch", or the period's own label. */
 export function periodLabel(period: Period, kinds: { key: string; label: string }[]): string {
   return period.label || kinds.find((kind) => kind.key === period.kind)?.label || period.kind;
 }
 
-/** "Mensah", or "—" when nobody teaches it. */
 export const teacherShort = (lesson: Lesson) =>
   lesson.teacher?.last_name || lesson.teacher?.full_name || "—";
 
-/** "Term 1 · Version 3 (draft)", "Term 1 · Published", "Term 1 · No timetable yet". */
 export function versionLine(week: Pick<ClassWeek, "term" | "timetable">): string {
   const term = week.term.name;
   const timetable = week.timetable;
@@ -54,7 +48,6 @@ export function versionLine(week: Pick<ClassWeek, "term" | "timetable">): string
   return `${term} · Version ${timetable.version}`;
 }
 
-/** The pill: "Draft · last saved 2 min ago", "Published 20 Nov", "Not started". */
 export function statusPill(
   week: Pick<ClassWeek, "timetable">,
   now = new Date(),
@@ -77,7 +70,6 @@ export function statusPill(
   };
 }
 
-/** Today's school day (0 = Monday), or the first school day. */
 export function startDay(days: { day: number }[], today = new Date()): number {
   const weekday = (today.getDay() + 6) % 7;
   return days.some((day) => day.day === weekday) ? weekday : (days[0]?.day ?? 0);
@@ -87,7 +79,6 @@ export type Held =
   | { kind: "new"; assignment: number; label: string }
   | { kind: "lesson"; lesson: number; label: string };
 
-/** What dropping the held lesson on a slot does: place, move (or swap), or nothing. */
 export function dropAction(held: Held, day: number, period: string, occupant: Lesson | undefined) {
   if (held.kind === "new") {
     return occupant ? null : ({ kind: "place", assignment: held.assignment, day, period } as const);
@@ -104,7 +95,6 @@ export interface PeriodRow {
   id?: string;
 }
 
-/** The school day's checks (apps/timetable/rules.py: check_day). */
 export function schoolDayProblems(days: number[], periods: PeriodRow[]): string[] {
   const problems: string[] = [];
   if (days.length === 0) problems.push("Choose at least one school day.");
@@ -132,7 +122,6 @@ export function schoolDayProblems(days: number[], periods: PeriodRow[]): string[
   return problems;
 }
 
-/** A new period starts when the last one ends and lasts as long. */
 export function nextPeriod(periods: PeriodRow[]): PeriodRow {
   const last = periods[periods.length - 1];
   if (!last || !/^\d{2}:\d{2}$/.test(last.ends_at))

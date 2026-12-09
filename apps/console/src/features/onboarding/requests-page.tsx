@@ -68,7 +68,6 @@ function Stats({ summary }: { summary: RequestSummary }) {
   );
 }
 
-/** "N new requests since you last looked", kept for this visit even after it's reset. */
 function useNewSinceLastLook(summary: RequestSummary | undefined): number | null {
   const [shown, setShown] = useState<number | null>(null);
   if (summary && shown === null) setShown(summary.new_since_last_seen);
@@ -266,7 +265,6 @@ function RequestsList() {
   );
 }
 
-/** Screen 02/11: join requests from the website. */
 export function RequestsPage() {
   return (
     <RequiresPermission permission="onboarding.view" title="Onboarding requests">

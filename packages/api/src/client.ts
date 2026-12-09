@@ -7,31 +7,22 @@ export type QueryParams = Record<string, string | number | boolean | null | unde
 
 export interface ApiRequestOptions<TResponse> {
   method?: HttpMethod;
-  /** Serialised as JSON. */
   body?: unknown;
   query?: QueryParams;
   headers?: Record<string, string>;
-  /** Caller cancellation (e.g. from TanStack Query). Aborts propagate untouched. */
   signal?: AbortSignal;
   timeoutMs?: number;
-  /** Validates the response at runtime; the return type is inferred from it. */
   schema?: ZodType<TResponse>;
-  /** Override the base URL (tests, or a school-specific API host later). */
   baseUrl?: string;
 }
 
 export interface ApiClientConfig {
-  /**
-   * Where the Django API is: an absolute URL ("https://api.example.com/api") or a path on
-   * this site ("/api"), which the app forwards to the API so cookies stay first-party.
-   */
   baseUrl: string;
 }
 
 const DEFAULT_TIMEOUT_MS = 15_000;
 const UNSAFE_METHODS: ReadonlySet<HttpMethod> = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
-/** A path base ("/api") is read against this site's own origin. */
 function absoluteBase(baseUrl: string): string {
   const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
   if (/^https?:\/\//i.test(base)) return base;
@@ -67,12 +58,6 @@ async function readBody(response: Response): Promise<unknown> {
   return text.length > 0 ? text : undefined;
 }
 
-/**
- * Typed fetch wrapper for the Django API.
- *
- * Throws {@link ApiError} for HTTP errors, timeouts, network failures and
- * responses that fail `schema` validation.
- */
 async function request<TResponse>(
   defaultBaseUrl: string,
   path: string,
@@ -102,7 +87,6 @@ async function request<TResponse>(
   if (body !== undefined) requestHeaders["Content-Type"] = "application/json";
 
   if (UNSAFE_METHODS.has(method)) {
-    // Django session auth: every unsafe request carries the CSRF token from its cookie.
     const csrfToken = readCookie("csrftoken");
     if (csrfToken) requestHeaders["X-CSRFToken"] = csrfToken;
   }
@@ -114,9 +98,6 @@ async function request<TResponse>(
         method,
         headers: requestHeaders,
         body: body === undefined ? undefined : JSON.stringify(body),
-        // Cookies only ever go to this site's own address (the console and school apps call
-        // /api on their own origin). A cross-origin API, like the public website's forms,
-        // gets none: those endpoints need no session, so nothing can ride one.
         credentials: "same-origin",
         signal: controller.signal,
       });
@@ -166,11 +147,6 @@ async function request<TResponse>(
 
 type ReadOptions<T> = Omit<ApiRequestOptions<T>, "method" | "body">;
 
-/**
- * One client per app, pointed at that app's API address:
- *
- *   export const { api, apiRequest, buildUrl } = createApiClient({ baseUrl: "/api" });
- */
 export function createApiClient({ baseUrl: defaultBaseUrl }: ApiClientConfig) {
   function apiRequest<TResponse = unknown>(
     path: string,
@@ -183,7 +159,6 @@ export function createApiClient({ baseUrl: defaultBaseUrl }: ApiClientConfig) {
     return joinUrl(path, query, baseUrl);
   }
 
-  /** Convenience verbs. Prefer passing a `schema` so responses are validated. */
   const api = {
     get: <T>(path: string, options?: ReadOptions<T>) =>
       apiRequest<T>(path, { ...options, method: "GET" }),

@@ -11,7 +11,6 @@ import { ShellNotices } from "./notices";
 import { Sidebar } from "./sidebar";
 import { TopBar } from "./top-bar";
 
-/** Sidebar on the left from large screens; a slide-in menu below that. */
 export function AppShell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
 

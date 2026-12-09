@@ -6,8 +6,6 @@ import { z } from "zod";
 
 import { api } from "@/lib/api";
 
-/** Fees & payments (08/01, 08/02, 08/11, 08/12): backend apps/fees/views.py. Money is a string. */
-
 const text = z
   .string()
   .nullish()
@@ -110,7 +108,6 @@ export const structureSchema = z.object({
   max_instalments: z.number().nullable(),
   late_fee: z.string().nullable(),
   sibling_discount: z.boolean(),
-  // Multi-Campus: for one campus's classes (none: every campus).
   campus: ref.nullish(),
   items: z.array(itemSchema),
   required_total: money,
@@ -274,7 +271,6 @@ export function usePayments(query: PaymentQuery) {
   });
 }
 
-/** What generating would make. While a run is going, ask again every 3 seconds. */
 export function useInvoicePreview(term: string, polling: boolean) {
   return useQuery({
     queryKey: feeKeys.preview(term),
@@ -422,7 +418,6 @@ const termsSchema = z.object({
 
 export type FeeTerms = z.infer<typeof termsSchema>;
 
-/** The current year's terms and the next (draft) year's: what fees are set for. */
 export function useFeeTerms(enabled = true) {
   return useQuery({
     queryKey: ["school", "fees", "terms"] as const,
@@ -431,8 +426,6 @@ export function useFeeTerms(enabled = true) {
     enabled,
   });
 }
-
-// --- discounts & scholarships (08/13) -------------------------------------------------------------
 
 const discountSchema = z.object({
   id: z.string(),
@@ -447,7 +440,6 @@ const discountSchema = z.object({
   until_term: ref.nullable(),
   early_until: z.string().nullable(),
   needs_approval: z.boolean(),
-  /** Added or changed by the fees office: applies to nobody until a School Admin approves. */
   awaiting_approval: z.boolean().default(false),
   approved_by: z.string().nullish(),
   active: z.boolean(),
@@ -528,8 +520,6 @@ export function useApproveDiscount() {
   });
 }
 
-// --- defaulters and payment plans (08/14) ---------------------------------------------------------
-
 const defaulterSchema = invoiceRowSchema.extend({
   last_reminder: text,
   promised: z.boolean(),
@@ -592,8 +582,6 @@ export function useSavePlan() {
     onSuccess: after,
   });
 }
-
-// --- parents (their children's fees) --------------------------------------------------------------
 
 const childSchema = studentSchema.extend({
   balance: money,

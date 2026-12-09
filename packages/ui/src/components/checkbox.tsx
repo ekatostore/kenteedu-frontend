@@ -7,11 +7,6 @@ export interface CheckboxProps extends Omit<ComponentProps<"input">, "type"> {
   description?: ReactNode;
 }
 
-/**
- * Native checkbox with a large hit area. Native inputs work with React Hook Form's
- * `register`, keyboard and screen readers without extra code.
- * Uses React hooks, so render it inside a Client Component.
- */
 export function Checkbox({
   label,
   description,

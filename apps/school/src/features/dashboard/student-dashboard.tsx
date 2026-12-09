@@ -9,7 +9,6 @@ import { ResultsTable } from "./parent-dashboard";
 import { AnnouncementList, CalendarList, Empty, Hero, LessonList, Panel } from "./parts";
 import { hm, ordinalPosition, percent } from "./widgets";
 
-/** 04/05: a student's own day. */
 export function StudentDashboard({ data }: { data: Data }) {
   const { widgets } = data;
   const first = data.greeting.replace(/^Hi\s+/, "").replace(/!$/, "");

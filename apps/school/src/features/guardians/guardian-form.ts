@@ -3,8 +3,6 @@ import { isGhanaPhone } from "@/lib/phone";
 
 import type { InviteResult } from "./api";
 
-/** Add parent / guardian (05/11), editing one, and the list's filters (05/06). */
-
 export interface GuardianFilters {
   q: string;
   portal: "" | "active" | "invited" | "none";
@@ -87,7 +85,6 @@ export function guardianFields(values: GuardianValues) {
   };
 }
 
-/** PATCH guardians/<id>/: only what changed. */
 export function guardianChanges(
   values: GuardianValues,
   base: GuardianValues,
@@ -108,16 +105,11 @@ export interface LinkOptions {
   receives_invoices: boolean;
 }
 
-/**
- * The link options as the API takes them. Unticked "primary" is left out rather than sent as
- * false, so a student's first guardian still becomes their primary contact.
- */
 export function linkOptionsInput(options: LinkOptions) {
   const { is_primary, ...rest } = options;
   return is_primary ? options : rest;
 }
 
-/** POST guardians/: the guardian, the children, one set of link options for all. */
 export function addGuardianInput(
   values: GuardianValues,
   students: string[],
@@ -132,7 +124,6 @@ export function addGuardianInput(
   };
 }
 
-/** "Invited 3 guardians." plus why any were skipped. */
 export function inviteMessage(
   result: InviteResult,
   names: Map<string, string>,

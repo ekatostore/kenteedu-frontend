@@ -9,7 +9,6 @@ import type { ReactNode } from "react";
 import { MODULE_LABELS, type Action } from "@/features/auth/access";
 import { useSession } from "@/features/auth/session";
 
-/** The card in the middle of 03/13, 03/14 and 03/15: kente band, icon, eyebrow, title. */
 function StatusCard({
   icon,
   iconClassName,
@@ -54,7 +53,6 @@ function DashboardButton() {
   );
 }
 
-/** 03/14: the role can't open this page. */
 export function NoPermission({ module }: { module: string }) {
   const { account } = useSession();
   const label = MODULE_LABELS[module] ?? module;
@@ -72,7 +70,6 @@ export function NoPermission({ module }: { module: string }) {
   );
 }
 
-/** 03/15: the school has this module turned off. */
 export function ModuleOff({ module }: { module: string }) {
   const { can } = useSession();
   const label = MODULE_LABELS[module] ?? module;
@@ -99,7 +96,6 @@ export function ModuleOff({ module }: { module: string }) {
   );
 }
 
-/** 03/13: nothing at this address. */
 export function PageNotFound() {
   return (
     <StatusCard
@@ -114,7 +110,6 @@ export function PageNotFound() {
   );
 }
 
-/** A page whose screens are still being built (each stage replaces some of these). */
 export function ComingSoon({ title }: { title: string }) {
   return (
     <StatusCard
@@ -129,11 +124,6 @@ export function ComingSoon({ title }: { title: string }) {
   );
 }
 
-/**
- * Wrap a page that needs a permission: shows 03/15 when the module is off and 03/14 when the
- * role lacks it. The sidebar already hides such links; this covers typed or shared addresses.
- * The API checks again anyway.
- */
 export function RequiresAccess({
   module,
   action = "view",

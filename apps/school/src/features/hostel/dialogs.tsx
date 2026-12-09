@@ -32,8 +32,6 @@ import { EXEAT_KINDS, GENDERS, localInput, weekendTimes } from "./hostel";
 export const failureText = (failure: unknown) =>
   failure instanceof ApiError ? failure.message || FALLBACK_ERROR : FALLBACK_ERROR;
 
-// --- a hostel ---------------------------------------------------------------------------------
-
 export function HostelDialog({
   onClose,
   overview,
@@ -216,8 +214,6 @@ export function HostelDialog({
   );
 }
 
-// --- a bed ------------------------------------------------------------------------------------
-
 export function BoarderDialog({
   onClose,
   hostels,
@@ -227,10 +223,8 @@ export function BoarderDialog({
 }: {
   onClose: () => void;
   hostels: Hostel[];
-  /** Changing this boarder; leave out to add one. */
   boarder?: Boarder;
   hostelId?: string;
-  /** Adding this student (from their profile). */
   student?: PickedStudent;
 }) {
   const [student, setStudent] = useState<PickedStudent[]>(given ? [given] : []);
@@ -375,8 +369,6 @@ export function BoarderDialog({
   );
 }
 
-// --- an exeat ---------------------------------------------------------------------------------
-
 export function ExeatDialog({
   onClose,
   hostels,
@@ -385,9 +377,7 @@ export function ExeatDialog({
   studentId = "",
 }: {
   onClose: () => void;
-  /** The hostels this person runs. */
   hostels: Hostel[];
-  /** Changing (or extending) this exeat. */
   exeat?: Exeat;
   hostelId?: string;
   studentId?: string;

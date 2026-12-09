@@ -2,12 +2,9 @@ import { ImageResponse } from "next/og";
 
 import { schoolBrand } from "@/lib/school-brand";
 
-/** The installed app's icons (P1): the school's first letter on its colour. "maskable" keeps
- * the letter inside the middle 80%, which phones may crop to a circle or squircle. */
-
 const SIZES: Record<string, { px: number; maskable: boolean }> = {
   "96": { px: 96, maskable: false },
-  "180": { px: 180, maskable: true }, // apple-touch-icon: iOS rounds the corners itself
+  "180": { px: 180, maskable: true },
   "192": { px: 192, maskable: false },
   "512": { px: 512, maskable: false },
   maskable: { px: 512, maskable: true },

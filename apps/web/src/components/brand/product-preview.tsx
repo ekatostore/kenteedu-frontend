@@ -17,11 +17,6 @@ const attendance = [
   { label: "JHS", percent: 95, tone: "bg-accent" },
 ];
 
-/**
- * The hero's product collage — a head teacher's dashboard and the parent app — built in
- * HTML/CSS rather than as screenshots, so it is sharp at any size and weighs almost nothing.
- * It is exposed as a single image with a text description; the inner text is not read twice.
- */
 export function ProductPreview({ className }: { className?: string }) {
   return (
     <div
@@ -29,7 +24,6 @@ export function ProductPreview({ className }: { className?: string }) {
       aria-label={`Preview of ${siteConfig.name}: a head teacher’s dashboard showing 1,248 students, 96.4% attendance and 78% of fees collected, next to the parent app showing a fee balance of GH₵ 450.00 with a Pay with MoMo button.`}
       className={cn("relative min-h-[27.5rem] w-full select-none", className)}
     >
-      {/* Dashboard */}
       <div className="absolute top-5 right-0 bottom-0 left-7.5 flex overflow-hidden rounded-2xl bg-surface shadow-xl">
         <div className="flex w-30 shrink-0 flex-col gap-2.5 bg-brand px-3 pb-4">
           <KenteStripe size="sm" className="-mx-3 mb-2 w-auto" />
@@ -81,7 +75,6 @@ export function ProductPreview({ className }: { className?: string }) {
         </div>
       </div>
 
-      {/* Parent app */}
       <div className="absolute -bottom-2.5 left-0 w-47.5 rounded-4xl bg-ink-deep p-1.75 shadow-xl">
         <div className="overflow-hidden rounded-[1.375rem] bg-surface">
           <div className="relative bg-brand px-3 pt-4.5 pb-3 font-display text-[0.9375rem] font-semibold text-white">

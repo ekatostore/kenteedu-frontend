@@ -38,7 +38,6 @@ const td = "px-3 py-3 align-middle text-body-sm";
 const control = "flex flex-col gap-1";
 const labelClass = "font-sans text-label text-muted";
 
-/** "Tue 1 Dec". */
 function examDay(value: string): string {
   const date = parseDay(value);
   return `${date.toLocaleDateString("en-GB", { weekday: "short" })} ${dayMonth(date)}`;
@@ -412,7 +411,6 @@ function Timetable() {
   );
 }
 
-/** Exam timetable (06/14). */
 export function ExamTimetablePage() {
   return <Timetable />;
 }

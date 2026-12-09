@@ -8,10 +8,6 @@ export function isEmail(value: string): boolean {
   return emailFormat.safeParse(value).success;
 }
 
-/**
- * A required email address or Ghana phone number, with one clear message per problem.
- * Anything containing "@" is checked as an email; everything else as a phone number.
- */
 export function emailOrGhanaPhone(emptyMessage = "Enter your email address or phone number.") {
   return z
     .string()

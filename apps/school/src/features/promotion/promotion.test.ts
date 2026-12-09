@@ -44,7 +44,6 @@ describe("promotion", () => {
       leaving: 0,
       total: 20,
     });
-    // Graduating P6 instead moves its count.
     expect(planSummary(rows, { targets: { p6a: "graduate" }, excluded: ["x"] }).graduating).toBe(
       18,
     );

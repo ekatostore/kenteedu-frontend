@@ -24,7 +24,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-/** Marketing icons for each module id in src/config/modules.ts. */
 export const moduleIcons: Record<string, LucideIcon> = {
   students: GraduationCap,
   staff: BriefcaseBusiness,

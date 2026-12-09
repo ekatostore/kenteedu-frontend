@@ -240,7 +240,6 @@ function FilterBar({
 const th = "px-3 py-3 font-bold";
 const td = "px-3 py-4 align-middle text-body-sm text-ink";
 
-/** The bulk actions that make sense for what's ticked. */
 function bulkChoices(users: SchoolUser[]): BulkAction[] {
   const choices: BulkAction[] = [];
   if (users.some((user) => user.status === "active")) choices.push("reset_password");
@@ -258,13 +257,11 @@ function UsersList() {
   const filters = userFiltersFrom(params);
   const search = userSearch(filters);
   const users = useUsers(userQuery(filters));
-  // The role names come from Roles & permissions; without it, the menus can't offer roles.
   const roles = useRoles(can("roles"));
   const [now] = useState(() => new Date());
 
   const [selected, setSelected] = useState<ReadonlyMap<string, SchoolUser>>(new Map());
   const [selectedFor, setSelectedFor] = useState(search);
-  // A new search or page starts a new selection.
   if (selectedFor !== search) {
     setSelectedFor(search);
     setSelected(new Map());
@@ -532,7 +529,6 @@ function UsersList() {
   );
 }
 
-/** Settings → Users (09/03): everyone with an account, their roles and access. */
 export function UsersPage() {
   const { can } = useSession();
   if (!can("users")) {

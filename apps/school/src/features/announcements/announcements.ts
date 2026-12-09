@@ -7,8 +7,6 @@ import type {
   SmsInfo,
 } from "./api";
 
-/** Announcements (07/01, 07/02). */
-
 export const AUDIENCE_CHIPS = [
   { value: "", label: "All" },
   { value: "everyone", label: "Everyone" },
@@ -20,7 +18,6 @@ export const AUDIENCE_CHIPS = [
 
 export const CHANNEL_LABELS: Record<string, string> = { app: "In-app", sms: "SMS", email: "Email" };
 
-/** The API schedules up to 90 days ahead. */
 export const MAX_SCHEDULE_DAYS = 90;
 export const ATTACHMENT_TYPES = ["application/pdf", "image/png", "image/jpeg"];
 export const ATTACHMENT_LIMIT = 10 * 1024 * 1024;
@@ -30,7 +27,6 @@ export interface ComposeValues {
   body: string;
   audience: string;
   classes: string[];
-  /** Audience "guardians" (G4): chosen on the Students list. */
   students: string[];
   include_parents: boolean;
   include_class_teachers: boolean;
@@ -48,7 +44,6 @@ export type ComposeErrors = Partial<
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
-/** "2026-11-25" and "18:00" in the browser's time (Ghana is GMT all year). */
 export function localParts(value: string | Date): { date: string; time: string } {
   const at = typeof value === "string" ? new Date(value) : value;
   return {
@@ -66,7 +61,6 @@ export function composeValuesFrom(
   students: string[] = [],
 ): ComposeValues {
   const audiences = options.audiences.map((audience) => audience.key);
-  // "Message guardians" on the Students list starts a new one for those students' guardians.
   const fromList = item === null && students.length > 0;
   const first = fromList
     ? "guardians"
@@ -83,7 +77,6 @@ export function composeValuesFrom(
     students: item ? (item.students ?? []).map((student) => student.id) : students,
     include_parents: item?.include_parents ?? true,
     include_class_teachers: item?.include_class_teachers ?? true,
-    // Many guardians have no app, so a message to chosen guardians starts with SMS too.
     channels: item?.channels ?? (fromList && canText ? ["app", "sms"] : ["app"]),
     attachment: item?.attachment ?? null,
     pinned: item?.pinned ?? false,
@@ -148,12 +141,10 @@ export function estimateBody(values: ComposeValues): EstimateBody {
   };
 }
 
-/** "Guardians of 3 chosen students" */
 export function guardiansLabel(count: number): string {
   return `Guardians of ${count} chosen ${count === 1 ? "student" : "students"}`;
 }
 
-/** The line under each channel: "Free · 80 recipients", "80 messages · about 160 credits". */
 export function channelLine(channel: string, estimate: Estimate | undefined): string {
   if (!estimate) return "";
   if (channel === "app")
@@ -165,7 +156,6 @@ export function channelLine(channel: string, estimate: Estimate | undefined): st
   return "";
 }
 
-/** "148 / 160 characters · 1 SMS". */
 export const smsLine = (info: SmsInfo) =>
   `${info.characters} / ${info.limit} characters · ${info.parts} SMS${info.parts === 1 ? "" : " each"}`;
 
@@ -180,7 +170,6 @@ export function checkAttachment(file: File): string | null {
   return null;
 }
 
-/** The send button's words for what will happen. */
 export function sendLabel(values: Pick<ComposeValues, "delivery">) {
   return values.delivery === "schedule" ? "Schedule announcement" : "Send announcement";
 }

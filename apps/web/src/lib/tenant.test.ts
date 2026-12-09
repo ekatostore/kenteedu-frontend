@@ -19,8 +19,8 @@ describe("normalizeSchoolAddress", () => {
 
   it.each([
     "",
-    "Northbridge Academy", // a name, not an address
-    "a", // too short
+    "Northbridge Academy",
+    "a",
     "-northbridge",
     "north_bridge",
     "www.schools.example.com",
@@ -43,7 +43,6 @@ describe("isSchoolSlug", () => {
 describe("school addresses", () => {
   it("builds the host and URL from the configured root domain", () => {
     expect(schoolHost("northbridge", ROOT)).toBe("northbridge.schools.example.com");
-    // The test environment uses http://localhost:3000 and root localhost:3000.
     expect(schoolUrl("northbridge", "dashboard")).toBe(
       "http://northbridge.localhost:3000/dashboard",
     );

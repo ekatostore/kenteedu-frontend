@@ -268,8 +268,6 @@ function Messages({ id }: { id: string }) {
   const [composing, setComposing] = useState(false);
   return (
     <>
-      {/* On a phone or tablet an open conversation takes the screen (its header has a back
-          button); the page heading comes back with the list. */}
       <div className={cn(id && "hidden lg:block")}>
         <PageHeader
           eyebrow="Communication / Messages"
@@ -293,8 +291,6 @@ function Messages({ id }: { id: string }) {
           }
         />
       </div>
-      {/* One screen tall at most: the list and the conversation scroll inside it, and the
-          composer stays in view. overflow-clip (not hidden): nothing can scroll the frame. */}
       <div
         data-messages-frame
         className={cn(
@@ -323,7 +319,6 @@ function Messages({ id }: { id: string }) {
   );
 }
 
-/** Messages & chat (07/04, C1): the optional Messaging module. */
 export function MessagesPage({ id = "" }: { id?: string }) {
   return (
     <RequiresAccess module="messages">

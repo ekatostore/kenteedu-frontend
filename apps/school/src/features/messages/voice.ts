@@ -4,10 +4,6 @@ import { useEffect, useRef, useState } from "react";
 
 import { VOICE_SECONDS } from "./messages";
 
-/** Voice notes (C1): recorded in the browser at about 32 kbps, so two minutes is about
- * half a megabyte. WebM/Opus where the browser has it (Chrome, Android, Firefox), MP4/AAC
- * on iPhone and Safari. */
-
 const TYPES = ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4"];
 
 export function pickVoiceType(supported: (type: string) => boolean): string | undefined {
@@ -37,7 +33,6 @@ interface Media {
   keep: boolean;
 }
 
-/** Let go of the microphone. */
 function release(media: Media) {
   window.clearInterval(media.timer);
   for (const track of media.stream?.getTracks() ?? []) track.stop();
@@ -57,7 +52,6 @@ export function useRecorder() {
   });
   const url = state.kind === "ready" ? state.url : null;
 
-  // Let go of the microphone if the composer goes away mid-recording.
   useEffect(() => {
     const media = ref.current;
     return () => {
@@ -113,7 +107,7 @@ export function useRecorder() {
     media.timer = window.setInterval(() => {
       const seconds = (Date.now() - media.started) / 1000;
       if (seconds >= VOICE_SECONDS) {
-        media.recorder?.stop(); // two minutes at most
+        media.recorder?.stop();
         return;
       }
       setState({ kind: "recording", seconds });

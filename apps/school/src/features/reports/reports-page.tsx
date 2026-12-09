@@ -222,7 +222,6 @@ function DownloadForm({ report, onClose }: { report: Report; onClose: () => void
   );
 }
 
-/** Reports & analytics (04/06): the reports this role may download, in sections. */
 export function ReportsPage() {
   const catalogue = useCatalogue();
   const [q, setQ] = useState("");

@@ -9,10 +9,6 @@ import type { Rule } from "./password-rules";
 
 const STRENGTH_WORDS = ["Too weak", "Weak", "Fair", "Good", "Strong"];
 
-/**
- * The bar and checklist under a new password (03/11). The bar is decorative; the words and
- * the list say the same for screen readers.
- */
 export function PasswordChecklist({
   id,
   rules,
@@ -51,10 +47,6 @@ export function PasswordChecklist({
   );
 }
 
-/**
- * The 6-digit code (03/12). One field rather than six boxes, so pasting, the phone's
- * "from Messages" suggestion and screen readers all just work.
- */
 export function CodeField({
   value,
   onChange,
@@ -66,7 +58,6 @@ export function CodeField({
   onChange: (value: string) => void;
   error?: string;
   label?: string;
-  /** Move focus here when the step appears: it's the only thing the person came to type. */
   focusFirst?: boolean;
 }) {
   const input = useRef<HTMLInputElement>(null);
@@ -91,7 +82,6 @@ export function CodeField({
   );
 }
 
-/** Seconds left before another code can be asked for; restart() starts it again. */
 export function useCountdown(initialSeconds: number) {
   const [until, setUntil] = useState(() => Date.now() + initialSeconds * 1000);
   const [now, setNow] = useState(() => Date.now());

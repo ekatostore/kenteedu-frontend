@@ -6,7 +6,6 @@ export interface DatabaseFilters {
   status: string;
 }
 
-/** The list comes whole from the API, so 02/09's search and filters work in the browser. */
 export function filterDatabases(
   rows: readonly DatabaseRow[],
   filters: DatabaseFilters,
@@ -20,7 +19,6 @@ export function filterDatabases(
   );
 }
 
-/** Failed migrations first, then the rest by name: what needs attention is at the top. */
 export function sortForAttention(rows: readonly DatabaseRow[]): DatabaseRow[] {
   const weight = (row: DatabaseRow) =>
     row.status === "migration_failed"

@@ -57,7 +57,6 @@ function Card({ id, title, children }: { id: string; title: string; children: Re
   );
 }
 
-/** "12 Jan 2027 – 23 Jul 2027". */
 function periodRange(quote: Quote): string {
   const { starts_on: starts, ends_on: ends } = quote.period;
   return `${dayMonth(starts)} ${starts.slice(0, 4)} – ${dayMonth(ends)} ${ends.slice(0, 4)}`;
@@ -169,7 +168,6 @@ function Summary({
   );
 }
 
-/** After choosing bank transfer (or when a credit already covers it). */
 function Done({ result }: { result: CheckoutResult }) {
   return (
     <div className="flex flex-col gap-5">
@@ -220,7 +218,6 @@ function RenewForm({ page }: { page: BillingPage }) {
   const quote = useQuote(plan, students);
   const counted = quote.data?.students_counted ?? 0;
 
-  // The first quote fills in the count; after that, typing asks again once it settles.
   if (quote.data && studentsText === "" && students === null) {
     setStudentsText(String(quote.data.students));
   }
@@ -265,8 +262,6 @@ function RenewForm({ page }: { page: BillingPage }) {
       },
       {
         onSuccess: (result) => {
-          // Paystack's own page takes the Mobile Money approval or the card.
-          // Only Paystack (or this app, for the local stand-in) is ever followed.
           if (result.checkout?.authorization_url) {
             const target = checkoutUrl(result.checkout.authorization_url, window.location.origin);
             if (target) window.location.assign(target);
@@ -526,7 +521,6 @@ function RenewBody() {
   return <RenewForm page={billing.data} />;
 }
 
-/** Renew or change plan (09/08). Works in read-only mode too, so a school can always renew. */
 export function RenewPage() {
   const { account } = useSession();
   return (

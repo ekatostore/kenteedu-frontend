@@ -30,14 +30,9 @@ function BackLink({ tone }: { tone: "onLight" | "onDark" }) {
   );
 }
 
-/**
- * Layout for sign-in screens. Large screens: a brand panel on the left and the form on
- * the right. Phones and tablets: a slim brand band on top, then the form.
- */
 export function AuthShell({ children }: { children: ReactNode }) {
   return (
     <div className="grid min-h-dvh bg-surface lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      {/* Brand panel — decorative context, so it sits outside <main>. */}
       <aside
         data-surface="dark"
         aria-label={`About ${siteConfig.name}`}
@@ -64,7 +59,6 @@ export function AuthShell({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="flex min-w-0 flex-col">
-        {/* Phones and tablets: compact brand band. */}
         <header data-surface="dark" className="bg-brand lg:hidden">
           <div className="flex items-center justify-between gap-4 px-5 py-3 sm:px-8">
             <Link href="/" aria-label={`${siteConfig.name} home`} className="rounded-lg">

@@ -10,7 +10,6 @@ import { STAGES, type Stage, type StageFilter } from "./stages";
 
 const BASE = `${CONSOLE}/onboarding`;
 
-/** Blank and missing text both become "" so the page never has to check for null. */
 const text = z
   .string()
   .nullish()
@@ -146,11 +145,8 @@ const hostsSchema = z.object({
 
 export type Host = z.infer<typeof hostsSchema>["hosts"][number];
 
-// --- queries -----------------------------------------------------------------------------------
-
 export interface RequestFilters {
   stage: StageFilter;
-  /** "" anyone, "me", "none", or a team member's id. */
   owner: string;
   q: string;
   page: number;
@@ -168,7 +164,6 @@ export const onboardingKeys = {
   hosts: (date: string) => ["console", "onboarding", "hosts", date] as const,
 };
 
-/** The query string the list and the export share. */
 export function filterQuery(filters: Omit<RequestFilters, "page">) {
   return {
     stage: filters.stage === "all" ? undefined : filters.stage,
@@ -234,9 +229,6 @@ export function useHosts(date: string, enabled: boolean) {
   });
 }
 
-// --- changes -----------------------------------------------------------------------------------
-
-/** After any change: the request itself is set from the answer, everything around it reloads. */
 function useAfterChange(id: string) {
   const client = useQueryClient();
   return (detail?: RequestDetail) => {
@@ -259,7 +251,6 @@ export function useAssign(id: string) {
 
 export interface TransitionInput {
   to: Stage;
-  /** The stage on screen; the API answers 409 stage_changed if someone moved it since. */
   expected: Stage;
   reason?: string;
 }
@@ -274,7 +265,6 @@ export function useTransition(id: string) {
         { schema: requestDetailSchema },
       ),
     onSuccess: after,
-    // A 409 means the page is out of date: reload it either way.
     onError: () => after(),
   });
 }
@@ -313,7 +303,6 @@ export function useScheduleDemo(id: string) {
       void client.invalidateQueries({ queryKey: [...onboardingKeys.all, "hosts"] });
     },
     onError: () => {
-      // Someone else may have taken the slot: show the host's day as it is now.
       void client.invalidateQueries({ queryKey: [...onboardingKeys.all, "hosts"] });
     },
   });
@@ -332,7 +321,6 @@ export function useCancelDemo(id: string) {
   });
 }
 
-/** "I've looked at the list": resets "N new requests since you last looked". */
 export function markRequestsSeen(): Promise<unknown> {
   return api.post(`${BASE}/requests/mark-seen/`);
 }

@@ -1,17 +1,13 @@
 export type FieldErrors = Readonly<Record<string, readonly string[]>>;
 
 interface ApiErrorInit {
-  /** HTTP status code, or 0 when the request never reached the server. */
   status: number;
-  /** Stable, machine-readable code (from the API, or derived from the status). */
   code: string;
-  /** Human-readable message that is safe to show to the user. */
   message: string;
   fieldErrors?: FieldErrors;
   cause?: unknown;
 }
 
-/** The only error type the API client throws (except caller-initiated aborts). */
 export class ApiError extends Error {
   override readonly name = "ApiError";
   readonly status: number;
@@ -58,14 +54,6 @@ function toMessages(value: unknown): string[] {
   return [];
 }
 
-/**
- * Normalise an error response into an {@link ApiError}.
- *
- * Understands Django REST Framework's shapes:
- *   `{ "detail": "..." }`, `{ "field": ["..."] }` and `{ "non_field_errors": ["..."] }`,
- * plus `{ "field_errors": { "code": ["..."] } }` for fields named like the envelope's keys.
- * Non-JSON bodies (e.g. an HTML error page) are never echoed to the user.
- */
 export function toApiError(status: number, body: unknown): ApiError {
   const fallback = status >= 500 ? SERVER_ERROR_MESSAGE : CLIENT_ERROR_MESSAGE;
 
@@ -74,7 +62,6 @@ export function toApiError(status: number, body: unknown): ApiError {
   }
 
   const fieldErrors: Record<string, string[]> = {};
-  // Nested serializers return nested objects: { contact: { email: ["…"] } } → "contact.email".
   const collect = (source: Record<string, unknown>, prefix: string, skipReserved: boolean) => {
     for (const [key, value] of Object.entries(source)) {
       if (skipReserved && !prefix && RESERVED_KEYS.has(key)) continue;
@@ -83,7 +70,6 @@ export function toApiError(status: number, body: unknown): ApiError {
         collect(value, path, false);
         continue;
       }
-      // A list of nested objects ({ plans: [{}, { price: ["…"] }] }) → "plans.1.price".
       if (Array.isArray(value) && value.some(isRecord)) {
         value.forEach((item, index) => {
           if (isRecord(item)) collect(item, `${path}.${index}`, false);
@@ -94,10 +80,7 @@ export function toApiError(status: number, body: unknown): ApiError {
       if (messages.length > 0) fieldErrors[path] = messages;
     }
   };
-  // The envelope's own keys (code, detail…) aren't fields…
   collect(body, "", true);
-  // …except under field_errors, where the API puts fields that are themselves called
-  // "code" or "detail" (a subject's code), so they can't clash with the envelope.
   if (isRecord(body.field_errors)) collect(body.field_errors, "", false);
 
   const hasFieldErrors = Object.keys(fieldErrors).length > 0;

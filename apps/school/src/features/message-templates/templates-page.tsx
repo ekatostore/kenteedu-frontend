@@ -545,7 +545,6 @@ function Templates() {
   );
 }
 
-/** Message templates (07/06). */
 export function TemplatesPage() {
   return (
     <RequiresAccess module="announcements">

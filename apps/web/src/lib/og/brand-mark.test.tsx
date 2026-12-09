@@ -1,13 +1,8 @@
-// @vitest-environment node
 import { isValidElement, type CSSProperties, type ReactElement } from "react";
 import { describe, expect, it } from "vitest";
 
 import { BrandMark } from "./brand-mark";
 
-/**
- * The image renderer behind icons and share cards (next/og) crashes the build on a style
- * value of `undefined` ("Cannot read properties of undefined (reading 'split')").
- */
 function styleOf(element: unknown): CSSProperties {
   expect(isValidElement(element)).toBe(true);
   return (element as ReactElement<{ style: CSSProperties }>).props.style;

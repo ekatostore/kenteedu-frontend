@@ -6,11 +6,6 @@ import { z } from "zod";
 import { meQueryKey } from "@/features/auth/session";
 import { api } from "@/lib/api";
 
-/**
- * The school's own subscription with KenteEdu (backend apps/billing/views.py): Settings →
- * Subscription (09/07) and Renew or change plan (09/08). These keep working in read-only mode
- * (09/09), so a school can always renew.
- */
 const BILLING = "v1/billing";
 
 const text = z
@@ -18,7 +13,6 @@ const text = z
   .nullish()
   .transform((value) => value ?? "");
 
-/** Money arrives as strings ("31200.00"). */
 const money = z.union([z.string(), z.number()]).transform(String);
 
 const planSchema = z.object({
@@ -195,7 +189,6 @@ export type CheckoutResult = z.infer<typeof checkoutResultSchema>;
 
 const verifySchema = z.object({
   reference: z.string(),
-  /** pending, paid, failed or abandoned. */
   status: z.string(),
   status_label: text,
   amount: money,
@@ -222,7 +215,6 @@ export function useBilling(enabled = true) {
   });
 }
 
-/** The order summary for a plan and student count (null: the API's own count). */
 export function useQuote(plan: string, students: number | null) {
   return useQuery({
     queryKey: billingKeys.quote(plan, students),
@@ -251,15 +243,10 @@ export function useCheckout() {
   return useMutation({
     mutationFn: (input: CheckoutInput) =>
       api.post(`${BILLING}/checkout/`, input, { schema: checkoutResultSchema }),
-    // The invoice may have been issued or replaced: the page and history follow.
     onSettled: () => void client.invalidateQueries({ queryKey: billingKeys.page }),
   });
 }
 
-/**
- * Back from Paystack (?checkout=<reference>): ask whether the payment went through. A
- * pending one is asked again every 4 seconds for up to a minute.
- */
 export function useVerifyCheckout(reference: string) {
   const client = useQueryClient();
   return useQuery({
@@ -274,7 +261,6 @@ export function useVerifyCheckout(reference: string) {
       );
       if (result.status === "paid") {
         void client.invalidateQueries({ queryKey: billingKeys.page });
-        // Paying can lift read-only mode and clears the banner.
         void client.invalidateQueries({ queryKey: meQueryKey });
       }
       return result;

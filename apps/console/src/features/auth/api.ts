@@ -38,7 +38,6 @@ export const authEndpoints = {
   setupComplete: `${CONSOLE}/auth/setup/complete/`,
 } as const;
 
-/** Sets the csrftoken cookie, which every POST needs (sign-in included). */
 export async function ensureCsrf(): Promise<void> {
   await api.get(authEndpoints.csrf);
 }

@@ -16,7 +16,6 @@ import {
 
 const DRAG_TYPE = "application/x-kente-lesson";
 
-/** What a drag carries: a lesson on the grid, or an unscheduled one. */
 export function setDragData(event: DragEvent, held: Held) {
   event.dataTransfer.setData(DRAG_TYPE, JSON.stringify(held));
   event.dataTransfer.setData("text/plain", held.label);
@@ -50,7 +49,6 @@ export function WeekGrid({
   kinds: { key: string; label: string }[];
   lessons: Lesson[];
   conflicts?: Map<number, string[]>;
-  /** The second line on each lesson: its teacher (a class's week) or its class (a teacher's). */
   show: "teacher" | "class";
   editing?: boolean;
   held?: Held | null;

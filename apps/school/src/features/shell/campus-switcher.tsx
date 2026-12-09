@@ -6,7 +6,6 @@ import { MapPin } from "lucide-react";
 
 import { useSession } from "@/features/auth/session";
 
-/** The cookie the API reads on every request (apps/campuses/services.py). */
 export const CAMPUS_COOKIE = "campus";
 
 function remember(id: string) {
@@ -14,8 +13,6 @@ function remember(id: string) {
   document.cookie = `${CAMPUS_COOKIE}=${encodeURIComponent(id)}; path=/; ${expires}; samesite=lax`;
 }
 
-/** Multi-Campus: which campus the whole app shows (04/01's "campus switcher"). Every list,
- * figure and report follows it, because the API reads the cookie on each request. */
 export function CampusSwitcher() {
   const { account } = useSession();
   const client = useQueryClient();

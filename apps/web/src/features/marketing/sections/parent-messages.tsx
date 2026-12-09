@@ -4,7 +4,6 @@ import { MessageTabs } from "../components/message-tabs";
 import { SectionHeading } from "../components/section-heading";
 import { parentMessageFacts, parentMessages, SMS_SENDER } from "../content/parent-messages";
 
-/** "What parents receive": the SMS a parent gets on a basic phone, by type. */
 export function ParentMessages() {
   return (
     <section

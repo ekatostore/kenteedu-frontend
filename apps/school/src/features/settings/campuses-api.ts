@@ -5,8 +5,6 @@ import { z } from "zod";
 
 import { api } from "@/lib/api";
 
-/** Settings → Campuses: backend apps/campuses/views.py. */
-
 const text = z
   .string()
   .nullish()
@@ -71,7 +69,6 @@ export function useCampusAccess(enabled: boolean) {
 
 function useAfter() {
   const client = useQueryClient();
-  // The session (/me) carries the switcher's choices, and class lists show campuses.
   return () => void client.invalidateQueries({ queryKey: [] });
 }
 

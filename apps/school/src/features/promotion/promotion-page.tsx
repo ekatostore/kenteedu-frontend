@@ -697,7 +697,6 @@ function PromotionFlow() {
   const params = useSearchParams();
   const filters = promotionFiltersFrom(params);
   const preview = usePromotionPreview(previewQuery(filters));
-  // A run started here, until it's dismissed; otherwise the year's running or finished one.
   const [started, setStarted] = useState<string | null>(null);
 
   const change = useCallback(
@@ -762,7 +761,6 @@ function WholeSchoolOnly({ children }: { children: ReactNode }) {
   return children;
 }
 
-/** Promote students at year end (05/08). */
 export function PromotionPage() {
   return (
     <>

@@ -1,8 +1,3 @@
-/**
- * Settings → Audit log, Recycle bin and Integrations: filters kept in the address, and the
- * words and colours the pages show. Pure functions.
- */
-
 type Tone = "neutral" | "success" | "warning" | "danger" | "info" | "brand" | "accent";
 
 function page(params: URLSearchParams): number {
@@ -25,9 +20,6 @@ function search(entries: [string, string | number][]): string {
   return query ? `?${query}` : "";
 }
 
-// --- Audit log --------------------------------------------------------------------------------
-
-/** ?q=…&who=…&category=…&since=YYYY-MM-DD&until=YYYY-MM-DD&page=2 */
 export interface AuditFilters {
   q: string;
   who: string;
@@ -59,7 +51,6 @@ export function auditSearch(filters: AuditFilters): string {
   ]);
 }
 
-/** What the API is asked for (the export takes the same, without the page). */
 export function auditQuery(filters: AuditFilters, { withPage = true } = {}) {
   return {
     q: filters.q.trim() || undefined,
@@ -71,7 +62,6 @@ export function auditQuery(filters: AuditFilters, { withPage = true } = {}) {
   };
 }
 
-/** "From" after "To" is a mistake the page points out instead of asking the API. */
 export function datesProblem(filters: Pick<AuditFilters, "since" | "until">): string | null {
   if (filters.since && filters.until && filters.since > filters.until) {
     return "The start date is after the end date.";
@@ -109,7 +99,6 @@ const SUCCESS = [
 const PUBLISHED = ["published", "launched", "generated", "promoted"];
 const SENT = ["sent", "scheduled", "emailed", "exported", "downloaded", "printed"];
 
-/** The badge colour for an action (09/05): deleted red, created green, sent blue… */
 export function actionTone(action: string, category = ""): Tone {
   const verb = action.slice(action.indexOf(".") + 1);
   const has = (words: string[]) => words.some((word) => verb.includes(word));
@@ -122,14 +111,10 @@ export function actionTone(action: string, category = ""): Tone {
   return "neutral";
 }
 
-/** The footer's "Kept for 7 years". */
 export function keptLine(years: number): string {
   return `Kept for ${years} year${years === 1 ? "" : "s"}`;
 }
 
-// --- Recycle bin ------------------------------------------------------------------------------
-
-/** ?q=…&type=…&page=2 */
 export interface BinFilters {
   q: string;
   type: string;
@@ -156,26 +141,22 @@ export function binQuery(filters: BinFilters) {
   };
 }
 
-/** "Auto-removed in": "29 days", "1 day", "Today". */
 export function removedIn(daysLeft: number): string {
   if (daysLeft <= 0) return "Today";
   return `${daysLeft} day${daysLeft === 1 ? "" : "s"}`;
 }
 
-/** The days-left colour: red in the last week, amber in the second. */
 export function removedTone(daysLeft: number): Tone {
   if (daysLeft <= 7) return "danger";
   if (daysLeft <= 14) return "warning";
   return "neutral";
 }
 
-/** "With 3 linked records" under a grade level whose classes come back with it. */
 export function linkedLine(linked: number): string {
   if (linked <= 0) return "";
   return `With ${linked} linked record${linked === 1 ? "" : "s"}`;
 }
 
-/** What happened after Restore or Delete permanently. */
 export function outcomeLine(
   kind: "restore" | "purge",
   done: number,
@@ -197,9 +178,6 @@ export function outcomeLine(
   return { tone: "warning", text: `${text} ${items(failed)} couldn’t be done (see below).` };
 }
 
-// --- Integrations -----------------------------------------------------------------------------
-
-/** "8,212 of 10,000 left" for this billing period's SMS credits. */
 export function creditsLine(
   credits: { allowance: number; left: number } | null,
   format: (n: number) => string,
@@ -208,17 +186,13 @@ export function creditsLine(
   return `${format(credits.left)} of ${format(credits.allowance)} left`;
 }
 
-/** The share of credits used, 0–100, for the bar under the figure. */
 export function creditsUsedPercent(credits: { allowance: number; used: number } | null): number {
   if (!credits || credits.allowance <= 0) return 0;
   return Math.min(100, Math.round((100 * credits.used) / credits.allowance));
 }
 
-// --- Parents' online payments ---------------------------------------------------------------
-
 export type OnlineState = "unavailable" | "module_off" | "not_set_up" | "off" | "on";
 
-/** Where the Mobile Money & cards card stands. */
 export function onlineState(payments: {
   available: boolean;
   fees_module: boolean;
@@ -239,7 +213,6 @@ export interface SettlementValues {
   password: string;
 }
 
-/** The settlement form's checks before sending (the API checks again with Paystack). */
 export function settlementProblems(
   values: SettlementValues,
 ): Partial<Record<keyof SettlementValues, string>> {

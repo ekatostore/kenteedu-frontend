@@ -287,7 +287,6 @@ function Feed() {
   );
   const [search, setSearch] = useSearchBox(q, applySearch);
 
-  // What's been on screen for a moment counts as read.
   const unread = (list.data?.results ?? []).filter((item) => !item.read).map((item) => item.id);
   const unreadKey = unread.join(",");
   const { mutate: mark } = markRead;
@@ -375,7 +374,6 @@ function Feed() {
   );
 }
 
-/** Announcements feed (07/01). */
 export function AnnouncementsPage() {
   const { can, account } = useSession();
   return (

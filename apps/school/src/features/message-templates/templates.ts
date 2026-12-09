@@ -1,7 +1,5 @@
 import type { Template, TemplateChanges } from "./api";
 
-/** Message templates (07/06). */
-
 export const CHANNEL_NAMES: Record<string, string> = { sms: "SMS", email: "Email", app: "App" };
 
 export const TEMPLATE_LIMITS = {
@@ -27,14 +25,12 @@ export const draftFrom = (template: Template): TemplateDraft => ({
   auto: template.auto,
 });
 
-/** "SMS · Email" in the order the screen uses. */
 export const channelsLabel = (channels: string[]) =>
   ["sms", "email", "app"]
     .filter((channel) => channels.includes(channel))
     .map((channel) => CHANNEL_NAMES[channel])
     .join(" · ");
 
-/** What changed, as the API takes it. */
 export function templateChanges(template: Template, draft: TemplateDraft): TemplateChanges {
   const changes: TemplateChanges = {};
   const saved = draftFrom(template);
@@ -49,13 +45,11 @@ export function templateChanges(template: Template, draft: TemplateDraft): Templ
   return changes;
 }
 
-/** Placeholders typed that this template can't fill, e.g. "{amount}" on "Student absent". */
 export function unknownPlaceholders(value: string, allowed: string[]): string[] {
   const found = [...value.matchAll(/\{([a-z_]+)\}/g)].map((match) => match[1] ?? "");
   return [...new Set(found.filter((name) => name && !allowed.includes(name)))].sort();
 }
 
-/** Put a placeholder where the cursor is (or at the end). */
 export function insertAt(value: string, token: string, start: number | null, end: number | null) {
   const from = start ?? value.length;
   const to = end ?? from;

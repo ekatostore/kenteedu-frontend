@@ -2,7 +2,6 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { gotoReady } from "./support/navigation";
 
-/** Press Tab until `target` has focus (fails after `limit` presses). */
 async function tabTo(page: Page, target: Locator, limit = 40) {
   for (let presses = 0; presses < limit; presses += 1) {
     if (await target.evaluate((element) => element === document.activeElement)) return;

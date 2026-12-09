@@ -119,7 +119,6 @@ function Loader({ schoolId, onDone }: { schoolId: string; onDone: () => void }) 
   return <ChangePlanForm detail={detail.data} onDone={onDone} />;
 }
 
-/** "Change plan" (02/06, 02/08): the plan from the next renewal, and the discount. */
 export function ChangePlanDialog({
   school,
   open,

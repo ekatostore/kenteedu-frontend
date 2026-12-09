@@ -63,7 +63,6 @@ function Figures({ data }: { data: Data }) {
   );
 }
 
-/** 04/03: staff who see their own classes. */
 export function TeacherDashboard({ data }: { data: Data }) {
   const { widgets } = data;
   const actions = data.actions

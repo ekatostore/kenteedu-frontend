@@ -1,8 +1,3 @@
-/**
- * "Several (paste a list)" on Invite users (09/11): one person per line, as
- * "Full name, email or phone, role" (commas or tabs, so a spreadsheet's rows paste in).
- * The role is optional; it can be the role's name ("Teacher") or its key.
- */
 export interface PastedRow {
   line: number;
   full_name: string;
@@ -32,7 +27,6 @@ export function parseList(text: string): PasteResult {
     if (!raw.trim()) return;
     const parts = raw.split(raw.includes("\t") ? "\t" : ",").map((part) => part.trim());
     const [first = "", second = "", third = ""] = parts;
-    // Some lists put the contact first.
     const [full_name, identifier] =
       looksLikeContact(first) && !looksLikeContact(second) ? [second, first] : [first, second];
     if (full_name.replace(/\s+/g, " ").length < 2) {

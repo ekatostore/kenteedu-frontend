@@ -13,7 +13,6 @@ import { FALLBACK_ERROR } from "@/lib/api";
 import { useModules, useSaveModules } from "./api";
 import { SettingsFrame, TabError, TabLoading } from "./settings-shell";
 
-/** "Lb" for Library, "Fe" for Fees… the tile at the start of each row. */
 function tile(label: string): string {
   const letters = label.replace(/[^A-Za-z]/g, "");
   return `${letters.slice(0, 1).toUpperCase()}${letters.slice(1, 2).toLowerCase()}`;
@@ -26,7 +25,6 @@ function ModulesList({ data }: { data: ModuleState }) {
   const [message, setMessage] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
 
-  // While a change saves, the screen shows it already.
   const pending = save.isPending ? new Set(save.variables) : null;
   const isOn = (id: string, saved: boolean) => (pending ? pending.has(id) : saved);
   const count = data.optional.filter((item) => isOn(item.id, item.enabled)).length;
@@ -171,7 +169,6 @@ function ModulesTab() {
   return <ModulesList data={modules.data} />;
 }
 
-/** Settings → Modules (09/01): turn the optional modules on or off. */
 export function ModulesPage() {
   return (
     <SettingsFrame tab="modules">

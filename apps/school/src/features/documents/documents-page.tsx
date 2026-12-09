@@ -379,8 +379,6 @@ function Documents() {
   );
 }
 
-/** Documents (/documents): the library for everyone; the office also reviews parents'
- * uploads and watches expiry; staff see their own files; families their children's. */
 export function DocumentsPage() {
   return (
     <RequiresAccess module="documents">

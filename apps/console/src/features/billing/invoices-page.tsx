@@ -380,7 +380,6 @@ function Invoices() {
   );
 }
 
-/** Screen 02/08, Invoices tab. */
 export function InvoicesPage() {
   return (
     <RequiresPermission permission="billing.view" title="Subscriptions & invoices">

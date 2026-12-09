@@ -3,8 +3,6 @@ import { expect, test, type Page } from "@playwright/test";
 import { gotoReady } from "./support/navigation";
 import { publicPages } from "./support/routes";
 
-// Runs in the desktop project only (see playwright.config.ts): each test sets its own size.
-
 async function horizontalOverflow(page: Page) {
   return page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -38,7 +36,6 @@ test.describe("320px wide (WCAG reflow)", () => {
 });
 
 test.describe("200% text zoom", () => {
-  // 640px at 200% zoom lays out like 320px: content must still fit and stay readable.
   test.use({ viewport: { width: 640, height: 900 } });
 
   for (const path of ["/", "/pricing", "/request-to-join", "/sign-in"]) {

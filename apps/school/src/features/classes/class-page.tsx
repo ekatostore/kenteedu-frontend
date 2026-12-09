@@ -570,7 +570,6 @@ function ClassDetail({ id }: { id: string }) {
   );
 }
 
-/** One class (06/09): its students, subjects, timetable, registers and results. */
 export function ClassPage({ id }: { id: string }) {
   return (
     <RequiresAccess module="classes">

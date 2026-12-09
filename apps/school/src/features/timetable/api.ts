@@ -5,8 +5,6 @@ import { z } from "zod";
 
 import { api } from "@/lib/api";
 
-/** Timetable (06/04): backend apps/timetable/views.py. */
-
 const text = z
   .string()
   .nullish()
@@ -132,7 +130,6 @@ export function useOverview() {
   });
 }
 
-/** A class's week: the draft being edited ("current", editors) or the published one. */
 export function useClassWeek(classId: string, version: "current" | "published") {
   return useQuery({
     queryKey: timetableKeys.week(classId, version),
@@ -193,7 +190,6 @@ function send(classId: string, action: BuilderAction) {
   }
 }
 
-/** Every builder action answers with the class's week, which replaces what's on screen. */
 export function useBuilder(classId: string) {
   const client = useQueryClient();
   return useMutation({

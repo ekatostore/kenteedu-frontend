@@ -17,7 +17,6 @@ import { useAddNote, useNotes } from "./api";
 
 const MAX_LENGTH = 2000;
 
-/** Internal notes (02/12): only the platform team sees them. */
 export function NotesCard({ requestId }: { requestId: string }) {
   const { can } = useSession();
   const notes = useNotes(requestId);

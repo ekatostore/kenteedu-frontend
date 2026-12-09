@@ -9,7 +9,6 @@ import { telHref, whatsappHref } from "@/lib/phone";
 
 import type { RequestDetail } from "./api";
 
-/** One fact in a card's grid: a small grey label over the value. Empty values are left out. */
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   if (children === "" || children === null || children === undefined) return null;
   return (
@@ -58,7 +57,6 @@ export function SchoolCard({ request }: { request: RequestDetail }) {
   );
 }
 
-/** "Thu 26 Nov · Morning (8am – 12pm)", or whichever half is known. */
 function bestTime(request: RequestDetail): string {
   const day = request.preferred_date ? shortDay(request.preferred_date) : "";
   return [day, request.preferred_time_label].filter(Boolean).join(" · ");

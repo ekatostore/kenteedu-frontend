@@ -30,7 +30,6 @@ const th = "px-3 py-3 text-left font-sans text-caption font-bold text-muted uppe
 
 const day = (value: string) => `${dayMonth(value.slice(0, 10))} ${value.slice(0, 4)}`;
 
-/** Documents with what this person can do to each: download, open, change, delete, review. */
 export function DocumentTable({
   documents,
   options,
@@ -38,7 +37,6 @@ export function DocumentTable({
 }: {
   documents: Document[];
   options: DocumentOptions;
-  /** The second column: where the file is (folder or whose), or nothing. */
   show?: "where" | "none";
 }) {
   const confirm = useConfirm();
@@ -198,7 +196,6 @@ export function DocumentTable({
   );
 }
 
-/** A list of documents from the API, with paging. */
 export function DocumentList({
   query,
   options,
@@ -242,7 +239,6 @@ export function DocumentList({
   );
 }
 
-/** The Documents tab on a student's or a staff member's profile. */
 export function ProfileDocuments({
   owner,
   id,

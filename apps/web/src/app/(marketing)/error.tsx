@@ -13,10 +13,9 @@ interface ErrorPageProps {
   reset: () => void;
 }
 
-/** Shown in place of a marketing page that failed to render; the header and footer stay. */
 export default function MarketingError({ error, reset }: ErrorPageProps) {
   useEffect(() => {
-    Sentry.captureException(error); // off until NEXT_PUBLIC_SENTRY_DSN is set
+    Sentry.captureException(error);
     console.error(error);
   }, [error]);
 

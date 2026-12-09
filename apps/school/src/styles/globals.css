@@ -2,5 +2,4 @@
 @import "@repo/ui/styles/tokens.css";
 @import "@repo/ui/styles/base.css";
 
-/* Tailwind only scans this app by default: also generate the classes the shared components use. */
 @source "../../../../packages/ui/src";

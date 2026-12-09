@@ -5,8 +5,6 @@ import { z } from "zod";
 
 import { api } from "@/lib/api";
 
-/** Promote students (05/08): backend apps/people/yearend_views.py. */
-
 const text = z
   .string()
   .nullish()
@@ -101,7 +99,6 @@ export function usePromotionPreview(query: Record<string, string | undefined>) {
   });
 }
 
-/** Academic years for the From / To lists (needs Academic setup → view). */
 export function useYears(enabled: boolean) {
   return useQuery({
     queryKey: promotionKeys.years,
@@ -142,7 +139,6 @@ function useAfterRun() {
   };
 }
 
-/** A promotion, checked every 2 seconds while it runs. */
 export function usePromotionRun(id: string) {
   const after = useAfterRun();
   const client = useQueryClient();

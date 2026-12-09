@@ -1,9 +1,5 @@
 import { cn } from "@repo/ui/cn";
 
-/**
- * The school's logo, or its first letter on gold when it has none (03/02, the sidebar).
- * The logo comes from the API through this site's /api, so it's same-origin.
- */
 export function SchoolMark({
   name,
   initial,

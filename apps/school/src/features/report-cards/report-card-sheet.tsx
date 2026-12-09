@@ -44,7 +44,6 @@ function Box({
   );
 }
 
-/** The printed report card (06/08), drawn from the API's card. */
 export function ReportCardSheet({
   card,
   showDraftMarks = false,

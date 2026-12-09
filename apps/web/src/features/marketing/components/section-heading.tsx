@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/motion/reveal";
 
 export interface SectionHeadingProps {
-  /** Used for the section's aria-labelledby. */
   id: string;
   eyebrow: string;
   title: ReactNode;
@@ -13,10 +12,6 @@ export interface SectionHeadingProps {
   className?: string;
 }
 
-/**
- * Eyebrow + H2 + lead. Colours adapt automatically inside a data-surface="dark" section
- * (gold eyebrow, white title), so the same component serves light and dark sections.
- */
 export function SectionHeading({
   id,
   eyebrow,

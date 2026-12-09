@@ -8,15 +8,10 @@ import { distance as distances } from "@/config/motion";
 
 export interface ParallaxProps {
   children: ReactNode;
-  /** How far (px) the content drifts up while the page scrolls past it. */
   distance?: number;
   className?: string;
 }
 
-/**
- * Lets decorative content drift up slightly slower than the page as you scroll, for depth.
- * Starts at rest (no jump when the page loads) and stays still with reduced motion.
- */
 export function Parallax({ children, distance = distances.parallax, className }: ParallaxProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();

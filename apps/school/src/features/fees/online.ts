@@ -1,7 +1,5 @@
 import { fromPesewas, toPesewas } from "./fees";
 
-/** Paying online: the amount a parent chose, checked the way the API checks it. Pure. */
-
 export interface ChoiceLike {
   key: string;
   amount: string;
@@ -14,13 +12,11 @@ export interface OptionsLike {
   choices: ChoiceLike[];
 }
 
-/** The amount to pay: a listed choice, or "other" with what was typed. */
 export function chosenAmount(options: OptionsLike, choice: string, other: string): string {
   if (choice === "other") return other.trim();
   return options.choices.find((item) => item.key === choice)?.amount ?? "";
 }
 
-/** null when the amount is fine, else the sentence to show. */
 export function amountProblem(options: OptionsLike, amount: string): string | null {
   const pesewas = toPesewas(amount);
   if (pesewas === null || pesewas <= 0) return "Enter an amount in cedis, such as 250.00.";
@@ -37,20 +33,17 @@ export function amountProblem(options: OptionsLike, amount: string): string | nu
   return null;
 }
 
-/** What the amount is sent as: always two places ("250" → "250.00"). */
 export function amountToSend(amount: string): string {
   const pesewas = toPesewas(amount);
   return pesewas === null ? amount : fromPesewas(pesewas);
 }
 
-/** The first choice offered (an early-payment price when there is one). */
 export function defaultChoice(options: OptionsLike): string {
   return options.choices[0]?.key ?? "other";
 }
 
 export type CheckoutStatus = "pending" | "paid" | "failed" | "abandoned" | "attention";
 
-/** The note shown after Paystack sends the parent back. */
 export function checkoutText(
   status: CheckoutStatus,
   receipt: string | null,

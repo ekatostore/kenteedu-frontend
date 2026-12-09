@@ -10,11 +10,6 @@ function csrfToken(): string | undefined {
   return entry ? decodeURIComponent(entry.slice("csrftoken=".length)) : undefined;
 }
 
-/**
- * POST a form with a file in it (the school logo). The browser sets the multipart
- * boundary itself, so no Content-Type is given. Errors come back as ApiError, like the
- * rest of the API client.
- */
 export async function postForm<T>(path: string, form: FormData, schema: ZodType<T>): Promise<T> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), TIMEOUT_MS);

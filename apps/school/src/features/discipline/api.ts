@@ -6,8 +6,6 @@ import { z } from "zod";
 
 import { api } from "@/lib/api";
 
-/** Discipline: backend apps/discipline/views.py. */
-
 const text = z
   .string()
   .nullish()

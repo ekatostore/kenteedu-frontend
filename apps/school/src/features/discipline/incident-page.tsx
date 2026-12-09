@@ -268,7 +268,6 @@ function Loaded({ incident }: { incident: Incident }) {
   );
 }
 
-/** One discipline record (/discipline/<id>), where the parents' notification links. */
 export function IncidentPage({ id }: { id: string }) {
   const incident = useIncident(id);
   const data = incident.data;

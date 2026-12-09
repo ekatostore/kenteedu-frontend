@@ -6,8 +6,6 @@ import { z } from "zod";
 
 import { api } from "@/lib/api";
 
-/** Hostel: backend apps/hostel/views.py. */
-
 const text = z
   .string()
   .nullish()

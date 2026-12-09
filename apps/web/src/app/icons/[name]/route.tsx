@@ -1,6 +1,5 @@
 import { renderIcon, type IconVariant } from "@/lib/og/image";
 
-/** PNG icons for the web app manifest and structured data, generated once at build time. */
 const icons: Record<string, { size: number; variant: IconVariant }> = {
   "icon-192.png": { size: 192, variant: "rounded" },
   "icon-512.png": { size: 512, variant: "rounded" },

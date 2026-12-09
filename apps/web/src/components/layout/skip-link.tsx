@@ -1,4 +1,3 @@
-/** First focusable element on every page: lets keyboard users jump past the header. */
 export function SkipLink({ targetId = "main" }: { targetId?: string }) {
   return (
     <a

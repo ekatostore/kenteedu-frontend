@@ -2,7 +2,6 @@ import { Fragment } from "react";
 
 const PLACEHOLDER = /(\[[^\]]+\])/g;
 
-/** Plain text with [placeholders] highlighted so they are easy to find before launch. */
 export function LegalText({ text }: { text: string }) {
   const parts = text.split(PLACEHOLDER);
   return (

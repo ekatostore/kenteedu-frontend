@@ -2,8 +2,6 @@ import type { AcademicYear } from "@/features/setup/api";
 
 import type { CloseCheck, CloseScreen } from "./api";
 
-/** Close term & start the next (06/12): Checks → Carry over → Confirm. */
-
 export const CLOSE_STEPS = [
   { key: "checks", label: "Checks" },
   { key: "carry", label: "Carry over" },
@@ -12,14 +10,12 @@ export const CLOSE_STEPS = [
 
 export type CloseStep = (typeof CLOSE_STEPS)[number]["key"];
 
-/** The term to close next: the current year's first open term (the API closes them in order). */
 export function termToClose(years: AcademicYear[]) {
   const current = years.find((year) => year.status === "current");
   const term = current?.terms.find((item) => !item.closed_at);
   return current && term ? { year: current, term } : null;
 }
 
-/** Only the latest closed term of the current year can be reopened (the API's rule). */
 export function termToReopen(years: AcademicYear[]) {
   const current = years.find((year) => year.status === "current");
   const closed = current?.terms.filter((item) => item.closed_at) ?? [];
@@ -29,12 +25,10 @@ export function termToReopen(years: AcademicYear[]) {
 export const warningsIn = (checks: CloseCheck[]) =>
   checks.filter((check) => check.state !== "done");
 
-/** Check actions whose pages exist in this app. */
 const BUILT = ["/attendance", "/exams", "/report-cards", "/fees"];
 export const builtLink = (link: string) =>
   BUILT.some((path) => link === path || link.startsWith(`${path}/`));
 
-/** Draft years that start after the current one: where a year-end close can go. */
 export function nextYears(years: AcademicYear[]): AcademicYear[] {
   const current = years.find((year) => year.status === "current");
   return years
@@ -77,7 +71,6 @@ export function validateCarry(values: CarryValues, screen: CloseScreen): CarryEr
   return errors;
 }
 
-/** POST terms/<id>/close/. Warnings were seen on the Checks step, so they're closed anyway. */
 export function closeBody(values: CarryValues, screen: CloseScreen) {
   const force = warningsIn(screen.checks).length > 0;
   const keep = { keep_timetable: values.keep_timetable, keep_teachers: values.keep_teachers };

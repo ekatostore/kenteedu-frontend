@@ -71,7 +71,6 @@ function StatusBanner({ note }: { note: Note }) {
   return null;
 }
 
-/** The note as reviewers (and the teacher, once submitted) read and print it. */
 function NoteView({ note }: { note: Note }) {
   const filled = CURRICULUM_FIELDS.filter((field) => note[field.key].trim());
   return (
@@ -107,7 +106,6 @@ function NoteView({ note }: { note: Note }) {
           <ol className="mt-4 flex flex-col gap-4">
             {note.lessons.map((lesson, index) => (
               <li
-                // Lessons have no id of their own; their order is what identifies them.
                 key={`${index}-${lesson.date}`}
                 className="rounded-xl border border-line p-4 print:break-inside-avoid"
               >
@@ -451,7 +449,6 @@ function Loaded({ note }: { note: Note }) {
   );
 }
 
-/** One lesson note (/lesson-notes/<id>): the teacher edits it; reviewers approve it. */
 export function NotePage({ id }: { id: string }) {
   const note = useNote(id);
   const params = useSearchParams();

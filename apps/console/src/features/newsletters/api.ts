@@ -8,7 +8,6 @@ import { z } from "zod";
 import { api, apiRequest, CONSOLE } from "@/lib/api";
 import { postForm } from "@/lib/upload";
 
-/** KenteEdu's newsletters to school admins: backend apps/newsletters/views.py (Console*). */
 const BASE = `${CONSOLE}/newsletters`;
 
 const text = z
@@ -173,7 +172,6 @@ export function useNewsletter(id: string) {
     queryFn: ({ signal }) => api.get(`${BASE}/${id}/`, { schema: detailSchema, signal }),
     enabled: id !== "",
     retry: false,
-    // While it's going out, the figures fill in.
     refetchInterval: (query) => (query.state.data?.status === "sending" ? 3000 : false),
   });
 }

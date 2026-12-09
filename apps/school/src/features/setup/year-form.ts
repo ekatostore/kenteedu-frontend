@@ -1,8 +1,3 @@
-/**
- * Wizard step 2 (03/04): the academic year, its terms and the grading scale. The checks are
- * the API's (backend apps/academics/rules.py), so problems show before saving.
- */
-
 export interface TermValues {
   name: string;
   starts_on: string;
@@ -25,7 +20,6 @@ export type YearErrors = Record<string, string>;
 
 export const MAX_TERMS = 4;
 
-/** Calendar dates as "2026-09-08" (no time zone: Ghana is GMT all year). */
 function day(year: number, month: number, date: number): string {
   return `${year}-${String(month).padStart(2, "0")}-${String(date).padStart(2, "0")}`;
 }
@@ -44,10 +38,6 @@ export function emptyTerm(index: number): TermValues {
   };
 }
 
-/**
- * A starting point like 03/04's: September to July with three terms. From August the year
- * starting this September; before that, the one that started last September.
- */
 export function suggestYear(today: Date): YearValues {
   const first = today.getUTCMonth() >= 7 ? today.getUTCFullYear() : today.getUTCFullYear() - 1;
   const next = first + 1;
@@ -66,7 +56,6 @@ export function suggestYear(today: Date): YearValues {
   };
 }
 
-/** Grow or shrink the list of terms, keeping the dates already typed. */
 export function withTermCount(terms: TermValues[], count: number): TermValues[] {
   const wanted = Math.max(1, Math.min(MAX_TERMS, count));
   if (terms.length >= wanted) return terms.slice(0, wanted);
@@ -76,7 +65,6 @@ export function withTermCount(terms: TermValues[], count: number): TermValues[] 
   ];
 }
 
-/** Remove one term; the others keep their dates, and "Term N" names are renumbered. */
 export function withoutTerm(terms: TermValues[], index: number): TermValues[] {
   return terms
     .filter((_, i) => i !== index)
@@ -137,7 +125,6 @@ export function validateYear(values: YearValues): YearErrors {
   return errors;
 }
 
-/** The body for PUT setup/academic-year/. */
 export function yearInput(values: YearValues) {
   return {
     year: {
@@ -160,7 +147,6 @@ export function yearInput(values: YearValues) {
   };
 }
 
-/** "26 – 30 Oct", or "Not set". */
 export function breakText(term: Pick<TermValues, "break_starts_on" | "break_ends_on">): string {
   if (!term.break_starts_on || !term.break_ends_on) return "Not set";
   const from = new Date(`${term.break_starts_on}T00:00:00Z`);

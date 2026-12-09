@@ -10,17 +10,12 @@ export interface TourTabItem {
   panel: ReactNode;
 }
 
-/**
- * Tabs for the product tour (Radix: arrow keys move between tabs, Home/End jump, the panel is
- * linked to its tab). Only the chosen panel is rendered.
- */
 export function TourTabs({ items, label }: { items: readonly TourTabItem[]; label: string }) {
   const first = items[0]?.id;
   if (!first) return null;
 
   return (
     <Tabs.Root defaultValue={first} className="flex flex-col gap-8 md:gap-10">
-      {/* Segmented control; scrolls sideways on narrow phones. */}
       <div className="relative -mx-5 [scrollbar-width:none] overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex sm:justify-center sm:overflow-visible sm:px-0">
         <Tabs.List
           aria-label={label}

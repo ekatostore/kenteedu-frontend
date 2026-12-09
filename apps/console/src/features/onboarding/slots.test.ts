@@ -9,7 +9,6 @@ import {
   slotsFor,
 } from "./slots";
 
-// Monday 30 November 2026, 09:10 in Ghana (GMT).
 const monday = new Date(Date.UTC(2026, 10, 30, 9, 10));
 
 describe("demo days", () => {

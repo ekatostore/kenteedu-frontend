@@ -498,7 +498,6 @@ function StaffRegister() {
   );
 }
 
-/** Parents and students: each child's attendance this term. */
 function FamilyAttendance() {
   const students = useStudents({ status: "active" });
   return (
@@ -532,7 +531,6 @@ function FamilyAttendance() {
   );
 }
 
-/** Take attendance (06/05), or a family's attendance. */
 export function RegisterPage() {
   const { account, can } = useSession();
   if (account.role.kind !== "staff") return <FamilyAttendance />;

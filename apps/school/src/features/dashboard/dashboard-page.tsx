@@ -72,11 +72,6 @@ function Dashboard() {
   }
 }
 
-/**
- * The dashboard (04/01–05). While the school is read-only (09/09), renewing comes first for
- * those who manage the subscription; teachers and parents keep their dashboard (the banner
- * says changes are paused).
- */
 export function DashboardPage() {
   const { account, can } = useSession();
   if (account.school.read_only && can("settings", "edit")) return <ReadOnlyCard />;

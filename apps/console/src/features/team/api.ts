@@ -55,7 +55,6 @@ export type Team = z.infer<typeof teamSchema>;
 
 export const teamKeys = { all: ["console", "team"] as const };
 
-/** Team changes are audited, and the audit log may be open in another tab. */
 function useRefreshTeam() {
   const client = useQueryClient();
   return () => {

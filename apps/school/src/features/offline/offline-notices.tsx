@@ -7,7 +7,6 @@ import { useOnline } from "./network";
 import { changesText, counts, type ItemStatus } from "./outbox";
 import { useOutbox } from "./use-outbox";
 
-/** On a register or gradebook with something waiting on this phone. */
 export function PendingNotice({
   status,
   problem,
@@ -39,7 +38,6 @@ export function PendingNotice({
   );
 }
 
-/** Across the top of every page: offline, and anything waiting or needing the person. */
 export function OfflineNotice() {
   const online = useOnline();
   const { items } = useOutbox();

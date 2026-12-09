@@ -34,7 +34,6 @@ function useDownload() {
   return { problem, get };
 }
 
-/** Parents and students: each child's balance, invoices and receipts. */
 export function FamilyFees() {
   const children = useChildrenFees();
   const { problem, get } = useDownload();
@@ -252,7 +251,6 @@ function ParentInvoice({ invoice }: { invoice: Invoice }) {
   );
 }
 
-/** One invoice for a parent (`/parent/fees/<invoice>`, where the API's fee messages link). */
 export function ParentInvoicePage({ id }: { id: string }) {
   const invoice = useInvoice(id);
   const reference = useSearchParams().get("checkout") ?? "";

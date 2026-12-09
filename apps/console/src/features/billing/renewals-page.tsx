@@ -24,7 +24,6 @@ function monthName(day: string): string {
   return date.toLocaleDateString("en-GH", { month: "long", year: "numeric" });
 }
 
-/** Renewals by day, in date order: [{day, rows}]. */
 export function groupRenewals(rows: readonly Renewal[]): { day: string; rows: Renewal[] }[] {
   const groups: { day: string; rows: Renewal[] }[] = [];
   for (const row of rows) {
@@ -128,7 +127,6 @@ function Renewals() {
   );
 }
 
-/** Screen 02/08, Renewal calendar: who renews when, month by month. */
 export function RenewalsPage() {
   return (
     <RequiresPermission permission="billing.view" title="Subscriptions & invoices">

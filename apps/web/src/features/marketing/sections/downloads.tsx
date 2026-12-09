@@ -47,7 +47,6 @@ function DownloadCard({
   );
 }
 
-/** A tiny spreadsheet drawing for the template card. Decorative. */
 function SheetPreview() {
   const headers = ["Admission no.", "First name", "Surname", "Class"];
   const rows = [
@@ -90,7 +89,6 @@ function SheetPreview() {
   );
 }
 
-/** Free downloads: a sample report card and the student import template. */
 export function Downloads() {
   const { reportCard, importTemplate } = downloads;
 

@@ -472,7 +472,6 @@ function CloseTerm() {
   );
 }
 
-/** Close term & start the next (06/12). */
 export function CloseTermPage() {
   return (
     <RequiresAccess module="academic_setup" action="edit">

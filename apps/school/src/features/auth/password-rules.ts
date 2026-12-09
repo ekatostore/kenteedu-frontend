@@ -1,9 +1,3 @@
-/**
- * The password rules on 03/09 and 03/11, checked as the person types (backend
- * apps/access/passwords.py). "Not used before" and Django's common-password checks need the
- * API: the reset page asks it (password-reset/check/), and every form shows its answer.
- */
-
 export const MIN_LENGTH = 10;
 
 export interface Rule {
@@ -24,7 +18,6 @@ export function checkPassword(password: string): Rule[] {
   ];
 }
 
-/** 0–4 for the bar: rules met, plus one for 14+ characters with mixed case (as the API). */
 export function strength(password: string): number {
   let score = checkPassword(password).filter((rule) => rule.met).length;
   if (
@@ -37,7 +30,6 @@ export function strength(password: string): number {
   return Math.min(score, 4);
 }
 
-/** The first problem as a sentence for the field, or null when the rules are met. */
 export function passwordProblem(password: string): string | null {
   if (!password) return "Choose a password.";
   const missing = checkPassword(password).find((rule) => !rule.met);
@@ -57,7 +49,6 @@ export function confirmProblem(password: string, confirm: string): string | null
   return confirm === password ? null : "The passwords don’t match.";
 }
 
-/** Six digits, ignoring spaces the person (or their phone) typed. */
 export function cleanCode(value: string): string {
   return value.replace(/\s/g, "");
 }
@@ -66,7 +57,6 @@ export function codeProblem(value: string): string | null {
   return /^\d{6}$/.test(cleanCode(value)) ? null : "Enter the 6-digit code.";
 }
 
-/** "0:42" for the resend countdown. */
 export function countdownText(seconds: number): string {
   const safe = Math.max(0, Math.ceil(seconds));
   return `${Math.floor(safe / 60)}:${String(safe % 60).padStart(2, "0")}`;

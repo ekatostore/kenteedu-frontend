@@ -1,5 +1,3 @@
-/** Documents: what the pages share that needs no React (tested in documents.test.ts). */
-
 export const AUDIENCES = [
   { value: "staff", label: "Staff" },
   { value: "parents", label: "Parents" },
@@ -7,7 +5,6 @@ export const AUDIENCES = [
   { value: "everyone", label: "Everyone" },
 ] as const;
 
-/** What the API takes: checked here first so a wrong file fails before uploading. */
 export const ACCEPT = ".pdf,.png,.jpg,.jpeg,.docx,.xlsx,.pptx,application/pdf,image/png,image/jpeg";
 
 const ENDINGS = [".pdf", ".png", ".jpg", ".jpeg", ".docx", ".xlsx", ".pptx"];
@@ -21,19 +18,16 @@ export function checkFile(file: { name: string; size: number }, maxMb: number): 
   return null;
 }
 
-/** "birth-cert.pdf" → "birth-cert" (the API does the same when no title is given). */
 export function titleFrom(filename: string): string {
   const dot = filename.lastIndexOf(".");
   return (dot > 0 ? filename.slice(0, dot) : filename).slice(0, 150);
 }
 
-/** 2_400_000 → "2.3 MB", 48_000 → "47 KB" */
 export function sizeText(bytes: number): string {
   if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
 
-/** Days from today (YYYY-MM-DD) to a date: negative once it's passed. */
 export function daysUntil(day: string, today: string): number {
   const ms = Date.parse(`${day}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`);
   return Math.round(ms / 86_400_000);

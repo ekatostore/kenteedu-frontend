@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -20,7 +19,6 @@ describe("downloads", () => {
   it("lists the preview image's real dimensions", () => {
     const { src, width, height } = downloads.reportCard.preview;
     const png = readFileSync(publicFile(src));
-    // PNG header: width and height are big-endian integers at bytes 16 and 20.
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([width, height]);
   });
 

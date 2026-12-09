@@ -29,7 +29,6 @@ function Centered({ children }: { children: ReactNode }) {
   );
 }
 
-/** Who may run setup: a signed-in person who can edit settings, before launch. */
 function SetupAccess({ children }: { children: ReactNode }) {
   const { account, can } = useSession();
   if (!can("settings", "edit")) {
@@ -59,7 +58,6 @@ function SetupAccess({ children }: { children: ReactNode }) {
   return children;
 }
 
-/** The session check for the setup pages (they sit outside the main app shell). */
 export function SetupGate({ children }: { children: ReactNode }) {
   const me = useMe();
   const signedOut = me.isError && isSessionEnded(me.error);
@@ -101,7 +99,6 @@ export function SetupGate({ children }: { children: ReactNode }) {
   );
 }
 
-/** The green panel of 03/03–08: the school, a welcome, and the six steps. */
 function StepsPanel({ current }: { current: StepKey }) {
   const school = useSchoolBrand();
   const state = useSetupState();
@@ -178,10 +175,6 @@ function StepsPanel({ current }: { current: StepKey }) {
   );
 }
 
-/**
- * One step of the wizard: "Step 2 of 6", its title and lead, the step's cards, and the bar
- * at the bottom (Back · Save as draft · Continue).
- */
 export function StepFrame({
   step,
   title,
@@ -226,7 +219,6 @@ export function StepFrame({
   );
 }
 
-/** "← Back" to the previous step (nothing on this step is saved by going back). */
 export function BackButton({ step }: { step: StepKey }) {
   const { previous } = around(step);
   if (!previous) return <span className="sm:mr-auto" />;
@@ -239,7 +231,6 @@ export function BackButton({ step }: { step: StepKey }) {
   );
 }
 
-/** A card on a step page: a title, an optional lead, then the fields. */
 export function StepCard({
   id,
   title,
@@ -272,7 +263,6 @@ export function StepCard({
   );
 }
 
-/** A step while its saved answers load. */
 export function StepLoading({ step, title }: { step: StepKey; title: string }) {
   return (
     <StepFrame step={step} title={title} lead="" footer={<BackButton step={step} />}>
@@ -284,7 +274,6 @@ export function StepLoading({ step, title }: { step: StepKey; title: string }) {
   );
 }
 
-/** A step whose saved answers couldn't be loaded. */
 export function StepError({
   step,
   title,

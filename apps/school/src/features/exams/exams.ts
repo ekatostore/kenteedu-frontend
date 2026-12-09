@@ -1,7 +1,5 @@
 import type { Assessment, ExamTimetable, Gradebook, Paper, PaperBody, ScoreChange } from "./api";
 
-/** Exams & assessments (06/06), gradebook (06/07), results approval (06/16). */
-
 export const ASSESSMENT_STATUS: Record<string, "neutral" | "info" | "warning" | "success"> = {
   draft: "neutral",
   scheduled: "info",
@@ -31,7 +29,6 @@ export const APPROVAL_TABS = [
 
 export type ApprovalTab = (typeof APPROVAL_TABS)[number]["value"];
 
-/** "20 Oct", "1 – 11 Dec", or "—". */
 export function assessmentDates(
   assessment: Pick<Assessment, "starts_on" | "ends_on">,
   format: (day: string) => string,
@@ -53,8 +50,6 @@ export const progressPercent = (progress: Assessment["progress"]) =>
 export const weightLabel = (assessment: Pick<Assessment, "weight" | "component">) =>
   assessment.component === "none" || assessment.weight === null ? "—" : `${assessment.weight}%`;
 
-// --- the gradebook ----------------------------------------------------------------------------
-
 const MARK_WORDS: Record<string, string> = {
   ab: "absent",
   a: "absent",
@@ -67,14 +62,12 @@ const MARK_TEXT: Record<string, string> = { absent: "AB", exempt: "EX" };
 
 export const cellKey = (student: string, assessment: string) => `${student}:${assessment}`;
 
-/** What a cell shows: "9", "AB", "EX" or "". */
 export function cellText(score: { value: number | null; mark: string } | undefined): string {
   if (!score) return "";
   if (score.mark) return MARK_TEXT[score.mark] ?? score.mark;
   return score.value === null ? "" : String(score.value);
 }
 
-/** What a typed cell means. null = not a score ("abc", "-3"). */
 export function parseCell(text: string): { value: number | null; mark: string } | null {
   const clean = text.trim().toLowerCase();
   if (!clean) return { value: null, mark: "" };
@@ -93,7 +86,6 @@ export function cellProblem(text: string, max: number): CellProblem {
   return null;
 }
 
-/** The typed cells that differ from what's saved, as the API takes them (bad cells wait). */
 export function scoreChanges(book: Gradebook, draft: Record<string, string>): ScoreChange[] {
   const changes: ScoreChange[] = [];
   for (const row of book.rows) {
@@ -128,7 +120,6 @@ export function remarkChanges(
   return changed;
 }
 
-/** After a save, drop the typed cells the server now holds (keep anything typed since). */
 export function settle(
   draft: Record<string, string>,
   sent: Record<string, string>,
@@ -138,13 +129,10 @@ export function settle(
   return next;
 }
 
-/** "Class average 71.4 · highest 94 · lowest 57". */
 export function summaryLine(summary: Gradebook["summary"]): string {
   if (summary.average === null) return `${summary.students} students · no totals yet`;
   return `Class average ${summary.average} · highest ${summary.highest} · lowest ${summary.lowest}`;
 }
-
-// --- the assessment form ----------------------------------------------------------------------
 
 export interface AssessmentValues {
   name: string;
@@ -236,7 +224,6 @@ export function assessmentBody(
   };
 }
 
-/** "Exam (70%)" from the default scale's weights. */
 export function componentLabel(
   component: { key: string; label: string },
   weights: { class: number; exam: number } | null,
@@ -247,17 +234,12 @@ export function componentLabel(
   return component.label;
 }
 
-// --- the exam timetable (06/14) -----------------------------------------------------------------
-
-/** The exam a timetable opens on: the term's first exam, else its first assessment. */
 export function defaultAssessment(list: Pick<Assessment, "id" | "kind">[]): string {
   return (list.find((item) => item.kind === "exam") ?? list[0])?.id ?? "";
 }
 
-/** "JHS" from the API's "All JHS". */
 export const groupLabel = (label: string) => label.replace(/^All /, "");
 
-/** Level columns to show: every level of the chosen group; with "All levels", those with papers. */
 export function columnsFor(data: Pick<ExamTimetable, "levels" | "rows">, group: string) {
   if (group) return data.levels;
   const used = new Set(data.rows.flatMap((row) => Object.keys(row.papers)));

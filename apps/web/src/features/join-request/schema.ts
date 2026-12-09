@@ -27,7 +27,6 @@ import {
 const MAX_DAYS_AHEAD = 90;
 const optionalModuleIds = new Set(optionalModules.map((module) => module.id));
 
-/** Required free text with exactly one message per problem (empty, too short, too long). */
 const requiredText = (empty: string, max: number) =>
   z
     .string()
@@ -41,7 +40,6 @@ const requiredText = (empty: string, max: number) =>
       }
     });
 
-/** A select where "" means "not answered" (rendered as the placeholder option). */
 const optionalChoice = <T extends [string, ...string[]]>(values: T) =>
   z.union([z.enum(values), z.literal("")]).transform((value) => (value === "" ? undefined : value));
 
@@ -82,7 +80,6 @@ const preferredDate = z
 
 export const joinRequestSchema = z
   .object({
-    // 1. About your school
     schoolName: requiredText("Enter your school’s name.", 120),
     schoolType: z.enum(optionValues(schoolTypes), { error: "Choose the type of school." }),
     region: z.enum(regions, { error: "Choose your region." }),
@@ -93,7 +90,6 @@ export const joinRequestSchema = z
     campuses: z.enum(optionValues(campusCounts)),
     website: webAddress,
 
-    // 2. Contact person
     fullName: requiredText("Enter your full name.", 100),
     role: z.enum(optionValues(contactRoles), { error: "Choose your role." }),
     phone: z
@@ -118,13 +114,11 @@ export const joinRequestSchema = z
       .pipe(z.email("Enter an email address like name@school.edu.gh.")),
     whatsapp: z.boolean(),
 
-    // 3. What you need
     plan: z.enum(optionValues(planChoices), { error: "Choose a plan, or “Not sure yet”." }),
     modules: z.array(z.string()).transform((ids) => ids.filter((id) => optionalModuleIds.has(id))),
     currentSystem: optionalChoice(optionValues(currentSystems)),
     startTerm: optionalChoice(optionValues(startTerms)),
 
-    // 4. Book a call or demo
     contactMethod: z.enum(optionValues(contactMethods), {
       error: "Choose how you’d like to talk to us.",
     }),
@@ -145,9 +139,7 @@ export const joinRequestSchema = z
     }
   });
 
-/** What the form fields hold (strings and booleans). */
 export type JoinRequestInput = z.input<typeof joinRequestSchema>;
-/** Cleaned, normalised data after validation (E.164 phone, https:// website…). */
 export type JoinRequest = z.output<typeof joinRequestSchema>;
 export type JoinRequestField = keyof JoinRequestInput;
 
@@ -175,7 +167,6 @@ export const emptyJoinRequest: JoinRequestInput = {
   consent: false,
 };
 
-/** Form steps — sections on desktop, one screen each on phones. */
 export const joinSteps = [
   {
     title: "About your school",
@@ -191,12 +182,10 @@ export const joinSteps = [
 
 export const joinFieldOrder: readonly JoinRequestField[] = joinSteps.flatMap((step) => step.fields);
 
-/** Index (0-based) of the step that holds a field. */
 export function stepOfField(field: JoinRequestField): number {
   return joinSteps.findIndex((step) => (step.fields as readonly string[]).includes(field));
 }
 
-/** Human labels for the error summary. */
 export const joinFieldLabels: Record<JoinRequestField, string> = {
   schoolName: "School name",
   schoolType: "School type",

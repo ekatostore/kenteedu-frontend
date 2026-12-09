@@ -1,5 +1,3 @@
-/** The support tools on a school's page: what each state says. Pure. */
-
 import type { SupportSession, Usage } from "./support-api";
 
 export const REASON_MIN = 5;
@@ -20,7 +18,6 @@ function time(value: string): string {
   });
 }
 
-/** The session that matters now: mine and still open. */
 export function currentSession(sessions: readonly SupportSession[]): SupportSession | null {
   return (
     sessions.find(
@@ -52,7 +49,6 @@ export function canOpen(session: SupportSession | null): boolean {
   return session !== null && (session.status === "approved" || session.status === "active");
 }
 
-/** "1,240 of 2,000 SMS used · 760 left". */
 export function smsLine(sms: Usage["sms"]): string {
   if (!sms) return "No billing period yet";
   const n = (value: number) => value.toLocaleString("en-GB");
@@ -64,7 +60,6 @@ export function smsShare(sms: Usage["sms"]): number {
   return Math.min(sms.used / sms.allowance, 1);
 }
 
-/** Students on roll against the number on the current invoice. */
 export function studentsLine(students: NonNullable<Usage["students"]>): string {
   const n = (value: number) => value.toLocaleString("en-GB");
   if (!students.billed) return `${n(students.active)} on roll · none billed yet`;

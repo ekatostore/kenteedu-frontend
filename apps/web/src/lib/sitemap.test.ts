@@ -30,7 +30,6 @@ describe("sitemap", () => {
 
 describe("robots", () => {
   it("blocks all crawling outside production", () => {
-    // The test environment is not production.
     expect(robots()).toEqual({ rules: { userAgent: "*", disallow: "/" } });
   });
 });

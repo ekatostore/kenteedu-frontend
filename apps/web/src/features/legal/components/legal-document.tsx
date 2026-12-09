@@ -63,7 +63,6 @@ function TableOfContents({ sections }: { sections: readonly LegalSection[] }) {
   );
 }
 
-/** Layout shared by the terms, privacy notice and data processing terms. */
 export function LegalDocumentView({ document }: { document: LegalDocument }) {
   const draft = document.status === "draft";
   const related = legalDocumentList.filter((item) => item.slug !== document.slug);
@@ -79,7 +78,6 @@ export function LegalDocumentView({ document }: { document: LegalDocument }) {
       </PageHero>
 
       <div className="container-page grid items-start gap-8 py-10 md:py-14 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14 xl:grid-cols-[17rem_minmax(0,1fr)]">
-        {/* Phones and tablets: collapsed. Large screens: a sticky list beside the text. */}
         <Disclosure summary="On this page" className="lg:hidden">
           <nav aria-label="On this page">
             <TableOfContents sections={document.sections} />

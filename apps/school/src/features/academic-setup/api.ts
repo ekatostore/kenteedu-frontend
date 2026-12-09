@@ -7,8 +7,6 @@ import { meQueryKey } from "@/features/auth/session";
 import { yearSchema } from "@/features/setup/api";
 import { api } from "@/lib/api";
 
-/** Academic setup (06/01, 06/15): backend apps/academics/views.py. */
-
 const ACADEMICS = "v1/academics";
 
 const text = z
@@ -91,7 +89,6 @@ export function useYears() {
   });
 }
 
-/** Years change the header's calendar and everything filed under a term. */
 function useAfterYear() {
   const client = useQueryClient();
   return () => {
@@ -174,7 +171,6 @@ function useAfterDepartment() {
   const client = useQueryClient();
   return () => {
     void client.invalidateQueries({ queryKey: academicKeys.departments });
-    // The staff pages' department filter and form.
     void client.invalidateQueries({ queryKey: ["school", "staff"] });
     void client.invalidateQueries({ queryKey: ["school", "setup"] });
   };
@@ -199,7 +195,6 @@ export function useDeleteDepartment() {
   });
 }
 
-/** Staff who can lead a class or a department (needs classes → view). */
 export function useStaffOptions(enabled = true) {
   return useQuery({
     queryKey: academicKeys.staff,
@@ -209,8 +204,6 @@ export function useStaffOptions(enabled = true) {
     staleTime: 60_000,
   });
 }
-
-// --- close term (06/12) -------------------------------------------------------------------------
 
 const termRefSchema = z.object({
   id: z.string(),
@@ -263,7 +256,6 @@ export function useCloseScreen(termId: string, enabled = true) {
   });
 }
 
-/** Closing changes the calendar, locks registers and results, and can start a new year. */
 function useAfterClosing() {
   const client = useQueryClient();
   return () => {

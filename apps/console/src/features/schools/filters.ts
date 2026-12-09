@@ -4,7 +4,6 @@ import { REGIONS, STATUS_FILTERS } from "./statuses";
 const STATUSES = new Set(STATUS_FILTERS.map((option) => option.value));
 const PLANS = new Set(["", "term", "yearly"]);
 
-/** 02/03's filters live in the address (the top bar's search lands here as ?q=). */
 export function schoolFiltersFrom(params: URLSearchParams): SchoolFilters {
   const page = Number(params.get("page"));
   const status = params.get("status") ?? "";

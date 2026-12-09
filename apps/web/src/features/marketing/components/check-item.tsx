@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-/** A list item with a check mark. The mark is decorative; the list itself carries meaning. */
 export function CheckItem({
   children,
   iconClassName,

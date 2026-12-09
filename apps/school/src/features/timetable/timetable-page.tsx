@@ -445,8 +445,6 @@ function TeacherView({ staffId, layout, day }: { staffId: string; layout: Layout
 
 const PDF = "application/pdf, application/json";
 
-/** Print: the browser's print of the screen, or the API's PDF of the published week, or
- * every class's or teacher's week (one a page) for whole-school staff. */
 function PrintMenu({
   classId,
   teacherId,
@@ -504,7 +502,6 @@ function PrintMenu({
   );
 }
 
-/** A teacher's published week: the staff profile's Timetable tab. */
 export function StaffWeek({ staffId }: { staffId: string }) {
   return <TeacherView staffId={staffId} layout="week" day={0} />;
 }
@@ -679,7 +676,6 @@ function Timetable() {
   );
 }
 
-/** The pill beside the controls: "Draft · last saved 2 min ago". */
 function ClassStatus({ classId }: { classId: string }) {
   const week = useClassWeek(classId, "current");
   if (!week.data) return null;
@@ -699,7 +695,6 @@ function ClassStatus({ classId }: { classId: string }) {
   );
 }
 
-/** Timetable builder and views (06/04). */
 export function TimetablePage() {
   return (
     <RequiresAccess module="timetable">

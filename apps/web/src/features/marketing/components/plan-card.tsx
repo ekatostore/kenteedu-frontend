@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 
 import { CheckItem } from "./check-item";
 
-/** One pricing plan. The featured (yearly) plan uses the dark brand surface and a saving badge. */
 export function PlanCard({ plan, headingLevel = 3 }: { plan: Plan; headingLevel?: 2 | 3 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const featured = plan.featured;

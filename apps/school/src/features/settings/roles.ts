@@ -1,9 +1,7 @@
 import type { Catalogue, CatalogueModule } from "./api";
 
-/** Roles & permissions (09/04): the matrix of modules × view/create/edit/delete/export. */
 export type Permissions = Record<string, string[]>;
 
-/** School Admins always keep these (backend apps/access/permissions.py ADMIN_MODULES). */
 export const ADMIN_MODULES = new Set(["users", "roles", "settings", "audit_log"]);
 
 const ORDER = ["view", "create", "edit", "delete", "export"];
@@ -12,7 +10,6 @@ function sorted(actions: Iterable<string>): string[] {
   return [...new Set(actions)].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
 }
 
-/** The modules to show: those that are on, then the names of those that are off. */
 export function matrixRows(catalogue: Pick<Catalogue, "modules">): {
   on: CatalogueModule[];
   off: CatalogueModule[];
@@ -23,10 +20,6 @@ export function matrixRows(catalogue: Pick<Catalogue, "modules">): {
   };
 }
 
-/**
- * Tick or untick one box. Anything beyond "view" needs "view", so ticking create/edit/
- * delete/export ticks view too, and unticking view clears the row.
- */
 export function toggle(
   permissions: Permissions,
   module: string,
@@ -48,7 +41,6 @@ export function toggle(
   return next;
 }
 
-/** Tick every action of a module, or none. */
 export function setRow(
   permissions: Permissions,
   module: Pick<CatalogueModule, "key" | "actions">,
@@ -70,7 +62,6 @@ export function samePermissions(a: Permissions, b: Permissions): boolean {
   return true;
 }
 
-/** "12 permissions in 5 modules". */
 export function permissionSummary(permissions: Permissions): string {
   const modules = Object.values(permissions).filter((actions) => actions.length > 0);
   const total = modules.reduce((sum, actions) => sum + actions.length, 0);

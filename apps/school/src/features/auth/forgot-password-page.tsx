@@ -24,7 +24,6 @@ function messageOf(error: unknown): string {
   return error instanceof ApiError ? error.message || FALLBACK_ERROR : FALLBACK_ERROR;
 }
 
-/** What's wrong with the email-or-phone box for the chosen way of sending, or null. */
 export function resetIdentifierProblem(value: string, channel: Channel): string | null {
   const trimmed = value.trim();
   if (!trimmed) return "Enter the email or phone number on your account.";
@@ -219,7 +218,6 @@ function Flow() {
   return <RequestStep onSent={(identifier, result) => setSent({ identifier, result })} />;
 }
 
-/** Screen 03/10. The answer is the same whether or not an account matches. */
 export function ForgotPasswordPage() {
   return (
     <AuthShell>

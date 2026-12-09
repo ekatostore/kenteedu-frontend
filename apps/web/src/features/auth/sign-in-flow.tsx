@@ -20,12 +20,9 @@ interface ParamLookup {
   failed: boolean;
 }
 
-// ?school= is read once on the client (no subscription): after that, the flow owns the URL.
-// Reading it this way keeps the page static — useSearchParams would opt it out.
 const noSubscription = () => () => {};
 const readSchoolParam = () => new URLSearchParams(window.location.search).get("school");
 
-/** Keep ?school=<slug> in the address bar so the page can be bookmarked or shared. */
 function syncSchoolParam(slug: string | null) {
   const url = new URL(window.location.href);
   if (slug) url.searchParams.set("school", slug);
@@ -49,13 +46,6 @@ function NoticeAlert({ notice }: { notice: Notice }) {
   );
 }
 
-/**
- * School sign in, in two steps:
- *   1. find your school (by address or name, or continue with the one used last time);
- *   2. go to its own sign-in page (<school>.<root>/sign-in) in the school app, where
- *      passwords, SMS codes, two-step and resets are handled.
- * A ?school=<slug> link skips step 1.
- */
 export function SignInFlow() {
   const rawParam = useSyncExternalStore(noSubscription, readSchoolParam, () => null);
   const paramSlug = rawParam ? normalizeSchoolAddress(rawParam) : null;
@@ -63,10 +53,8 @@ export function SignInFlow() {
 
   const [view, setView] = useState<View | null>(null);
   const [lookup, setLookup] = useState<ParamLookup | null>(null);
-  // Changes on every move, so each screen mounts fresh and focuses its heading.
   const [screen, setScreen] = useState(0);
 
-  // Deep link: look up the school named in ?school=.
   useEffect(() => {
     if (!paramSlug) return;
     const controller = new AbortController();
@@ -88,7 +76,6 @@ export function SignInFlow() {
 
   const openSchool = (school: School) => go({ kind: "school", school });
 
-  // Before the person does anything, the screen follows the URL.
   let current: View | "loading";
   if (view) {
     current = view;

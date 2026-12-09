@@ -1,11 +1,8 @@
-/** Discipline: what the pages share that needs no React (tested in discipline.test.ts). */
-
 export const STATUS_TONE: Record<string, "neutral" | "success" | "warning" | "danger"> = {
   open: "warning",
   resolved: "success",
 };
 
-/** Badge tone for an action: suspension and exclusion stand out. */
 export function actionTone(action: string): "neutral" | "info" | "warning" | "danger" {
   if (action === "suspension" || action === "exclusion") return "danger";
   if (action === "parents_called") return "warning";
@@ -77,12 +74,10 @@ export function incidentBody(values: IncidentValues, { manages }: { manages: boo
     action_notes: values.action_notes.trim(),
     suspended_from: suspension ? values.suspended_from : null,
     suspended_until: suspension ? values.suspended_until : null,
-    // Only the discipline office decides what parents see.
     ...(manages ? { shared_with_parents: values.shared_with_parents } : {}),
   };
 }
 
-/** "Suspended 4 Dec – 6 Dec" */
 export function suspensionText(from: string | null, until: string | null): string {
   if (!from || !until) return "";
   const day = (value: string) =>

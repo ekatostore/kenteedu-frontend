@@ -248,7 +248,6 @@ function YearLoader({ id }: { id: string | null }) {
   return <YearForm year={year} years={years.data} />;
 }
 
-/** New academic year, or one year's dates and terms (06/01 → Manage). */
 export function YearFormPage({ id }: { id: string | null }) {
   return (
     <>

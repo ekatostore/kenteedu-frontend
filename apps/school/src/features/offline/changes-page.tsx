@@ -278,7 +278,6 @@ function ItemCard({ item, online }: { item: OutboxItem; online: boolean }) {
   );
 }
 
-/** Changes on this phone: registers and scores saved offline, and any that need a choice. */
 export function ChangesPage() {
   const online = useOnline();
   const client = useQueryClient();

@@ -20,7 +20,6 @@ const PAUSED = [
 
 const RENEW = "/settings/subscription/renew";
 
-/** The two buttons: renew the plan the school is on, or switch and save. */
 function RenewButtons() {
   const billing = useBilling();
   const page = billing.data;
@@ -48,10 +47,6 @@ function RenewButtons() {
   );
 }
 
-/**
- * 09/09: the subscription ended and the grace period is over. Everything can be looked at
- * and exported, nothing changed, until someone renews (the API answers 403 school_read_only).
- */
 export function ReadOnlyCard() {
   const { account, can } = useSession();
   if (!account.school.read_only) return null;

@@ -15,7 +15,6 @@ import { useSendBack } from "./api";
 const message = (failure: unknown) =>
   failure instanceof ApiError ? failure.message || FALLBACK_ERROR : FALLBACK_ERROR;
 
-/** "Send back for changes" with a note to the teacher (06/07, 06/16). */
 export function SendBackDialog({
   sheet,
   title,

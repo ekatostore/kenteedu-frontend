@@ -19,11 +19,9 @@ import {
   type SignInResult,
 } from "./schemas";
 
-/** The school API (backend apps/access/urls.py). Every path answers only on a school's address. */
 export const AUTH = "v1/auth";
 export const ME = "v1/me";
 
-/** Sets the csrftoken cookie, which every POST needs (sign-in included). */
 export async function ensureCsrf(): Promise<void> {
   await api.get(`${AUTH}/csrf/`);
 }
@@ -35,8 +33,6 @@ export function fetchSchoolBrand(signal?: AbortSignal): Promise<SchoolBrand> {
 export function fetchMe(signal?: AbortSignal): Promise<Account> {
   return api.get(`${ME}/`, { schema: accountSchema, signal });
 }
-
-// --- signing in ------------------------------------------------------------------------------
 
 export async function signIn(values: {
   identifier: string;
@@ -55,7 +51,6 @@ export function verifyTwoStep(values: {
   return api.post(`${AUTH}/two-step/verify/`, values, { schema: signInResultSchema });
 }
 
-/** Text the two-step code again (also how "use a text message instead" starts). */
 export function resendTwoStep(): Promise<CodeSent> {
   return api.post(`${AUTH}/two-step/resend/`, undefined, { schema: codeSentSchema });
 }
@@ -78,8 +73,6 @@ export async function signOut(): Promise<void> {
   await api.post(`${AUTH}/sign-out/`);
 }
 
-// --- invitations (screen 09) -------------------------------------------------------------------
-
 export async function inspectInvitation(token: string): Promise<Invitation> {
   await ensureCsrf();
   return api.post(`${AUTH}/invitation/inspect/`, { token }, { schema: invitationSchema });
@@ -95,8 +88,6 @@ export function acceptInvitation(values: {
 }): Promise<SignedIn> {
   return api.post(`${AUTH}/invitation/accept/`, values, { schema: signedInSchema });
 }
-
-// --- forgot and reset password (screens 10 and 11) -------------------------------------------
 
 const resetSentSchema = z.object({
   channel: z.enum(["email", "sms"]),
@@ -118,7 +109,6 @@ export async function requestReset(values: {
   return api.post(`${AUTH}/password-reset/`, values, { schema: resetSentSchema });
 }
 
-/** Swap the texted reset code for the token that "set a new password" needs. */
 export async function verifyResetCode(values: { phone: string; code: string }): Promise<string> {
   const result = await api.post(`${AUTH}/password-reset/verify-code/`, values, {
     schema: z.object({ token: z.string() }),

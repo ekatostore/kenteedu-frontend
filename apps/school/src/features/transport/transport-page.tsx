@@ -69,7 +69,6 @@ function useQueryState() {
   return { params, change };
 }
 
-/** "Kofi Mensah · 024 000 0000" */
 function crewLine(person: Route["driver"]) {
   if (!person) return "Not set";
   return person.phone ? `${person.full_name} · ${person.phone}` : person.full_name;
@@ -82,8 +81,6 @@ function fares(route: Route) {
   if (both && one) return `${both} · one way ${one}`;
   return both || `One way ${one}`;
 }
-
-// --- routes ---------------------------------------------------------------------------------
 
 export function RouteDialog({
   open,
@@ -321,8 +318,6 @@ function RouteCards({ routes, office }: { routes: Route[]; office: boolean }) {
   );
 }
 
-// --- riders ---------------------------------------------------------------------------------
-
 export function RiderTable({
   riders,
   routes,
@@ -528,8 +523,6 @@ function Riders({ overview }: { overview: TransportOverview }) {
   );
 }
 
-// --- vehicles -------------------------------------------------------------------------------
-
 function VehicleDialog({ onClose, vehicle }: { onClose: () => void; vehicle?: Vehicle }) {
   const save = useSaveVehicle();
   const [values, setValues] = useState(() => ({
@@ -728,8 +721,6 @@ function Vehicles({ overview }: { overview: TransportOverview }) {
   );
 }
 
-// --- families -------------------------------------------------------------------------------
-
 function boardedText(value: boolean | null, trip: string) {
   if (value === null) return `${trip}: not taken yet`;
   return value ? `${trip}: on the bus` : `${trip}: didn’t board`;
@@ -843,8 +834,6 @@ function FamilyRides({ parent }: { parent: boolean }) {
   );
 }
 
-// --- the page -------------------------------------------------------------------------------
-
 function Transport() {
   const { account } = useSession();
   const { params, change } = useQueryState();
@@ -950,8 +939,6 @@ function Transport() {
   );
 }
 
-/** Transport (/transport): the office's routes, riders and vehicles; crews see their routes,
- * families their children's rides. */
 export function TransportPage() {
   return (
     <RequiresAccess module="transport">

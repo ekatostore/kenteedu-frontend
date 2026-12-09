@@ -16,10 +16,6 @@ function useSettled(value: string, delay = 300): string {
   return settled;
 }
 
-/**
- * Chosen people as chips, and a search of the people this person may message (the API's
- * rule: parents reach their children's teachers and the office, never other parents).
- */
 export function PeoplePicker({
   id,
   chosen,

@@ -6,7 +6,6 @@ import { useState, type ReactNode } from "react";
 import { Sidebar } from "./sidebar";
 import { TopBar } from "./top-bar";
 
-/** Sidebar on the left from large screens; a slide-in menu below that. */
 export function ConsoleShell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
 

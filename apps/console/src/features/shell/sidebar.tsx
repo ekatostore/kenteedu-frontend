@@ -12,7 +12,6 @@ import { useSession } from "@/features/auth/session";
 import { ConsoleLogo } from "./console-logo";
 import { useApiHealth, useBadges } from "./status";
 
-/** The dark sidebar (02/02): sections of links, gold counts, the system status. */
 export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const { can } = useSession();

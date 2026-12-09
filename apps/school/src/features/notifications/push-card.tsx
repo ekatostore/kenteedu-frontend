@@ -15,7 +15,6 @@ const noSubscription = () => () => undefined;
 
 const box = "mt-4 flex flex-col gap-3 rounded-xl border border-line bg-surface p-4 font-sans";
 
-/** Phone notifications on this device (P1), above the settings table. */
 export function PushCard() {
   const { account } = useSession();
   const status = usePushStatus();
@@ -28,7 +27,7 @@ export function PushCard() {
   const [tested, setTested] = useState(false);
 
   if (status.isPending) return null;
-  if (status.isError || !status.data.available) return null; // not set up for this school yet
+  if (status.isError || !status.data.available) return null;
 
   const heading = (
     <p className="flex items-center gap-2 text-body-sm font-bold text-ink">

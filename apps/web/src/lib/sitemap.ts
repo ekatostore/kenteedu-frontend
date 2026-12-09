@@ -12,7 +12,6 @@ interface PublicPage {
   priority: number;
 }
 
-/** Every indexable page. Add new public pages here; noindex pages must stay out. */
 export const publicPages: readonly PublicPage[] = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/pricing", changeFrequency: "monthly", priority: 0.9 },
@@ -24,10 +23,6 @@ export const publicPages: readonly PublicPage[] = [
   { path: "/sign-in", changeFrequency: "yearly", priority: 0.5 },
 ];
 
-/**
- * Sitemap entries. `builtAt` stands in for "last modified" (pages are rebuilt on deploy);
- * legal documents use their own date and are listed only once they are final.
- */
 export function sitemapEntries(builtAt: Date = new Date()): MetadataRoute.Sitemap {
   const pages = publicPages.map((page) => ({
     url: absoluteUrl(page.path),

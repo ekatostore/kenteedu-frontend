@@ -12,7 +12,6 @@ import { SchoolMark } from "@/features/school/school-mark";
 
 import { activeHref, navigationFor } from "./navigation";
 
-/** The green sidebar (04/01): the school, sections of links, the term at the bottom. */
 export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const { account } = useSession();

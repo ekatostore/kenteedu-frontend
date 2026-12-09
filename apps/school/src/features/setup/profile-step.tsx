@@ -40,7 +40,6 @@ function valuesFrom(profile: SchoolProfile): ProfileValues {
   };
 }
 
-/** The school's crest: upload a square PNG or an SVG, or remove it (03/03's Logo card). */
 export function LogoCard() {
   return (
     <StepCard id="logo-heading" title="Logo">
@@ -211,7 +210,6 @@ function ProfileForm({ profile }: { profile: SchoolProfile }) {
   );
 }
 
-/** Step 1 (03/03): the school's details, contacts and logo. */
 export function ProfileStep() {
   const profile = useProfileStep();
   if (profile.isPending) return <StepLoading step="profile" title="Tell us about your school" />;

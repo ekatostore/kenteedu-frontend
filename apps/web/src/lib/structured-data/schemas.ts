@@ -3,11 +3,6 @@ import { siteConfig } from "@/config/site";
 import { isPlaceholder, mailtoHref, phoneHref } from "@/lib/contact";
 import { absoluteUrl } from "@/lib/seo";
 
-/**
- * schema.org structured data for the marketing pages. Placeholder values from siteConfig
- * ("[Phone number]") are left out, so nothing unconfirmed reaches search engines.
- */
-
 type SchemaNode = Record<string, unknown>;
 
 export interface FaqEntry {

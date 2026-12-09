@@ -176,7 +176,6 @@ function StudentsList() {
   const [message, setMessage] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
   const [exportProblem, setExportProblem] = useState<string | null>(null);
-  // Promotion needs students.edit and a whole-school view (the API's rule).
   const canPromote = can("students", "edit") && account.role.data_scope === "all";
 
   const change = useCallback(
@@ -208,7 +207,6 @@ function StudentsList() {
 
   const rows = students.data?.results ?? [];
   const columns = students.data?.columns ?? { attendance: false, fees: false };
-  // "Message guardians" (G4): the office, through the announcement composer.
   const canMessage = can("announcements", "create") && account.role.data_scope === "all";
   const [picked, setPicked] = useState<Set<string>>(() => new Set());
   const chosen = rows.filter((row) => picked.has(row.id) && row.status === "active");
@@ -580,7 +578,6 @@ function StudentsList() {
   );
 }
 
-/** Students (05/01). */
 export function StudentsPage() {
   return (
     <RequiresAccess module="students">

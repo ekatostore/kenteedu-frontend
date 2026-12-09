@@ -29,7 +29,6 @@ const howOptionalModulesWork = [
   {
     icon: CircleCheck,
     title: "Set up with you",
-    // TODO(copy): confirm whether optional modules cost extra, and say so here.
     body: "Tell us which modules you need when you request to join, and we’ll set them up during onboarding.",
   },
 ];

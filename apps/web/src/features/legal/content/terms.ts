@@ -7,7 +7,6 @@ const { name } = siteConfig;
 const { legalName } = siteConfig.company;
 const { email, supportEmail } = siteConfig.contact;
 
-// TODO(legal): draft for review by Ghanaian counsel. Not legal advice; not yet in force.
 export const termsOfService: LegalDocument = {
   slug: "terms",
   title: "Terms of service",

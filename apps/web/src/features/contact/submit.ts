@@ -10,16 +10,13 @@ import { toE164GhanaPhone } from "@/lib/ghana";
 import type { ContactField, ContactMessage } from "./schema";
 
 export interface ContactReceipt {
-  /** Shown to the person, e.g. "MSG-2026-0412". */
   reference: string;
 }
 
 const receiptSchema = z.object({ reference: z.string().min(1) });
 
 interface SubmitContext {
-  /** Value of the hidden honeypot field — only bots fill it in. */
   honeypot: string;
-  /** Milliseconds between the form loading and being sent. */
   elapsedMs: number;
   signal?: AbortSignal;
 }
@@ -38,7 +35,6 @@ export function fromApiField(path: string): ContactField | null {
   return apiFieldMap[path] ?? null;
 }
 
-/** Shape sent to the API (apps/contact/serializers.py in the API project). */
 export function toApiPayload(data: ContactMessage) {
   const isEmail = data.replyTo.includes("@");
   return {
@@ -58,10 +54,6 @@ function fakeReference(): string {
   return `MSG-${new Date().getFullYear()}-${number}`;
 }
 
-/**
- * Send a message from the contact form. Bots (honeypot filled, or sent impossibly fast) get a
- * normal-looking success and nothing is sent. The API applies the same checks.
- */
 export async function sendContactMessage(
   data: ContactMessage,
   { honeypot, elapsedMs, signal }: SubmitContext,
@@ -76,17 +68,15 @@ export async function sendContactMessage(
       endpoints.contact.createMessage,
       {
         ...toApiPayload(data),
-        // The API repeats the bot checks for requests that don't come through this form.
         meta: { honeypot, elapsed_ms: Math.max(0, Math.round(elapsedMs)) },
       },
       { schema: receiptSchema, signal },
     );
   }
 
-  // Stand-in for local development and tests (NEXT_PUBLIC_API_MOCKS).
   await delay(1_000, signal);
 
-  const mode = devMockMode(); // ?mock=error or ?mock=field-error
+  const mode = devMockMode();
   if (mode === "error") {
     throw new ApiError({
       status: 503,

@@ -19,8 +19,6 @@ import {
   type Role,
 } from "./api";
 
-// --- change role ------------------------------------------------------------------------------
-
 function ChangeRoleForm({
   member,
   roles,
@@ -101,8 +99,6 @@ export function ChangeRoleDialog({
     </Dialog>
   );
 }
-
-// --- deactivate, reactivate, unlock, reset 2-step ---------------------------------------------
 
 const COPY: Record<
   MemberAction,
@@ -210,8 +206,6 @@ export function MemberActionDialog({
     </Dialog>
   );
 }
-
-// --- revoke an invitation ---------------------------------------------------------------------
 
 function RevokeForm({ invitation, onDone }: { invitation: Invitation; onDone: () => void }) {
   const revoke = useRevokeInvitation();

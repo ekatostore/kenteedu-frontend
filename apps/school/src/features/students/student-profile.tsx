@@ -73,8 +73,6 @@ const TABS = [
 
 type Tab = (typeof TABS)[number]["key"];
 
-/** A tab shows with its module's permission; attendance and results also need the class
- * teacher's access (a subject teacher sees the profile and guardians only). */
 function shows(
   tab: (typeof TABS)[number],
   can: (module: string, action?: "view" | "create" | "edit" | "delete" | "export") => boolean,
@@ -84,12 +82,10 @@ function shows(
   if (!can(tab.module)) return false;
   if (tab.key === "attendance") return access.attendance;
   if (tab.key === "results") return access.results;
-  // Student files: the office (who can edit documents) and the family.
   if (tab.key === "documents") return can("documents", "edit") || isFamily;
   return true;
 }
 
-/** "14 Mar 2013". */
 function day(value: string | null): string {
   if (!value) return "—";
   return `${dayMonth(value)} ${value.slice(0, 4)}`;
@@ -148,8 +144,6 @@ function leavingFrom(student: Student): LeavingStudent {
     class_name: student.school_class?.name ?? "",
   };
 }
-
-// --- header -------------------------------------------------------------------------------------
 
 function Header({
   student,
@@ -288,8 +282,6 @@ function Tabs({ current, id, access }: { current: Tab; id: string; access: Stude
     </nav>
   );
 }
-
-// --- results and attendance ----------------------------------------------------------------------
 
 function ResultsTable({ card }: { card: ReportCard }) {
   if (card.subjects.length === 0) {
@@ -436,7 +428,6 @@ function AttendanceFigures({ data }: { data: StudentAttendance }) {
   );
 }
 
-/** A student's attendance this term; also shown for each child on a parent's Attendance page. */
 export function AttendanceCard({
   id,
   full,
@@ -490,8 +481,6 @@ export function AttendanceCard({
     </Card>
   );
 }
-
-// --- guardians -------------------------------------------------------------------------------------
 
 function GuardianList({
   student,
@@ -661,8 +650,6 @@ function GuardianList({
     </Card>
   );
 }
-
-// --- the page -----------------------------------------------------------------------------------------
 
 function Overview({
   student,
@@ -857,7 +844,6 @@ function Profile({ id }: { id: string }) {
   );
 }
 
-/** Student profile (05/02): overview, guardians, attendance and results. */
 export function StudentProfilePage({ id }: { id: string }) {
   return (
     <RequiresAccess module="students">

@@ -147,7 +147,6 @@ function AssetView({ id }: { id: string }) {
   );
 }
 
-/** An asset (/inventory/assets/[id]): its details and history. */
 export function AssetPage({ id }: { id: string }) {
   return (
     <RequiresAccess module="inventory">

@@ -1,7 +1,3 @@
-/**
- * Brand values for generated images (Open Graph cards, icons). The image renderer can't read
- * CSS variables, so these mirror packages/ui/src/styles/tokens.css — keep the two in sync.
- */
 export const ogColors = {
   brand: "#123b2a",
   accent: "#e3a72f",
@@ -15,7 +11,6 @@ export const ogColors = {
   kenteBlack: "#111111",
 } as const;
 
-/** One repeat of the Kente stripe as [colour, width in px] — matches --kente-pattern. */
 export const kenteRepeat: ReadonlyArray<readonly [string, number]> = [
   [ogColors.kenteGold, 22],
   [ogColors.kenteGreen, 8],

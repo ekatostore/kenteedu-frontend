@@ -5,13 +5,6 @@ import { z } from "zod";
 
 import { api, apiRequest } from "@/lib/api";
 
-/**
- * Phone notifications (Web Push, P1). The browser subscribes at its push service with the
- * API's public key; the API sends each notification there when the person's settings say
- * "Phone". Works in Chrome, Edge, Firefox and Samsung Internet; on iPhone and iPad only in
- * the app added to the Home Screen (iOS 16.4 and later).
- */
-
 const statusSchema = z.object({
   available: z.boolean(),
   public_key: z.string(),
@@ -33,7 +26,6 @@ export function pushSupported(): boolean {
   );
 }
 
-/** The VAPID public key (base64url) as the bytes pushManager.subscribe wants. */
 export function keyBytes(base64url: string): Uint8Array<ArrayBuffer> {
   const padded = base64url
     .replace(/-/g, "+")
@@ -58,9 +50,7 @@ function remember(owner: string | null) {
   try {
     if (owner) localStorage.setItem(PUSH_OWNER, owner);
     else localStorage.removeItem(PUSH_OWNER);
-  } catch {
-    // private mode
-  }
+  } catch {}
 }
 
 function pushOwner(): string | null {
@@ -80,7 +70,6 @@ async function send(subscription: PushSubscription): Promise<PushStatus> {
   );
 }
 
-/** Ask for permission (from a tap), subscribe this browser and tell the API. */
 export async function turnOn(publicKey: string, owner: string): Promise<PushStatus> {
   const found = await registration();
   if (!found) throw new Error("Reload the page and try again: the app isn’t ready yet.");
@@ -95,7 +84,6 @@ export async function turnOn(publicKey: string, owner: string): Promise<PushStat
   const key = keyBytes(publicKey);
   let subscription = await found.pushManager.getSubscription();
   if (subscription) {
-    // Made with another key (KenteEdu changed it): start again.
     const current = subscription.options.applicationServerKey;
     const same =
       current !== null &&
@@ -115,7 +103,6 @@ export async function turnOn(publicKey: string, owner: string): Promise<PushStat
   return status;
 }
 
-/** Stop on this device (the API forgets it; the browser drops the subscription). */
 export async function turnOff(): Promise<void> {
   const subscription = await browserSubscription();
   if (subscription) {
@@ -124,27 +111,18 @@ export async function turnOff(): Promise<void> {
         method: "DELETE",
         body: { endpoint: subscription.endpoint },
       });
-    } catch {
-      // Offline: the push service tells the API it's gone on the next send.
-    }
+    } catch {}
     await subscription.unsubscribe().catch(() => false);
   }
   remember(null);
 }
 
-/** Sign-out: the browser stops taking this person's notifications (the API already drops the
- * device's subscription when the sign-in ends). */
 export async function forgetPushHere(): Promise<void> {
   const subscription = await browserSubscription().catch(() => null);
   await subscription?.unsubscribe().catch(() => false);
   remember(null);
 }
 
-/**
- * On start: if this person turned push on here and the API lost it (the sign-in expired and
- * they signed in again), send it again. Someone else's leftover subscription is dropped, so
- * the next person on a shared phone only gets notifications once they turn them on.
- */
 export async function reattach(owner: string): Promise<void> {
   if (!pushSupported() || Notification.permission !== "granted") return;
   const subscription = await browserSubscription();
