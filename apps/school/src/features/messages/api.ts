@@ -14,8 +14,6 @@ import { useLiveConnected } from "@/features/live/live-provider";
 import { api } from "@/lib/api";
 import { postForm } from "@/lib/upload";
 
-/** Messages & chat (07/04, 07/05, C1): backend apps/communication/views.py. */
-
 const text = z
   .string()
   .nullish()
@@ -58,6 +56,7 @@ const conversationSchema = z.object({
   muted: z.boolean().catch(false),
   muted_until: text,
   archived: z.boolean().catch(false),
+  wallpaper: z.string().catch(""),
 });
 
 export type Conversation = z.infer<typeof conversationSchema>;
@@ -157,8 +156,6 @@ export const messageKeys = {
   report: (id: string) => ["school", "messages", "report", id] as const,
 };
 
-/** The conversation list, checked every 30 seconds for new messages (every 2 minutes while
- * the live connection pushes them). */
 export function useConversations(query: { tab?: string; q?: string; page?: string }) {
   const live = useLiveConnected();
   return useQuery({
@@ -170,7 +167,6 @@ export function useConversations(query: { tab?: string; q?: string; page?: strin
   });
 }
 
-/** The latest page of a conversation (opening it marks it read), checked every 10 seconds. */
 export function useThread(id: string) {
   const client = useQueryClient();
   const live = useLiveConnected();
@@ -179,7 +175,6 @@ export function useThread(id: string) {
     queryFn: async ({ signal }) => {
       const before = client.getQueryData<Thread>(messageKeys.thread(id));
       const thread = await api.get(`v1/messages/${id}/`, { schema: threadSchema, signal });
-      // Opening it marked it read: the Messages badge and the list catch up when there's news.
       if (before?.messages.at(-1)?.id !== thread.messages.at(-1)?.id) {
         void client.invalidateQueries({ queryKey: ["school", "notifications", "counts"] });
         void client.invalidateQueries({ queryKey: ["school", "messages", "list"] });
@@ -192,17 +187,14 @@ export function useThread(id: string) {
   });
 }
 
-/** Older messages, before the first one on screen. */
 export function fetchOlder(id: string, before: string) {
   return api.get(`v1/messages/${id}/`, { query: { before }, schema: threadSchema });
 }
 
-/** A search result with the messages either side of it. */
 export function fetchAround(id: string, around: string) {
   return api.get(`v1/messages/${id}/`, { query: { around }, schema: threadSchema });
 }
 
-/** Online or last seen (direct conversations), checked every 30 seconds while open. */
 export function usePresence(id: string, enabled: boolean) {
   return useQuery({
     queryKey: messageKeys.presence(id),
@@ -230,7 +222,6 @@ export function useConversationSearch(id: string, q: string) {
   });
 }
 
-/** Messages in every conversation (the list's search box). */
 export function useMessageSearch(q: string) {
   return useQuery({
     queryKey: messageKeys.search("", q),
@@ -311,7 +302,6 @@ export function sendMessage(id: string, body: SendBody) {
   return api.post(`v1/messages/${id}/`, body, { schema: messageSchema });
 }
 
-/** A message the API has: into the conversation on screen, without waiting for a refetch. */
 export function addToThread(client: QueryClient, id: string, message: Message) {
   client.setQueryData<Thread>(messageKeys.thread(id), (thread) => {
     if (!thread || thread.messages.some((item) => item.id === message.id)) return thread;
@@ -319,7 +309,6 @@ export function addToThread(client: QueryClient, id: string, message: Message) {
   });
 }
 
-/** One message changed (edited, reacted to): put the API's copy in place. */
 function replaceInThread(client: QueryClient, id: string, message: Message) {
   client.setQueryData<Thread>(messageKeys.thread(id), (thread) =>
     thread
@@ -359,7 +348,6 @@ export function useDeleteMessage(id: string) {
   });
 }
 
-/** Your reaction: shown at once, then the API's count. */
 export function useReact(id: string) {
   const client = useQueryClient();
   const after = useAfterChange(id);
@@ -389,7 +377,6 @@ export function useReact(id: string) {
   });
 }
 
-/** Your reaction as the API will have it: the same emoji takes it off, another changes it. */
 export function toggleReaction(reactions: Message["reactions"], emoji: string) {
   const mine = reactions.find((reaction) => reaction.mine);
   const next = reactions
@@ -451,11 +438,10 @@ export function useReportMessage(id: string) {
   });
 }
 
-/** Mute (8h, week, always, off) or archive, for me only. */
 export function useConversationSettings(id: string) {
   const after = useAfterMessages();
   return useMutation({
-    mutationFn: (body: { mute?: string; archived?: boolean }) =>
+    mutationFn: (body: { mute?: string; archived?: boolean; wallpaper?: string }) =>
       api.patch(`v1/messages/${id}/settings/`, body, { schema: conversationSchema }),
     onSuccess: after,
   });
@@ -470,7 +456,6 @@ export function useAnswerRequest(id: string) {
   });
 }
 
-/** A voice note: the recording, and how long it is in seconds. */
 export function uploadVoice(blob: Blob, seconds: number) {
   const form = new FormData();
   const extension = blob.type.includes("mp4") ? "m4a" : blob.type.includes("ogg") ? "ogg" : "webm";
@@ -511,7 +496,6 @@ export function useRemovePerson(id: string) {
   });
 }
 
-/** A group admin renames the group or changes who may post. */
 export function useUpdateGroup(id: string) {
   const after = useAfterMessages();
   return useMutation({
@@ -521,14 +505,19 @@ export function useUpdateGroup(id: string) {
   });
 }
 
-// --- my chat privacy and quiet hours (My profile) ----------------------------------------------
-
 const preferenceSchema = z.object({
   read_receipts: z.boolean(),
   last_seen: z.boolean(),
   quiet_hours: z.boolean(),
   quiet_start: z.string(),
   quiet_end: z.string(),
+  wallpaper: z.string().catch(""),
+  wallpaper_dim: z.number().catch(0),
+  wallpaper_photo: z
+    .object({ url: z.string(), width: z.number(), height: z.number() })
+    .nullable()
+    .catch(null),
+  school_wallpaper: z.string().catch("doodles"),
 });
 
 export type ChatPreference = z.infer<typeof preferenceSchema>;
@@ -545,7 +534,7 @@ export function useChatPreferences(enabled = true) {
 export function useSaveChatPreferences() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (body: Partial<ChatPreference>) =>
+    mutationFn: (body: Partial<Omit<ChatPreference, "wallpaper_photo" | "school_wallpaper">>) =>
       api.put("v1/messages/preferences/", body, { schema: preferenceSchema }),
     onSuccess: (saved) => {
       client.setQueryData(messageKeys.preferences, saved);
@@ -554,13 +543,38 @@ export function useSaveChatPreferences() {
   });
 }
 
-// --- the school's chat settings (Settings → Chat) ----------------------------------------------
+const PHOTO_URL = "v1/messages/preferences/wallpaper/photo/";
+
+export function useUploadWallpaperPhoto() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (file: File) => {
+      const form = new FormData();
+      form.set("file", file);
+      return postForm(PHOTO_URL, form, preferenceSchema);
+    },
+    onSuccess: (saved) => client.setQueryData(messageKeys.preferences, saved),
+  });
+}
+
+export function useRemoveWallpaperPhoto() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.delete(PHOTO_URL, { schema: preferenceSchema }),
+    onSuccess: (saved) => {
+      client.setQueryData(messageKeys.preferences, saved);
+      void client.invalidateQueries({ queryKey: ["school", "messages"] });
+    },
+  });
+}
 
 const settingsSchema = z.object({
   retention_days: z.number(),
   retention_choices: z.array(z.number()),
   office_hours: text,
   link_previews: z.boolean(),
+  default_wallpaper: z.string().catch("doodles"),
+  wallpapers: z.array(z.string()).catch([]),
 });
 
 export type ChatSettings = z.infer<typeof settingsSchema>;
@@ -577,13 +591,11 @@ export function useChatSettings(enabled = true) {
 export function useSaveChatSettings() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (body: Partial<Omit<ChatSettings, "retention_choices">>) =>
+    mutationFn: (body: Partial<Omit<ChatSettings, "retention_choices" | "wallpapers">>) =>
       api.put("v1/messages/settings/", body, { schema: settingsSchema }),
     onSuccess: (saved) => client.setQueryData(messageKeys.settings, saved),
   });
 }
-
-// --- reported messages (Messages → Reports) ----------------------------------------------------
 
 const reportSchema = z.object({
   id: z.string(),

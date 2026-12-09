@@ -10,12 +10,11 @@ import { useState } from "react";
 
 import { useSession } from "@/features/auth/session";
 import { useChatSettings, useSaveChatSettings, type ChatSettings } from "@/features/messages/api";
+import { Swatch } from "@/features/messages/wallpaper-dialog";
+import { WALLPAPERS, wallpaperStyle } from "@/features/messages/wallpapers";
 import { FALLBACK_ERROR } from "@/lib/api";
 
 import { SettingsFrame, TabError, TabLoading } from "./settings-shell";
-
-/** Settings → Chat (C1): how long chat is kept, the office hours families see, and link
- * previews. */
 
 const problemOf = (failure: unknown) =>
   failure instanceof ApiError ? failure.message || FALLBACK_ERROR : FALLBACK_ERROR;
@@ -35,11 +34,13 @@ function Form({ data }: { data: ChatSettings }) {
     retention_days: data.retention_days,
     office_hours: data.office_hours,
     link_previews: data.link_previews,
+    default_wallpaper: data.default_wallpaper,
   });
   const changed =
     values.retention_days !== data.retention_days ||
     values.office_hours !== data.office_hours ||
-    values.link_previews !== data.link_previews;
+    values.link_previews !== data.link_previews ||
+    values.default_wallpaper !== data.default_wallpaper;
   const shorter =
     data.retention_days === 0 ||
     (values.retention_days !== 0 && values.retention_days < data.retention_days);
@@ -110,6 +111,30 @@ function Form({ data }: { data: ChatSettings }) {
           onChange={(event) => setValues({ ...values, office_hours: event.target.value })}
           className="rounded-lg border border-field bg-surface-raised px-4 py-2.5 font-sans text-body text-ink focus-visible:outline-3 focus-visible:outline-success"
         />
+      </section>
+      <section className={card} aria-labelledby="chat-wallpaper">
+        <h2 id="chat-wallpaper" className="text-title text-ink">
+          Default wallpaper
+        </h2>
+        <p className="font-sans text-body-sm text-muted">
+          The background behind everyone’s chats until they choose their own in My profile.
+        </p>
+        <fieldset className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-7">
+          <legend className="sr-only">Default wallpaper</legend>
+          {WALLPAPERS.filter(
+            (w) => data.wallpapers.length === 0 || data.wallpapers.includes(w.key),
+          ).map((w) => (
+            <Swatch
+              key={w.key}
+              name="default-wallpaper"
+              value={w.key}
+              checked={values.default_wallpaper === w.key}
+              onChoose={(key) => setValues({ ...values, default_wallpaper: key })}
+              label={w.label}
+              style={wallpaperStyle(w.key)}
+            />
+          ))}
+        </fieldset>
       </section>
       <section className={card} aria-labelledby="chat-links">
         <div className="flex items-start justify-between gap-4">

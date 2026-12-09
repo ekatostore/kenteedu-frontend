@@ -8,6 +8,13 @@ import { Switch } from "@repo/ui/switch";
 import { useState } from "react";
 
 import { useChatPreferences, useSaveChatPreferences } from "@/features/messages/api";
+import { WallpaperDialog, WallpaperPreview } from "@/features/messages/wallpaper-dialog";
+import {
+  PHOTO,
+  effectiveWallpaper,
+  findWallpaper,
+  wallpaperStyle,
+} from "@/features/messages/wallpapers";
 import { FALLBACK_ERROR } from "@/lib/api";
 
 import { Section } from "./security-cards";
@@ -15,11 +22,11 @@ import { Section } from "./security-cards";
 const problemOf = (failure: unknown) =>
   failure instanceof ApiError ? failure.message || FALLBACK_ERROR : FALLBACK_ERROR;
 
-/** My profile → Chat (C1): read receipts, last seen and quiet hours. */
 export function ChatPrivacyCard() {
   const found = useChatPreferences();
   const save = useSaveChatPreferences();
   const [hours, setHours] = useState<{ start: string; end: string } | null>(null);
+  const [choosing, setChoosing] = useState(false);
 
   if (found.isPending) return <Skeleton className="h-64 rounded-2xl" />;
   if (found.isError) {
@@ -33,9 +40,38 @@ export function ChatPrivacyCard() {
   const start = hours?.start ?? prefs.quiet_start;
   const end = hours?.end ?? prefs.quiet_end;
   const changedHours = start !== prefs.quiet_start || end !== prefs.quiet_end;
+  const photo = prefs.wallpaper_photo?.url ?? null;
+  const wallpaper = effectiveWallpaper("", prefs.wallpaper, prefs.school_wallpaper, !!photo);
+  const wallpaperName =
+    wallpaper === PHOTO ? "Your photo" : (findWallpaper(wallpaper)?.label ?? "School doodles");
 
   return (
     <div className="flex flex-col gap-6">
+      <Section
+        id="chat-wallpaper"
+        title="Chat wallpaper"
+        description="The background behind your messages. Only you see it, and any chat can have its own from its menu."
+      >
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <WallpaperPreview
+            style={wallpaperStyle(wallpaper, { dim: prefs.wallpaper_dim, photo })}
+            className="w-full sm:w-64"
+          />
+          <div className="flex flex-col items-start gap-3 font-sans">
+            <p className="text-body text-ink">
+              <span className="font-bold">{wallpaperName}</span>
+              {prefs.wallpaper === "" && <span className="text-muted"> (the school’s choice)</span>}
+              {prefs.wallpaper_dim > 0 && (
+                <span className="text-muted">, darkened {prefs.wallpaper_dim}%</span>
+              )}
+            </p>
+            <Button variant="outline" onClick={() => setChoosing(true)}>
+              Change wallpaper
+            </Button>
+          </div>
+        </div>
+        <WallpaperDialog scope={{ kind: "all" }} open={choosing} onOpenChange={setChoosing} />
+      </Section>
       <Section
         id="chat-privacy"
         title="Privacy"

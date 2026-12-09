@@ -27,6 +27,7 @@ import {
   Pin,
   Search,
   Users,
+  Wallpaper,
   X,
 } from "lucide-react";
 import Link from "next/link";
@@ -41,6 +42,7 @@ import {
   fetchAround,
   fetchOlder,
   useAnswerRequest,
+  useChatPreferences,
   useConversationSearch,
   useConversationSettings,
   useDeleteMessage,
@@ -65,13 +67,14 @@ import {
 } from "./messages";
 import { PeopleDialog } from "./people-dialog";
 import { usePendingMessages, useSender } from "./sending";
+import { WallpaperDialog } from "./wallpaper-dialog";
+import { effectiveWallpaper, wallpaperStyle, wallpaperTone } from "./wallpapers";
 
 const problemOf = (failure: unknown) =>
   failure instanceof ApiError ? failure.message || FALLBACK_ERROR : FALLBACK_ERROR;
 
-const NEAR_BOTTOM = 120; // px
+const NEAR_BOTTOM = 120;
 
-/** Where an element sits inside a scrolling box, in the box's own scroll coordinates. */
 function offsetIn(box: HTMLElement, element: HTMLElement): number {
   return element.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
 }
@@ -80,10 +83,12 @@ function Header({
   thread,
   onPeople,
   onSearch,
+  onWallpaper,
 }: {
   thread: Thread;
   onPeople: () => void;
   onSearch: () => void;
+  onWallpaper: () => void;
 }) {
   const conversation = thread.conversation;
   const direct = conversation.kind === "direct";
@@ -120,7 +125,6 @@ function Header({
           )}
           aria-live="polite"
         >
-          {/* Online: a small dot beside the word, not on the picture. */}
           {online && !typing.length && (
             <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-success" />
           )}
@@ -141,6 +145,9 @@ function Header({
         <DropdownMenuContent>
           <DropdownMenuItem onSelect={onPeople}>
             <Users aria-hidden="true" /> {direct ? "Contact info" : "People in this group"}
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={onWallpaper}>
+            <Wallpaper aria-hidden="true" /> Wallpaper
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           {conversation.muted ? (
@@ -241,7 +248,7 @@ function RequestBanner({ thread }: { thread: Thread }) {
   const conversation = thread.conversation;
   if (conversation.status === "accepted") return null;
   if (conversation.requested_by_me) {
-    if (conversation.status === "declined") return null; // the composer says so
+    if (conversation.status === "declined") return null;
     return (
       <Alert tone="info" className="m-3 shrink-0">
         {`${conversation.title} will see your message when they accept your request.`}
@@ -265,7 +272,6 @@ function RequestBanner({ thread }: { thread: Thread }) {
           size="sm"
           loading={answer.isPending && answer.variables === true}
           onClick={() =>
-            // Accepted: it joins your conversations (out of the requests list).
             answer.mutate(true, {
               onSuccess: () => router.replace(`/messages/${conversation.id}`),
             })
@@ -299,6 +305,8 @@ export function Conversation({ id, jumpTo = "" }: { id: string; jumpTo?: string 
   const [more, setMore] = useState<boolean | null>(null);
   const [loadingOlder, setLoadingOlder] = useState(false);
   const [people, setPeople] = useState(false);
+  const [choosingWallpaper, setChoosingWallpaper] = useState(false);
+  const prefs = useChatPreferences();
   const [searching, setSearching] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [replyTo, setReplyTo] = useState<Message | null>(null);
@@ -309,7 +317,6 @@ export function Conversation({ id, jumpTo = "" }: { id: string; jumpTo?: string 
   const [highlight, setHighlight] = useState<string | null>(null);
   const [atBottom, setAtBottom] = useState(true);
   const [seenCount, setSeenCount] = useState(0);
-  // Where you'd read up to when you opened it: the "New messages" line stays put.
   const [openedAt, setOpenedAt] = useState<string | null | undefined>(undefined);
   if (openedAt === undefined && data) setOpenedAt(data.last_read_at ?? null);
   const scroller = useRef<HTMLDivElement>(null);
@@ -322,8 +329,6 @@ export function Conversation({ id, jumpTo = "" }: { id: string; jumpTo?: string 
   const unreadId = unreadAt >= 0 ? shown[unreadAt]?.id : undefined;
   const newBelow = atBottom ? 0 : Math.max(0, shown.length - seenCount);
 
-  // First time: to the "New messages" line, or the bottom. Afterwards: follow new messages
-  // while you're at the bottom; otherwise the "jump to latest" button counts them.
   useLayoutEffect(() => {
     const box = scroller.current;
     if (!box || !lastId) return;
@@ -342,7 +347,6 @@ export function Conversation({ id, jumpTo = "" }: { id: string; jumpTo?: string 
     jumpRef.current = jump;
   });
 
-  // Opened from a search result: show that message.
   const jumped = useRef("");
   const ready = !!data;
   useEffect(() => {
@@ -396,8 +400,6 @@ export function Conversation({ id, jumpTo = "" }: { id: string; jumpTo?: string 
       const box = scroller.current;
       const element = document.getElementById(`message-${message}`);
       if (!box || !element) return false;
-      // Only the message list scrolls: scrollIntoView would also move the page and the
-      // frame around it.
       const top = offsetIn(box, element) - (box.clientHeight - element.offsetHeight) / 2;
       box.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
       setHighlight(message);
@@ -425,6 +427,12 @@ export function Conversation({ id, jumpTo = "" }: { id: string; jumpTo?: string 
     );
   }
   const group = data.conversation.kind === "group";
+  const wallpaper = effectiveWallpaper(
+    data.conversation.wallpaper,
+    prefs.data?.wallpaper ?? "",
+    prefs.data?.school_wallpaper ?? "",
+    !!prefs.data?.wallpaper_photo,
+  );
   const pinnedId = data.pinned?.id ?? null;
 
   const actions: BubbleActions = {
@@ -467,6 +475,7 @@ export function Conversation({ id, jumpTo = "" }: { id: string; jumpTo?: string 
         thread={data}
         onPeople={() => setPeople(true)}
         onSearch={() => setSearching(!searching)}
+        onWallpaper={() => setChoosingWallpaper(true)}
       />
       {searching && (
         <SearchPanel
@@ -509,13 +518,19 @@ export function Conversation({ id, jumpTo = "" }: { id: string; jumpTo?: string 
           role="log"
           aria-label={`Messages with ${data.conversation.title}`}
           onScroll={onScroll}
-          className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain bg-surface p-3 sm:p-4"
+          data-wallpaper={wallpaper}
+          data-wallpaper-tone={wallpaperTone(wallpaper, prefs.data?.wallpaper_dim ?? 0)}
+          style={wallpaperStyle(wallpaper, {
+            dim: prefs.data?.wallpaper_dim ?? 0,
+            photo: prefs.data?.wallpaper_photo?.url,
+          })}
+          className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain p-3 sm:p-4"
         >
           {hasMore && (
             <Button
-              variant="ghost"
+              variant="outline"
               size="sm"
-              className="self-center"
+              className="self-center rounded-full shadow-sm"
               loading={loadingOlder}
               loadingText="Loading…"
               onClick={() => void loadOlder()}
@@ -529,7 +544,9 @@ export function Conversation({ id, jumpTo = "" }: { id: string; jumpTo?: string 
             </Alert>
           )}
           {shown.length === 0 ? (
-            <p className="m-auto font-sans text-body-sm text-muted">No messages yet. Say hello.</p>
+            <p className="m-auto rounded-full bg-surface-raised px-4 py-1.5 font-sans text-body-sm text-muted shadow-sm">
+              No messages yet. Say hello.
+            </p>
           ) : (
             groupByDay(shown, dayHeading).map((day) => (
               <section key={day.heading} aria-label={day.heading} className="flex flex-col gap-3">
@@ -544,7 +561,9 @@ export function Conversation({ id, jumpTo = "" }: { id: string; jumpTo?: string 
                         className="flex items-center gap-3 font-sans text-caption font-bold text-success-ink"
                       >
                         <span aria-hidden="true" className="h-px flex-1 bg-success" />
-                        New messages
+                        <span className="rounded-full bg-surface-raised px-3 py-1 shadow-sm">
+                          New messages
+                        </span>
                         <span aria-hidden="true" className="h-px flex-1 bg-success" />
                       </p>
                     )}
@@ -589,6 +608,11 @@ export function Conversation({ id, jumpTo = "" }: { id: string; jumpTo?: string 
         }}
       />
       <PeopleDialog thread={data} open={people} onOpenChange={setPeople} />
+      <WallpaperDialog
+        scope={{ kind: "chat", conversation: data.conversation }}
+        open={choosingWallpaper}
+        onOpenChange={setChoosingWallpaper}
+      />
       <ForwardDialog conversation={id} message={forwarding} onClose={() => setForwarding(null)} />
       <ReportDialog conversation={id} message={reporting} onClose={() => setReporting(null)} />
       <ImageViewer conversation={id} message={viewing} onClose={() => setViewing(null)} />

@@ -53,6 +53,9 @@ export interface BubbleActions {
   discard: (clientId: string) => void;
 }
 
+const ON_WALLPAPER =
+  "in-data-[wallpaper-tone=dark]:text-on-dark in-data-[wallpaper-tone=dark]:[text-shadow:0_1px_2px_rgb(0_0_0/0.55)]";
+
 function Ticks({
   item,
   group,
@@ -86,8 +89,8 @@ function Ticks({
     <span
       className={cn(
         "inline-flex items-center gap-1",
-        // Read: green ticks (delivered stays grey).
-        item.receipt.state === "read" && "text-success",
+        item.receipt.state === "read" &&
+          "text-success in-data-[wallpaper-tone=dark]:text-[#86e0a8]",
       )}
       title={label}
     >
@@ -113,7 +116,6 @@ function Picture({
   item: Message;
   conversation: string;
   onOpen: () => void;
-  /** Still sending: the photo as it is on this device. */
   preview?: string | null;
 }) {
   const file = item.attachment!;
@@ -238,6 +240,7 @@ export function Bubble({
       <DropdownMenuTrigger
         className={cn(
           "hover-tint inline-flex size-9 shrink-0 items-center justify-center rounded-full text-muted",
+          ON_WALLPAPER,
           "opacity-100 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:data-[state=open]:opacity-100",
         )}
       >
@@ -314,7 +317,9 @@ export function Bubble({
       )}
     >
       {group && !mine && (
-        <span className="px-1 font-sans text-caption font-bold text-ink-soft">{sender}</span>
+        <span className={cn("px-1 font-sans text-caption font-bold text-ink-soft", ON_WALLPAPER)}>
+          {sender}
+        </span>
       )}
       <div className={cn("flex items-center gap-1", mine && "flex-row-reverse")}>
         <div
@@ -439,7 +444,12 @@ export function Bubble({
           ))}
         </div>
       )}
-      <span className="inline-flex flex-wrap items-center gap-1.5 px-1 font-sans text-caption text-muted">
+      <span
+        className={cn(
+          "inline-flex flex-wrap items-center gap-1.5 px-1 font-sans text-caption text-muted",
+          ON_WALLPAPER,
+        )}
+      >
         {pinned && <Pin aria-label="Pinned" className="size-3.5" />}
         <span>{clock(item.created_at)}</span>
         {item.edited && !item.deleted && <span>· edited</span>}
@@ -448,7 +458,7 @@ export function Bubble({
         {copied && <span role="status">Copied</span>}
       </span>
       {failed && item.client_id && (
-        <span className="flex flex-wrap items-center gap-2 font-sans text-caption text-danger-ink">
+        <span className="flex flex-wrap items-center gap-2 font-sans text-caption text-danger-ink in-data-[wallpaper-tone=dark]:text-[#ffb3a8]">
           <AlertCircle aria-hidden="true" className="size-4" />
           {sending?.problem ?? "Not sent."}
           <button
@@ -467,7 +477,11 @@ export function Bubble({
           </button>
         </span>
       )}
-      {problem && <span className="font-sans text-caption text-danger-ink">{problem}</span>}
+      {problem && (
+        <span className="font-sans text-caption text-danger-ink in-data-[wallpaper-tone=dark]:text-[#ffb3a8]">
+          {problem}
+        </span>
+      )}
     </div>
   );
 }
