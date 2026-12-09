@@ -9,7 +9,7 @@ import { Field } from "@repo/ui/field";
 import { Input } from "@repo/ui/input";
 import { CreditCard, KeyRound, Mail, MessageSquare, Send } from "lucide-react";
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 
 import { useSession } from "@/features/auth/session";
 import { FALLBACK_ERROR } from "@/lib/api";
@@ -17,7 +17,9 @@ import { count, longDate } from "@/lib/format";
 
 import { useIntegrations, useTestSms, type Integrations } from "./extras-api";
 import { creditsLine, creditsUsedPercent } from "./extras";
+import { Card, Facts } from "./integration-card";
 import { OnlinePaymentsBadge, OnlinePaymentsBody } from "./online-payments-card";
+import { SenderIdCard } from "./sender-id-card";
 import { SettingsFrame, TabError, TabLoading } from "./settings-shell";
 
 const message = (failure: unknown) =>
@@ -25,55 +27,6 @@ const message = (failure: unknown) =>
 
 const fieldError = (failure: unknown, name: string) =>
   failure instanceof ApiError ? failure.fieldErrors?.[name]?.[0] : undefined;
-
-function Card({
-  icon,
-  title,
-  provider,
-  status,
-  children,
-  actions,
-}: {
-  icon: ReactNode;
-  title: string;
-  provider: string;
-  status: ReactNode;
-  children: ReactNode;
-  actions?: ReactNode;
-}) {
-  return (
-    <section
-      aria-label={title}
-      className="flex flex-col gap-5 rounded-2xl border border-line bg-surface-raised p-5 sm:p-6"
-    >
-      <div className="flex items-start gap-4">
-        <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-surface-subtle text-ink">
-          {icon}
-        </span>
-        <div className="min-w-0 flex-1">
-          <h2 className="text-title text-ink">{title}</h2>
-          <p className="font-sans text-body-sm text-muted">{`Through ${provider}`}</p>
-        </div>
-        {status}
-      </div>
-      {children}
-      {actions && <div className="mt-auto flex flex-wrap gap-2">{actions}</div>}
-    </section>
-  );
-}
-
-function Facts({ rows }: { rows: [string, ReactNode][] }) {
-  return (
-    <dl className="grid gap-x-6 gap-y-3 font-sans text-body-sm sm:grid-cols-2">
-      {rows.map(([label, value]) => (
-        <div key={label} className="flex flex-col gap-0.5">
-          <dt className="text-label text-muted">{label}</dt>
-          <dd className="font-semibold break-words text-ink">{value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
 
 function Live({ on, offLabel = "Test mode" }: { on: boolean; offLabel?: string }) {
   return <Badge tone={on ? "success" : "warning"}>{on ? "Connected" : offLabel}</Badge>;
@@ -146,7 +99,7 @@ function Cards({ data, onNotice }: { data: Integrations; onNotice: (text: string
   const used = creditsUsedPercent(sms.credits);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid gap-6 lg:grid-flow-row-dense lg:grid-cols-2">
       <Card
         icon={<MessageSquare aria-hidden="true" className="size-5" />}
         title="SMS sender"
@@ -203,6 +156,8 @@ function Cards({ data, onNotice }: { data: Integrations; onNotice: (text: string
           </p>
         )}
       </Card>
+
+      <SenderIdCard onNotice={onNotice} />
 
       <Card
         icon={<Mail aria-hidden="true" className="size-5" />}
@@ -309,7 +264,6 @@ function Status() {
   );
 }
 
-/** Settings → Integrations (09/12): how the school's SMS, email and payments go out. */
 export function IntegrationsPage() {
   const { can } = useSession();
   if (!can("settings")) {

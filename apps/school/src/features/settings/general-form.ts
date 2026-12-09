@@ -1,13 +1,11 @@
 import { profileInput, validateProfile, type ProfileValues } from "@/features/setup/profile-form";
 
-/** Settings → General (09/02): the school profile, branding and localisation. */
 export interface GeneralValues extends ProfileValues {
   primary_colour: string;
   accent_colour: string;
   report_footer: string;
   time_zone: string;
   date_format: string;
-  sms_sender_name: string;
 }
 
 export type GeneralErrors = Partial<Record<keyof GeneralValues, string>>;
@@ -31,10 +29,8 @@ export const GENERAL_FIELDS = [
   "report_footer",
   "time_zone",
   "date_format",
-  "sms_sender_name",
 ] as const satisfies readonly (keyof GeneralValues)[];
 
-/** The API's choices (backend apps/school/serializers.py). */
 export const DATE_FORMATS = [
   { value: "d_mmm_yyyy", label: "23 Nov 2026" },
   { value: "dd_mm_yyyy", label: "23/11/2026" },
@@ -44,7 +40,6 @@ export const DATE_FORMATS = [
 export const TIME_ZONES = [{ value: "Africa/Accra", label: "Africa/Accra (GMT)" }] as const;
 
 const COLOUR = /^#[0-9A-Fa-f]{6}$/;
-const SENDER = /^[A-Za-z0-9 ]{3,11}$/;
 
 export interface GeneralSource {
   name: string;
@@ -66,7 +61,6 @@ export interface GeneralSource {
   report_footer: string;
   time_zone: string;
   date_format: string;
-  sms_sender_name: string;
 }
 
 export function generalValues(profile: GeneralSource): GeneralValues {
@@ -89,19 +83,13 @@ export function generalValues(profile: GeneralSource): GeneralValues {
     report_footer: profile.report_footer,
     time_zone: profile.time_zone || "Africa/Accra",
     date_format: profile.date_format || "d_mmm_yyyy",
-    sms_sender_name: profile.sms_sender_name,
   };
 }
 
-/** The API's checks, so problems show before saving. Name, email and phone are required. */
 export function validateGeneral(values: GeneralValues, thisYear: number): GeneralErrors {
   const errors: GeneralErrors = validateProfile(values, { draft: false, thisYear });
   for (const field of ["primary_colour", "accent_colour"] as const) {
     if (!COLOUR.test(values[field].trim())) errors[field] = "Use a colour like #123B2A.";
-  }
-  const sender = values.sms_sender_name.trim();
-  if (sender && !SENDER.test(sender)) {
-    errors.sms_sender_name = "Use 3–11 letters or numbers.";
   }
   if (values.report_footer.length > 120) {
     errors.report_footer = "Keep the footer under 120 characters.";
@@ -118,11 +106,9 @@ function body(values: GeneralValues): Record<string, unknown> {
     report_footer: values.report_footer.trim(),
     time_zone: values.time_zone,
     date_format: values.date_format,
-    sms_sender_name: values.sms_sender_name.trim(),
   };
 }
 
-/** Only the fields that changed (PATCH settings/general/). */
 export function generalChanges(
   values: GeneralValues,
   base: GeneralValues,

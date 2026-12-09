@@ -8,9 +8,7 @@ import { meQueryKey } from "@/features/auth/session";
 import { api } from "@/lib/api";
 import { postForm } from "@/lib/upload";
 
-/** The setup wizard's API (backend apps/school/views.py, apps/academics/views.py). */
 const SETUP = "v1/setup";
-/** Settings → General shows "has a logo" too (features/settings/api.ts). */
 const SETTINGS_GENERAL = ["school", "settings", "general"] as const;
 const ACADEMICS = "v1/academics";
 
@@ -18,8 +16,6 @@ const text = z
   .string()
   .nullish()
   .transform((value) => value ?? "");
-
-// --- schemas ------------------------------------------------------------------------------------
 
 export const stateSchema = z.object({
   launched: z.boolean(),
@@ -58,7 +54,6 @@ export const profileSchema = z.object({
   report_footer: text,
   time_zone: text,
   date_format: text,
-  sms_sender_name: text,
   has_logo: z.boolean(),
 });
 
@@ -72,7 +67,6 @@ const termSchema = z.object({
   ends_on: z.string(),
   break_starts_on: z.string().nullable(),
   break_ends_on: z.string().nullable(),
-  /** Set once the term is closed (06/12): its attendance and results are locked. */
   closed_at: text,
 });
 
@@ -256,8 +250,6 @@ const launchSchema = z.object({
 
 export type LaunchResult = z.infer<typeof launchSchema>;
 
-// --- keys and refreshing ----------------------------------------------------------------------
-
 export const setupKeys = {
   all: ["school", "setup"] as const,
   state: ["school", "setup", "state"] as const,
@@ -269,7 +261,6 @@ export const setupKeys = {
   review: ["school", "setup", "review"] as const,
 };
 
-/** A step's save also ticks it off and may change the header, sidebar or brand. */
 function useAfterSave() {
   const client = useQueryClient();
   return (extra: readonly (readonly unknown[])[] = []) => {
@@ -278,8 +269,6 @@ function useAfterSave() {
     for (const key of extra) void client.invalidateQueries({ queryKey: key });
   };
 }
-
-// --- queries ----------------------------------------------------------------------------------
 
 export function useSetupState() {
   return useQuery({
@@ -329,8 +318,6 @@ export function useReview() {
     queryFn: ({ signal }) => api.get(`${SETUP}/review/`, { schema: reviewSchema, signal }),
   });
 }
-
-// --- saving the steps -----------------------------------------------------------------------------
 
 export function useSaveProfile() {
   const after = useAfterSave();
@@ -396,13 +383,11 @@ export function useSaveModules() {
       api.put(`${SETUP}/modules/`, body, { schema: modulesSchema }),
     onSuccess: (saved) => {
       client.setQueryData(setupKeys.modules, saved);
-      // Turning a module on or off changes the menus, permissions and team roles.
       after([meQueryKey, setupKeys.team]);
     },
   });
 }
 
-/** Templates, levels and sections save at once (03/06), so the step's data is refreshed. */
 function useRefreshClasses() {
   const client = useQueryClient();
   const after = useAfterSave();
@@ -507,15 +492,10 @@ export function useSaveTeam() {
   });
 }
 
-/**
- * Launching. The session isn't refreshed here: the review step shows who was invited first,
- * and refreshes it on the way to the dashboard (the setup pages close once it says launched).
- */
 export function useLaunch() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: () => api.post(`${SETUP}/launch/`, { confirm: true }, { schema: launchSchema }),
-    // Something still missing: the review's list of problems is the place to see it.
     onError: () => void client.invalidateQueries({ queryKey: setupKeys.review }),
   });
 }

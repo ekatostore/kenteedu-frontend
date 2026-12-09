@@ -8,6 +8,7 @@ import { Input } from "@repo/ui/input";
 import { NativeSelect } from "@repo/ui/native-select";
 import { Textarea } from "@repo/ui/textarea";
 import { Check, Download } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 
 import { useSession } from "@/features/auth/session";
@@ -135,7 +136,6 @@ function GeneralForm({ profile }: { profile: SchoolProfile }) {
   const changes = generalChanges(values, base);
   const dirty = Object.keys(changes).length > 0;
 
-  // Saved here or elsewhere (the setup wizard, another tab) while nothing is being edited.
   if (profile !== source) {
     setSource(profile);
     if (!dirty) {
@@ -325,10 +325,14 @@ function GeneralForm({ profile }: { profile: SchoolProfile }) {
           </Field>
           {select("time_zone", "Time zone", TIME_ZONES)}
           {select("date_format", "Date format", DATE_FORMATS)}
-          {text("sms_sender_name", "SMS sender name", {
-            hint: "3–11 letters or numbers. The SMS provider must approve a new name first.",
-          })}
         </div>
+        <p className="mt-5 font-sans text-body-sm text-muted">
+          The name parents see on the school’s text messages (its SMS sender ID) is in{" "}
+          <Link href="/settings/integrations" className="font-semibold text-ink underline">
+            Integrations
+          </Link>
+          .
+        </p>
       </Section>
 
       <ExportCard />
@@ -375,7 +379,6 @@ function GeneralTab() {
   return <GeneralForm profile={general.data} />;
 }
 
-/** Settings → General (09/02): the school profile, branding, localisation and exports. */
 export function GeneralPage() {
   return (
     <SettingsFrame tab="general">

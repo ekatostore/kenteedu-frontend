@@ -26,7 +26,6 @@ const profile: GeneralSource = {
   report_footer: "Knowledge · Character",
   time_zone: "Africa/Accra",
   date_format: "d_mmm_yyyy",
-  sms_sender_name: "NBRIDGE",
 };
 
 describe("settings tabs", () => {
@@ -47,14 +46,11 @@ describe("general settings", () => {
     expect(generalChanges(changed, base)).toEqual({ short_name: "NBX", motto: "Excel" });
   });
 
-  it("checks colours, the SMS sender name and the required fields", () => {
+  it("checks colours and the required fields", () => {
     const base = generalValues(profile);
     expect(validateGeneral(base, 2026)).toEqual({});
-    const errors = validateGeneral(
-      { ...base, name: "", primary_colour: "green", sms_sender_name: "NORTHBRIDGE ACADEMY" },
-      2026,
-    );
-    expect(Object.keys(errors).sort()).toEqual(["name", "primary_colour", "sms_sender_name"]);
+    const errors = validateGeneral({ ...base, name: "", primary_colour: "green" }, 2026);
+    expect(Object.keys(errors).sort()).toEqual(["name", "primary_colour"]);
   });
 });
 
