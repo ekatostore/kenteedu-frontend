@@ -1,18 +1,10 @@
-/**
- * The sidebar (02/02). Each link names the permission its page needs (backend
- * apps/console/roles.py), so people only see what their role can open. A section with
- * nothing visible is left out.
- */
-
-export type BadgeKey = "newRequests" | "unreadNotifications";
+export type BadgeKey = "newRequests" | "unreadNotifications" | "pendingSenderIds";
 
 export interface NavItem {
   label: string;
   href: string;
-  /** null: every signed-in staff member. */
   permission: string | null;
   badge?: BadgeKey;
-  /** Also active on deeper pages (/schools/abc). Off for links that are a sub-page. */
   matchChildren?: boolean;
 }
 
@@ -80,6 +72,12 @@ export const navigation: NavSection[] = [
         permission: "newsletters.view",
         matchChildren: true,
       },
+      {
+        label: "SMS sender IDs",
+        href: "/sender-ids",
+        permission: "schools.view",
+        badge: "pendingSenderIds",
+      },
     ],
   },
   {
@@ -102,7 +100,6 @@ export function visibleNavigation(can: (permission: string) => boolean): NavSect
     .filter((section) => section.items.length > 0);
 }
 
-/** Which link is the current page: the longest match wins (/schools/new over /schools). */
 export function activeHref(pathname: string, sections: NavSection[]): string | null {
   let best: string | null = null;
   for (const item of sections.flatMap((section) => section.items)) {
