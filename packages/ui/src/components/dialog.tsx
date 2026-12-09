@@ -8,18 +8,6 @@ import { cn } from "../lib/cn";
 
 import { KenteStripe } from "./kente-stripe";
 
-/**
- * A centred dialog (02/15, 02/16) on Radix Dialog: focus moves inside and is trapped there,
- * Escape and the close button close it, focus returns to whatever opened it, and the page
- * behind can't be read by screen readers or scrolled.
- *
- *   <Dialog open={open} onOpenChange={setOpen}>
- *     <DialogContent title="Schedule a demo" description="…">
- *       …form…
- *       <DialogFooter>…buttons…</DialogFooter>
- *     </DialogContent>
- *   </Dialog>
- */
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;
@@ -29,7 +17,6 @@ export interface DialogContentProps extends Omit<
   "title"
 > {
   title: ReactNode;
-  /** Read out with the title. Leave it out only when the content explains itself. */
   description?: ReactNode;
   closeLabel?: string;
   size?: "sm" | "md" | "lg";
@@ -52,10 +39,10 @@ export function DialogContent({
       <div className="pointer-events-none fixed inset-0 z-50 flex items-end justify-center overflow-y-auto p-0 sm:items-center sm:p-6">
         <DialogPrimitive.Content
           data-slot="dialog"
-          // With no description, say so explicitly (Radix otherwise warns and points at nothing).
           {...(description ? {} : { "aria-describedby": props["aria-describedby"] })}
           className={cn(
-            "pointer-events-auto relative flex max-h-[min(92dvh,56rem)] w-full flex-col overflow-hidden bg-surface-raised text-ink shadow-xl outline-none",
+            "pointer-events-auto relative flex max-h-[min(92dvh,56rem)] w-full flex-col overflow-clip bg-surface-raised text-ink shadow-xl outline-none",
+            "[&>form]:flex [&>form]:min-h-0 [&>form]:flex-1 [&>form]:flex-col",
             "rounded-t-3xl sm:rounded-3xl",
             "data-[state=closed]:animate-dialog-out data-[state=open]:animate-dialog-in",
             widths[size],
@@ -87,7 +74,6 @@ export function DialogContent({
   );
 }
 
-/** The scrolling middle of a dialog. */
 export function DialogBody({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
@@ -101,7 +87,6 @@ export function DialogBody({ className, ...props }: ComponentProps<"div">) {
   );
 }
 
-/** The cream strip at the bottom with the buttons, main action last (on the right). */
 export function DialogFooter({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
